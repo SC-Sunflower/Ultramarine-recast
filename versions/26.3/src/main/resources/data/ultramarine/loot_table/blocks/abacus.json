@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:abacus"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "abacus",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/abacus"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:large_landscape_painting_screen"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "large_landscape_painting_screen",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/large_landscape_painting_screen"
+}

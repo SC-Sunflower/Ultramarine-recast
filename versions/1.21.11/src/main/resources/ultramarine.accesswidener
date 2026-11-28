@@ -1,0 +1,5 @@
+accessWidener	v2	named
+accessible	method	net/minecraft/world/item/Item	getCraftingRemainder	()Lnet/minecraft/world/item/ItemStack;
+accessible	field	net/minecraft/world/level/block/entity/BlockEntity	remove	Z
+mutable field net/minecraft/world/entity/npc/villager/VillagerTrades TRADES Ljava/util/Map;
+mutable field net/minecraft/world/entity/npc/villager/VillagerTrades EXPERIMENTAL_TRADES Ljava/util/Map;

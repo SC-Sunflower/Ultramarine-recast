@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:wooden_stool"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "wooden_stool",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/wooden_stool"
+}

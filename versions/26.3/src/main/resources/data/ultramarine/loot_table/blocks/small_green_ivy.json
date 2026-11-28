@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:small_green_ivy"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "small_green_ivy",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/small_green_ivy"
+}

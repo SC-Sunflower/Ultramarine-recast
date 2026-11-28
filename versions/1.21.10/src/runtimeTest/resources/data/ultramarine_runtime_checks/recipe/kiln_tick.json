@@ -1,0 +1,9 @@
+{
+  "type": "ultramarine:composite_smelting",
+  "primary_ingredient": "minecraft:poisonous_potato",
+  "secondary_ingredient": "minecraft:snowball",
+  "result": "minecraft:brick",
+  "count": 2,
+  "experience": 0.25,
+  "cookingtime": 2
+}

@@ -1,5 +1,10 @@
 BSD 3-Clause License
 
+Scope notice: This BSD-3-Clause text applies to code authored for this project.
+Original upstream code is also covered by the notice in LICENSE-UPSTREAM. Project
+assets are licensed separately under CC BY-NC 4.0; bundled dependencies retain
+their own licenses. See NOTICE.md and THIRD_PARTY_NOTICES.md.
+
 Copyright (c) 2026, SC
 
 Redistribution and use in source and binary forms, with or without

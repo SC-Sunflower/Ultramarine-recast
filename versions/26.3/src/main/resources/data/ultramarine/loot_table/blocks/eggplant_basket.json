@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:eggplant_basket",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:eggplant_basket"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "eggplant_basket",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/eggplant_basket"
+}

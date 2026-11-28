@@ -123,7 +123,7 @@ public class CompositeSmeltingRecipe implements Recipe<Container> {
             ResourceLocation resourcelocation = ResourceLocation.tryParse(s1);
             ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, resourcelocation);
             result = new ItemStack(
-               (Holder)BuiltInRegistries.ITEM.getHolder(itemKey).orElseThrow(() -> new IllegalStateException("Item: " + s1 + " does not exist"))
+               BuiltInRegistries.ITEM.getHolder(itemKey).orElseThrow(() -> new IllegalStateException("Item: " + s1 + " does not exist"))
             );
          }
 

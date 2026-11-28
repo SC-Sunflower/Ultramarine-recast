@@ -3,7 +3,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$RepoRoot,
     [string]$ReleaseDir,
     [Parameter(Mandatory = $true)][string]$VersionsDir,
     [switch]$Apply,
@@ -11,6 +11,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($RepoRoot)) { $RepoRoot = Split-Path -Parent $PSScriptRoot }
 $RepoRoot = (Resolve-Path -LiteralPath $RepoRoot).Path
 if (-not $ReleaseDir) { $ReleaseDir = Join-Path $RepoRoot 'release' }
 if (-not [IO.Path]::IsPathRooted($ReleaseDir)) { $ReleaseDir = Join-Path $RepoRoot $ReleaseDir }
@@ -36,7 +37,10 @@ $sourceJar = Join-Path $ReleaseDir $artifact
 if (-not (Test-Path -LiteralPath $VersionsDir -PathType Container)) { throw "Instance versions directory not found: $VersionsDir" }
 if (-not (Test-Path -LiteralPath $sourceJar -PathType Leaf)) { throw "Release jar not found: $sourceJar" }
 
-# Validate the source artifact before making any changes.
+# Validate the source artifact before making any changes. Deployment reads the
+# prepared release copy, so its structural checks do not require a build path.
+. (Join-Path $PSScriptRoot 'release-validation.ps1')
+Assert-ReleaseArchive -JarPath $sourceJar -ProjectRoot $RepoRoot
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [IO.Compression.ZipFile]::OpenRead($sourceJar)
 try {
@@ -112,7 +116,7 @@ foreach ($plan in $plans) {
     $newArtifactInstalled = $false
     try {
         Copy-Item -LiteralPath $sourceJar -Destination $tempPath
-        if ((Get-FileHash -LiteralPath $sourceJar -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $tempPath -Algorithm SHA256).Hash) {
+        if ((Get-ReleaseFileHash -LiteralPath $sourceJar) -ne (Get-ReleaseFileHash -LiteralPath $tempPath)) {
             throw 'Temporary copy failed SHA-256 verification.'
         }
         New-Item -ItemType Directory -Path $backupDir | Out-Null

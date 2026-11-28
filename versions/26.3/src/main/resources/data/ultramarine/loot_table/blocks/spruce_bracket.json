@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:spruce_bracket"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "spruce_bracket",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/spruce_bracket"
+}

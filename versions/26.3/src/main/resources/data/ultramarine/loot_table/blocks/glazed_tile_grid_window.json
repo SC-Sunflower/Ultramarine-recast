@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:glazed_tile_grid_window"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "glazed_tile_grid_window",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/glazed_tile_grid_window"
+}

@@ -26,13 +26,13 @@ public class UltramarineReiPlugin implements REIClientPlugin {
 
    @Override
    public void registerCategories(CategoryRegistry registry) {
-      registry.add(
+      registry.add(new me.shedaniel.rei.api.client.registry.display.DisplayCategory<?>[]{
             new UltramarineCategory<>(UltramarineReiCategories.WOODWORKING, UltramarineReiCategories.WOODWORKING_TITLE,
                   new ItemStack(ItemRegistry.WOODWORKING_WORKBENCH)),
             new UltramarineCategory<>(UltramarineReiCategories.CHISEL_TABLE, UltramarineReiCategories.CHISEL_TABLE_TITLE,
                   new ItemStack(ItemRegistry.CHISEL_TABLE)),
             new UltramarineCategory<>(UltramarineReiCategories.COMPOSITE_SMELTING, UltramarineReiCategories.COMPOSITE_SMELTING_TITLE,
-                  new ItemStack(ItemRegistry.BRICK_KILN)));
+                  new ItemStack(ItemRegistry.BRICK_KILN))});
       registry.addWorkstations(UltramarineReiCategories.WOODWORKING, EntryStacks.of(ItemRegistry.WOODWORKING_WORKBENCH));
       registry.addWorkstations(UltramarineReiCategories.CHISEL_TABLE, EntryStacks.of(ItemRegistry.CHISEL_TABLE));
       registry.addWorkstations(UltramarineReiCategories.COMPOSITE_SMELTING, EntryStacks.of(ItemRegistry.BRICK_KILN));

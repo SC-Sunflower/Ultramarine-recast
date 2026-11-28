@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:sundial"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "sundial",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/sundial"
+}

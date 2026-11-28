@@ -1,3 +1,9 @@
+Scope clarification added by the port maintainers (not part of the original
+upstream notice): the original BSD-3-Clause grant below applies to upstream
+code. Upstream assets are separately licensed under CC BY-NC 4.0, as stated in
+the original notice below. The notice text following this clarification is
+preserved verbatim from the upstream project.
+
 Ultramarine Mod Copyright Notice
 
 Copyright (c) 2023 LocusAzzurro <dingzx1997@gmail.com>, Soul_Shadow <773748999@qq.com>

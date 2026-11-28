@@ -10,13 +10,15 @@
 
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$RepoRoot,
     [string]$FatJar,
     [string]$LibDir,
-    [switch]$DryRun
+    [switch]$DryRun,
+    [switch]$AllowLegacyRewrite
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($RepoRoot)) { $RepoRoot = Split-Path -Parent $PSScriptRoot }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $root = (Resolve-Path -LiteralPath $RepoRoot).Path
@@ -41,6 +43,7 @@ if (-not (Test-Path -LiteralPath $LibDir -PathType Container)) { throw "Porting 
 $moduleJars = @(Get-ChildItem -LiteralPath $LibDir -Filter '*.jar' -File | Sort-Object Name)
 if ($moduleJars.Count -eq 0) { throw "No Porting Lib module jars found in $LibDir" }
 if ($DryRun) { Write-Output "[dry-run] Would flatten $($moduleJars.Count) modules into $FatJar"; exit 0 }
+if (-not $AllowLegacyRewrite) { throw 'Legacy archive rewriting is disabled by default. Standard releases must use unmodified remapJar output; -AllowLegacyRewrite is for isolated experiments only.' }
 
 # Use the system temp directory instead of a hardcoded drive path so the
 # script works on any machine / checkout location.

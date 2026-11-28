@@ -23,7 +23,7 @@ public enum ModTiers implements Tier {
       this.speed = pSpeed;
       this.damage = pDamage;
       this.enchantmentValue = pEnchantmentValue;
-      this.repairIngredient = new LazyLoadedValue(pRepairIngredient);
+      this.repairIngredient = new LazyLoadedValue<>(pRepairIngredient);
    }
 
    public int getUses() {

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:raw_meat"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.8
+      },
+      "modifier": [
+        {
+          "type": "minecraft:set_count",
+          "count": {
+            "type": "minecraft:uniform",
+            "max": 2,
+            "min": 1
+          }
+        }
+      ],
+      "bonus_rolls": 0,
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:entities/ravager"
+}

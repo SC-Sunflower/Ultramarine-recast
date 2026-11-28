@@ -1,0 +1,177 @@
+plugins {
+    id 'dev.architectury.loom' version '1.14.473'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = "${project.archives_base_name}-fabric-${project.minecraft_version}"
+}
+
+repositories {
+    maven { url = 'https://maven.architectury.dev/' }
+    mavenCentral()
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    maven {
+        name = 'ParchmentMC'
+        url = 'https://maven.parchmentmc.org/'
+    }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+    }
+    maven {
+        url = 'https://maven.shedaniel.me/'
+    }
+}
+
+loom {
+    silentMojangMappingsLicense()
+    accessWidenerPath = file('src/main/resources/ultramarine.accesswidener')
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${project.parchment_minecraft_version}:${project.parchment_mappings_version}@zip")
+    }
+
+    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:jade:${project.jade_version}") { transitive = false }
+    compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+    compileOnly "dev.architectury:architectury-fabric:13.0.6"
+    // 1.20.2 分支不依赖 Porting Lib：原作者代码里使用的 Porting Lib 存储/配方包装 API
+    // 已由本仓库自带的 com.voxelutopia.ultramarine.data.storage 包提供等价实现。
+
+    // 可选集成（1.20.2 的 JEI 16 / Jade 12 尚无 Modrinth Maven 坐标，且 API 与 1.20.1 的
+    // 15.x / 11.x 不兼容——此分支暂不编译集成类，代码保留待后续适配）
+
+    // 反编译产物引用 javax.annotation 注解（Java 11+ 已移除该包）
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+
+    var replaceProperties = [
+            minecraft_version: project.minecraft_version,
+            mod_id           : project.mod_id,
+            mod_name         : project.mod_name,
+            mod_license      : project.mod_license,
+            mod_version      : project.mod_version,
+            mod_authors      : project.mod_authors,
+            mod_description  : project.mod_description,
+            mod_display_url  : project.mod_display_url,
+            mod_issue_tracker: project.mod_issue_tracker,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching('fabric.mod.json') {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = project.java_version.toInteger()
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(project.java_toolchain.toInteger())
+    withSourcesJar()
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+tasks.withType(Jar).matching { it.name in ['jar', 'sourcesJar'] }.configureEach {
+    from(rootProject.file('../../LICENSE')) { rename { 'LICENSE_ultramarine' } }
+    from(rootProject.file('../../LICENSE-UPSTREAM')) { rename { 'LICENSE-UPSTREAM_ultramarine' } }
+    from(rootProject.files('../../NOTICE.md', '../../CREDITS.md', '../../THIRD_PARTY_NOTICES.md'))
+    from('../../licenses') { into 'licenses' }
+}
+
+
+tasks.register('regressionTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.voxelutopia.ultramarine.world.block.RegressionChecks'
+}
+tasks.named('check') { dependsOn tasks.named('regressionTest') }
+tasks.named('test', Test) { failOnNoDiscoveredTests = false }
+
+// Fabric-loaded integration assertions live in a separate test mod and never ship to players.
+loom {
+    mods {
+        ultramarine { sourceSet sourceSets.main }
+        ultramarine_runtime_checks { sourceSet sourceSets.test }
+    }
+    runs {
+        integration {
+            server()
+            source sourceSets.test
+            name 'Isolated Fabric integration assertions'
+            runDir 'build/integration-server'
+        }
+    }
+}
+tasks.register('prepareIntegration') {
+    doLast {
+        def directory = layout.buildDirectory.dir('integration-server').get().asFile
+        directory.mkdirs()
+        new File(directory, 'eula.txt').setText('eula=false\n', 'UTF-8')
+    }
+}
+tasks.named('runIntegration') {
+    dependsOn testClasses, tasks.named('prepareIntegration')
+}
+
+// Explicit opt-in; this touches only build/isolated-world-server.
+loom.runs {
+    isolatedWorld {
+        server()
+        source sourceSets.test
+        name 'Disposable world save and restart verification'
+        runDir 'build/isolated-world-server'
+        property 'ultramarine.worldChecks', 'true'
+    }
+}
+tasks.register('prepareIsolatedWorld') {
+    doLast {
+        def directory = layout.buildDirectory.dir('isolated-world-server').get().asFile
+        if (!project.hasProperty('acceptMinecraftEula')) {
+            throw new GradleException('Provide -PacceptMinecraftEula only after accepting Mojang EULA; uses an isolated test world.')
+        }
+        directory.mkdirs()
+        new File(directory, 'eula.txt').setText('eula=true\n', 'UTF-8')
+        def properties = new File(directory, 'server.properties')
+        if (!properties.exists()) {
+            properties.setText('online-mode=false\nserver-ip=127.0.0.1\nserver-port=25701\nlevel-type=minecraft:flat\ngenerate-structures=false\nview-distance=2\nsimulation-distance=2\nmax-players=2\n', 'UTF-8')
+        }
+    }
+}
+tasks.named('runIsolatedWorld') {
+    dependsOn testClasses, tasks.named('prepareIsolatedWorld')
+    doFirst {
+        def log = layout.buildDirectory.file('isolated-world-server/logs/latest.log').get().asFile
+        if (log.exists() && !log.delete()) throw new GradleException('Cannot clear previous isolated log')
+    }
+    doLast {
+        def log = layout.buildDirectory.file('isolated-world-server/logs/latest.log').get().asFile
+        def text = log.isFile() ? log.getText('UTF-8') : ''
+        if (!text.contains('ULTRAMARINE_RUNTIME_PASS:') || !text.contains('ULTRAMARINE_WORLD_PASS:')
+            || text.contains('Encountered an unexpected exception') || text.contains('Failed to start the minecraft server')
+            || text.contains('AssertionError')) {
+            throw new GradleException('Isolated runtime/world assertions did not finish; inspect latest.log')
+        }
+    }
+}

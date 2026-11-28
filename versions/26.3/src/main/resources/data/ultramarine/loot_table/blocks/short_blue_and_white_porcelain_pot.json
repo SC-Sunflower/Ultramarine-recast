@@ -1,0 +1,55 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": "minecraft:tool/can_silk_touch",
+              "name": "ultramarine:short_blue_and_white_porcelain_pot"
+            },
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.01
+              },
+              "modifier": [
+                {
+                  "type": "minecraft:apply_bonus",
+                  "enchantment": "minecraft:fortune",
+                  "formula": "minecraft:uniform_bonus_count",
+                  "parameters": {
+                    "bonusMultiplier": 2
+                  }
+                }
+              ],
+              "name": "ultramarine:blue_and_white_porcelain_piece"
+            },
+            {
+              "type": "minecraft:item",
+              "modifier": [
+                {
+                  "type": "minecraft:set_count",
+                  "count": {
+                    "type": "minecraft:binomial",
+                    "n": 3,
+                    "p": 0.5
+                  }
+                }
+              ],
+              "name": "ultramarine:blue_and_white_porcelain_shards"
+            }
+          ]
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "short_blue_and_white_porcelain_pot",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/short_blue_and_white_porcelain_pot"
+}

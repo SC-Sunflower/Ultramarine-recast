@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:dark_cyan_floor_tile_slab",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:dark_cyan_floor_tile_slab"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "dark_cyan_floor_tile_slab",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/dark_cyan_floor_tile_slab"
+}

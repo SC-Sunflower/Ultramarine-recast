@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:small_stone_guardian_lion"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "small_stone_guardian_lion",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/small_stone_guardian_lion"
+}

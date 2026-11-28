@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:red_blue_red_fangxin"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "red_blue_red_fangxin",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/red_blue_red_fangxin"
+}

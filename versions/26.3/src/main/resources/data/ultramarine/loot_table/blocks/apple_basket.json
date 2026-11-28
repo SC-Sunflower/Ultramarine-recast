@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:apple_basket",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:apple_basket"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "apple_basket",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/apple_basket"
+}

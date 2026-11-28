@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "modVersion": "0.7.0.1fixed",
+  "loader": "fabric",
+  "validation": "python scripts/validate-matrix.py",
+  "collectedDirectory": "release/verified-0.7.0.1fixed",
+  "checksumsFile": "release/verified-0.7.0.1fixed/SHA256SUMS.txt",
+  "targets": [
+    {
+      "minecraft": "1.20",
+      "project": "versions/1.20",
+      "runtimeJava": 17,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.20/build/libs/ultramarine-recast-fabric-1.20-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20-0.7.0.1fixed.jar",
+          "bytes": 4905199,
+          "sha256": "ccb4fef65506e50ec6faebc9000f212c01ff171b37918622de81e6db198c094d"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.20/build/libs/ultramarine-recast-fabric-1.20-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20-0.7.0.1fixed-sources.jar",
+          "bytes": 4674382,
+          "sha256": "3cc9a5e8f74f45d6fbda992303ea622159e6d5a46e440cbfa295a75caef1d700"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.20.1",
+      "project": ".",
+      "runtimeJava": 17,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "build/libs/ultramarine-recast-fabric-1.20.1-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.1-0.7.0.1fixed.jar",
+          "bytes": 8395132,
+          "sha256": "307edda64a78990e25dc69fd88bd10559d386bd42293bccbdfd6f036bfcd562a"
+        },
+        {
+          "kind": "sources",
+          "path": "build/libs/ultramarine-recast-fabric-1.20.1-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.1-0.7.0.1fixed-sources.jar",
+          "bytes": 4666819,
+          "sha256": "e74ec36a36150bc2503efa0ed6cce8d5f8994f8eeb09bba448a5d892769c0d8d"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.20.2",
+      "project": "versions/1.20.2",
+      "runtimeJava": 17,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.20.2/build/libs/ultramarine-recast-fabric-1.20.2-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.2-0.7.0.1fixed.jar",
+          "bytes": 4905265,
+          "sha256": "4cae13f5077639b770c4566f0be4ec0a4121617d10745f473697de999c43ce05"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.20.2/build/libs/ultramarine-recast-fabric-1.20.2-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.2-0.7.0.1fixed-sources.jar",
+          "bytes": 4672412,
+          "sha256": "383ee539b94dd01e23e3a2f63f3676c2ea570452c8aff69e2d3e359bad6e7b1f"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.20.3",
+      "project": "versions/1.20.3",
+      "runtimeJava": 17,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.20.3/build/libs/ultramarine-recast-fabric-1.20.3-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.3-0.7.0.1fixed.jar",
+          "bytes": 4906544,
+          "sha256": "80773a694138d06c5f22fe4451f724b8f77754953ea5cbccc3b282de323c680e"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.20.3/build/libs/ultramarine-recast-fabric-1.20.3-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.3-0.7.0.1fixed-sources.jar",
+          "bytes": 4672732,
+          "sha256": "4bad74617c38b65c6d57992e29f6dc60b44b3edc5995f5ddfa5a276147776856"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.20.4",
+      "project": "versions/1.20.4",
+      "runtimeJava": 17,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.20.4/build/libs/ultramarine-recast-fabric-1.20.4-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.4-0.7.0.1fixed.jar",
+          "bytes": 4906544,
+          "sha256": "1a2dce057f32a4b345689d3477312dc6f6cc05042f9910fbfd41be14be936a46"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.20.4/build/libs/ultramarine-recast-fabric-1.20.4-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.4-0.7.0.1fixed-sources.jar",
+          "bytes": 4672733,
+          "sha256": "085c6874a1532fb3b4054379a606d1eee8111d94969da3b137fd239789b13b5b"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.20.5",
+      "project": "versions/1.20.5",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.20.5/build/libs/ultramarine-recast-fabric-1.20.5-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.5-0.7.0.1fixed.jar",
+          "bytes": 4909315,
+          "sha256": "0b95a2467c5c21cdd730774be5c2637b5008f568252b2722156cb2286233e313"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.20.5/build/libs/ultramarine-recast-fabric-1.20.5-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.5-0.7.0.1fixed-sources.jar",
+          "bytes": 4675974,
+          "sha256": "eb3cfbfd754834e8af3c2171ca6c68c53dfaa17f2224a15c81841bad59df84ce"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.20.6",
+      "project": "versions/1.20.6",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.20.6/build/libs/ultramarine-recast-fabric-1.20.6-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.6-0.7.0.1fixed.jar",
+          "bytes": 4909316,
+          "sha256": "3aa12dd4eb5306862a40870f4d4fd369e63ddc40cc97e5ed5cd5f5aec28448b9"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.20.6/build/libs/ultramarine-recast-fabric-1.20.6-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.6-0.7.0.1fixed-sources.jar",
+          "bytes": 4675974,
+          "sha256": "3fab4f2e57748153029a9689e0bf89fe3adbd8a1da6b02d7ba51ad91401a171d"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21",
+      "project": "versions/1.21",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21/build/libs/ultramarine-recast-fabric-1.21-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21-0.7.0.1fixed.jar",
+          "bytes": 4901461,
+          "sha256": "b62ecb6d6ac80a60e38f96795d184cd86fd60b437ddaba75d5a2f2a00a985a4b"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21/build/libs/ultramarine-recast-fabric-1.21-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21-0.7.0.1fixed-sources.jar",
+          "bytes": 4664968,
+          "sha256": "2226e94ec6591ff3b4333d1a5c48d640c0c99da9f70f51df2c54e09ed27e8923"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.1",
+      "project": "versions/1.21.1",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.1/build/libs/ultramarine-recast-fabric-1.21.1-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.1-0.7.0.1fixed.jar",
+          "bytes": 4901464,
+          "sha256": "881b649622f9ab2fd466b129353481d3bc74c39de53918c3226f8a7a5992a89d"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.1/build/libs/ultramarine-recast-fabric-1.21.1-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.1-0.7.0.1fixed-sources.jar",
+          "bytes": 4664969,
+          "sha256": "e061dd3ea98a6062f5a8fc23d766940d7b62166d9e1026b3430b4bd650e4e379"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.2",
+      "project": "versions/1.21.2",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.2/build/libs/ultramarine-recast-fabric-1.21.2-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.2-0.7.0.1fixed.jar",
+          "bytes": 4925226,
+          "sha256": "53e9a12dbddcff2caefbc45ead9222d7c91340f92bbb3b00c3d72a3e9c8e8cc2"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.2/build/libs/ultramarine-recast-fabric-1.21.2-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.2-0.7.0.1fixed-sources.jar",
+          "bytes": 4674095,
+          "sha256": "6cf5162e25d9fc0c1458a1141e00fafccba0cda0aef28ce1767a60cadb5271fd"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.3",
+      "project": "versions/1.21.3",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.3/build/libs/ultramarine-recast-fabric-1.21.3-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.3-0.7.0.1fixed.jar",
+          "bytes": 4925227,
+          "sha256": "cbd1e88c6f85fe3a20033c41bafa35ee17b59bd9661bc615105289f28600636e"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.3/build/libs/ultramarine-recast-fabric-1.21.3-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.3-0.7.0.1fixed-sources.jar",
+          "bytes": 4674095,
+          "sha256": "8cff86faaa9f07d8297a68db3675df6458a801924f26b5ee25c29b1ad1aeceb2"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.4",
+      "project": "versions/1.21.4",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.4/build/libs/ultramarine-recast-fabric-1.21.4-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.4-0.7.0.1fixed.jar",
+          "bytes": 5099215,
+          "sha256": "783ad8878f5acce64788988f4cf577bba719ef68f05cad9387e5b1557f35f287"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.4/build/libs/ultramarine-recast-fabric-1.21.4-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.4-0.7.0.1fixed-sources.jar",
+          "bytes": 4847842,
+          "sha256": "9a9646d54f8969c05fcd38c1cdf5ae1f67c66f572f079df908c22e0150c1848e"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.5",
+      "project": "versions/1.21.5",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.5/build/libs/ultramarine-recast-fabric-1.21.5-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.5-0.7.0.1fixed.jar",
+          "bytes": 5098539,
+          "sha256": "e6dded2d9ed97e7840cff5c54bfcc3064af19634b3e6e18d2d0312b453f6f793"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.5/build/libs/ultramarine-recast-fabric-1.21.5-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.5-0.7.0.1fixed-sources.jar",
+          "bytes": 4847646,
+          "sha256": "417f2578f6aee5b2d3c340cc0c279c7e57385182b37546bbe5f9284a3182f606"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.6",
+      "project": "versions/1.21.6",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.6/build/libs/ultramarine-recast-fabric-1.21.6-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.6-0.7.0.1fixed.jar",
+          "bytes": 5098628,
+          "sha256": "dc93918ef47c910bfcdc4b9b38da83e9250ec4017e3a83a4fab3765980a00bae"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.6/build/libs/ultramarine-recast-fabric-1.21.6-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.6-0.7.0.1fixed-sources.jar",
+          "bytes": 4847480,
+          "sha256": "48451298b1ab763f6fe69aaeae0b4ca4f0d431ff9da9f3f06ba38bf25638f64c"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.7",
+      "project": "versions/1.21.7",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.7/build/libs/ultramarine-recast-fabric-1.21.7-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.7-0.7.0.1fixed.jar",
+          "bytes": 5098402,
+          "sha256": "24c306fa2e994b0862cce3d0ff720ae5e1f6a0e627b8e1acd04342c0b3c1fc87"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.7/build/libs/ultramarine-recast-fabric-1.21.7-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.7-0.7.0.1fixed-sources.jar",
+          "bytes": 4847429,
+          "sha256": "67a84398194b79c024c6fc4dafcf52cde184f8139c6a1cd8cd6ac67af20d2270"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.8",
+      "project": "versions/1.21.8",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.8/build/libs/ultramarine-recast-fabric-1.21.8-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.8-0.7.0.1fixed.jar",
+          "bytes": 5098402,
+          "sha256": "0d8ee2884768bdf9ec497da9217d102971a25e85827f5e4bce526a53cb64b50a"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.8/build/libs/ultramarine-recast-fabric-1.21.8-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.8-0.7.0.1fixed-sources.jar",
+          "bytes": 4847429,
+          "sha256": "8bfd9c5ee9c20d157b473fcc15b24d4bcfddc8f18c62c15dfad079dde32fc51e"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.9",
+      "project": "versions/1.21.9",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.9/build/libs/ultramarine-recast-fabric-1.21.9-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.9-0.7.0.1fixed.jar",
+          "bytes": 5099607,
+          "sha256": "f36491063eabb56e01d7f59cf83a82f4154a2ce8c9f18730e80adb9f411d1078"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.9/build/libs/ultramarine-recast-fabric-1.21.9-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.9-0.7.0.1fixed-sources.jar",
+          "bytes": 4847686,
+          "sha256": "7fab70744547612a360c5b12c6b00663b99cd09f4654d8bd178c36480843a264"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.10",
+      "project": "versions/1.21.10",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.10/build/libs/ultramarine-recast-fabric-1.21.10-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.10-0.7.0.1fixed.jar",
+          "bytes": 5099606,
+          "sha256": "73692a30c399e15c41f0a6d121f3237f10a33ef9d1131483ce8b4cab2d061613"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.10/build/libs/ultramarine-recast-fabric-1.21.10-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.10-0.7.0.1fixed-sources.jar",
+          "bytes": 4847685,
+          "sha256": "c00461b1bfa45fc8adfc2a0f6b5cc5b82f40604702e3cf396e3dc324af575c19"
+        }
+      ]
+    },
+    {
+      "minecraft": "1.21.11",
+      "project": "versions/1.21.11",
+      "runtimeJava": 21,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/1.21.11/build/libs/ultramarine-recast-fabric-1.21.11-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.11-0.7.0.1fixed.jar",
+          "bytes": 5099776,
+          "sha256": "4b936be06a49daf8c6183a87f75c31c94230b8c9f8474501e5a5f78562886863"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/1.21.11/build/libs/ultramarine-recast-fabric-1.21.11-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.11-0.7.0.1fixed-sources.jar",
+          "bytes": 4847424,
+          "sha256": "49678e91c6999d8cf604f1541f0e94c1f1fa0ff6aa7d5edebea0092cf16442f8"
+        }
+      ]
+    },
+    {
+      "minecraft": "26.1",
+      "project": "versions/26.1",
+      "runtimeJava": 25,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-26.1-0.7.0.1fixed.jar",
+          "bytes": 5111145,
+          "sha256": "87936bb409fc2400fa65dd3bee40b614b064e3347471c5562096108e4ddaa604"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-26.1-0.7.0.1fixed-sources.jar",
+          "bytes": 4740326,
+          "sha256": "688ee568cf5a573ed6475743c4d5867e10390f06f350ef2705c583607c6e47d8"
+        }
+      ]
+    },
+    {
+      "minecraft": "26.1.1",
+      "project": "versions/26.1",
+      "runtimeJava": 25,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.1-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-26.1.1-0.7.0.1fixed.jar",
+          "bytes": 5111151,
+          "sha256": "40a3743908ded5596460b4c06c0e2cf46261a1eda495f4ce1ddcfeec31adac79"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.1-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-26.1.1-0.7.0.1fixed-sources.jar",
+          "bytes": 4740326,
+          "sha256": "688ee568cf5a573ed6475743c4d5867e10390f06f350ef2705c583607c6e47d8"
+        }
+      ]
+    },
+    {
+      "minecraft": "26.1.2",
+      "project": "versions/26.1",
+      "runtimeJava": 25,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.2-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-26.1.2-0.7.0.1fixed.jar",
+          "bytes": 5111152,
+          "sha256": "000a9a469e9927d5c0643ccd26c67f91d5282f71519ec7d9fe7aa6a7427848be"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.2-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-26.1.2-0.7.0.1fixed-sources.jar",
+          "bytes": 4740326,
+          "sha256": "688ee568cf5a573ed6475743c4d5867e10390f06f350ef2705c583607c6e47d8"
+        }
+      ]
+    },
+    {
+      "minecraft": "26.2",
+      "project": "versions/26.2",
+      "runtimeJava": 25,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/26.2/build/libs/ultramarine-recast-fabric-26.2-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-26.2-0.7.0.1fixed.jar",
+          "bytes": 5116255,
+          "sha256": "a777030d91ee14429264a973e58b8c095524ba77f1975e32f372b648e2aa8f2c"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/26.2/build/libs/ultramarine-recast-fabric-26.2-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-26.2-0.7.0.1fixed-sources.jar",
+          "bytes": 4745339,
+          "sha256": "5e9cb9316e220ab0b216b86079a3b7beece4e3bd39bb8d4f68245e55a267b609"
+        }
+      ]
+    },
+    {
+      "minecraft": "26.3",
+      "project": "versions/26.3",
+      "runtimeJava": 25,
+      "artifacts": [
+        {
+          "kind": "main",
+          "path": "versions/26.3/build/libs/ultramarine-recast-fabric-26.3-0.7.0.1fixed.jar",
+          "file": "ultramarine-recast-fabric-26.3-0.7.0.1fixed.jar",
+          "bytes": 5108370,
+          "sha256": "7badc130e7c948e92901162bac96913a7e97a1316254e551e18366b34f51f6cf"
+        },
+        {
+          "kind": "sources",
+          "path": "versions/26.3/build/libs/ultramarine-recast-fabric-26.3-0.7.0.1fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-26.3-0.7.0.1fixed-sources.jar",
+          "bytes": 4738029,
+          "sha256": "106bef1e960b7ccfff473334cfdb9ebb998d3f8982574963086be99c9961e3d1"
+        }
+      ]
+    }
+  ]
+}

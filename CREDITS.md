@@ -2,8 +2,10 @@
 
 ## Ultramarine: Recast (this port)
 
-A port of Ultramarine 0.7 to Minecraft 1.20.1 / Fabric, with the express permission
-of the original authors.
+An unofficial, modified Fabric port of Ultramarine 0.7 for the exact Minecraft
+targets listed in VERSION_SUPPORT.md, distributed under the published upstream
+code and asset licenses. No separate authorization or endorsement from the
+original authors has been documented for this repair.
 
 ## Original Ultramarine authors
 
@@ -32,7 +34,8 @@ The complete credits list including supporters is preserved in
 
 ## Licenses
 
-- Source code and binaries: BSD 3-Clause License
+- Source code: BSD 3-Clause License; binary archives also contain assets under the license below
 - Assets: CC BY-NC 4.0
 
-See [LICENSE](LICENSE) and the preserved [upstream notice](LICENSE-UPSTREAM).
+See [LICENSE](LICENSE), the preserved [upstream notice](LICENSE-UPSTREAM), and
+[NOTICE.md](NOTICE.md) for ownership, modifications and distribution conditions.

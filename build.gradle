@@ -1,6 +1,5 @@
 plugins {
     id 'dev.architectury.loom' version '1.14.473'
-    id 'maven-publish'
 }
 
 version = project.mod_version
@@ -43,7 +42,7 @@ dependencies {
 
     modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:12.1.785"
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
     // Porting Lib 2.3.8 (see gradle.properties -> porting_lib_version).
     // - Compile time: the module jars extracted by scripts/fetch-porting-lib.ps1 are
     //   added from libs/porting-lib (the nested jars of the aggregate jar are not on
@@ -55,7 +54,6 @@ dependencies {
     include "maven.modrinth:porting_lib:${project.porting_lib_version}"
 
     // 可选集成（仅编译期，运行时可选）
-    modCompileOnly "maven.modrinth:jei:${project.jei_version}"
     modCompileOnly "maven.modrinth:jade:${project.jade_version}"
 
     // 开发运行（runClient）所需的运行时依赖
@@ -66,7 +64,7 @@ dependencies {
 }
 
 processResources {
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    duplicatesStrategy = DuplicatesStrategy.FAIL
 
     var replaceProperties = [
             minecraft_version: project.minecraft_version,
@@ -89,12 +87,27 @@ processResources {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = project.java_version.toInteger()
+    options.compilerArgs += ['-Xlint:unchecked']
 }
 
-tasks.named('jar') {
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(project.java_toolchain.toInteger())
+    withSourcesJar()
+}
+
+// Apply the same copyright and license materials to binary and source archives.
+tasks.withType(Jar).matching { it.name in ['jar', 'sourcesJar'] }.configureEach {
     from(project.files('LICENSE', 'LICENSE-UPSTREAM')) {
         rename { "${it}_${project.mod_id}" }
     }
+    from(project.files('NOTICE.md', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md'))
+    from('licenses') { into 'licenses' }
 }
 
 tasks.register('regressionTest', JavaExec) {
@@ -114,7 +127,22 @@ tasks.named('test', Test) {
     failOnNoDiscoveredTests = false
 }
 
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(project.java_toolchain.toInteger())
-    withSourcesJar()
+
+apply from: 'gradle/release-receipt.gradle'
+
+// Optional integration harness, kept outside the production binary and source archive.
+// Run only in an isolated Fabric server. World checks require an explicit JVM flag.
+def runtimeChecksJar = tasks.register('runtimeChecksJar', Jar) {
+    dependsOn testClasses
+    archiveClassifier = 'runtime-checks-dev'
+    from(sourceSets.test.output)
+}
+tasks.register('remapRuntimeChecks', net.fabricmc.loom.task.RemapJarTask) {
+    group = 'verification'
+    description = 'Builds a separate Fabric-loaded integration harness.'
+    dependsOn runtimeChecksJar
+    inputFile = runtimeChecksJar.flatMap { it.archiveFile }
+    archiveClassifier = 'runtime-checks'
+    addNestedDependencies = false
+    classpath.from(sourceSets.main.output)
 }

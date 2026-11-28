@@ -1,0 +1,57 @@
+// Explicit test-only Fabric run in an isolated world (user-authorized EULA).
+def runtimeDirectory = "build/runtime-test-${project.minecraft_version}"
+
+sourceSets {
+    runtimeTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+configurations {
+    runtimeTestImplementation.extendsFrom implementation
+    runtimeTestRuntimeOnly.extendsFrom runtimeOnly
+}
+
+loom {
+    mods {
+        ultramarine { sourceSet sourceSets.main }
+        ultramarine_runtime_checks { sourceSet sourceSets.runtimeTest }
+    }
+    runs {
+        runtimeTest {
+            server()
+            source sourceSets.runtimeTest
+            runDir runtimeDirectory
+            ideConfigGenerated false
+            property 'ultramarine.runtimeChecks', 'true'
+        }
+    }
+}
+
+tasks.named('runRuntimeTest') {
+    dependsOn tasks.named('runtimeTestClasses')
+    doFirst {
+        def runDirectory = layout.projectDirectory.dir(runtimeDirectory).asFile
+        runDirectory.mkdirs()
+        new File(runDirectory, 'eula.txt').text = 'eula=true\n'
+        new File(runDirectory, 'server.properties').text = '''server-ip=127.0.0.1
+server-port=0
+online-mode=false
+level-name=runtime-check-world
+generate-structures=false
+view-distance=2
+simulation-distance=2
+spawn-protection=0
+sync-chunk-writes=true
+'''
+        new File(runDirectory, 'runtime-checks-passed.txt').delete()
+    }
+    doLast {
+        def marker = layout.projectDirectory.file(runtimeDirectory + '/runtime-checks-passed.txt').asFile
+        if (!marker.isFile()) {
+            throw new GradleException('Fabric production runtime checks did not complete; inspect the target-specific build/runtime-test-<minecraft>/logs/latest.log')
+        }
+        logger.lifecycle(marker.text.trim())
+    }
+}

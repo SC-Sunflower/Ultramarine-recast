@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:polished_oak_plank"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "scattered_carrots",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/scattered_carrots"
+}

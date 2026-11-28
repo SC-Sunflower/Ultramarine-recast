@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:orange_basket",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:orange_basket"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "orange_basket",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/orange_basket"
+}

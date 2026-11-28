@@ -18,11 +18,16 @@ public interface DiagonallyPlaceable {
    boolean isDiagonallyPlaceable();
 
    default boolean getDiagonalState(@NotNull BlockPlaceContext pContext) {
-      return Math.round((pContext.getRotation() + 180.0F) / 45.0F) % 2 == 1;
+      return (this.getOctaRotationState(pContext) & 1) != 0;
    }
 
    default int getOctaRotationState(BlockPlaceContext pContext) {
-      return Mth.floor(pContext.getRotation() * 8.0F / 360.0F + 0.5) & 7;
+      return octaRotation(pContext.getRotation());
+   }
+
+   static int octaRotation(float yaw) {
+      // Normalize before rounding so negative and multi-turn yaw share all boundaries.
+      return Mth.floor(Mth.positiveModulo(yaw, 360.0F) / 45.0F + 0.5F) & 7;
    }
 
    default Pair<Direction, Direction> getMainAndShiftedDirections(BlockPlaceContext pContext) {

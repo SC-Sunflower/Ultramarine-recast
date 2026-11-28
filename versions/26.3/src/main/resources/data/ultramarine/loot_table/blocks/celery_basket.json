@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:celery_basket",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:celery_basket"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "celery_basket",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/celery_basket"
+}

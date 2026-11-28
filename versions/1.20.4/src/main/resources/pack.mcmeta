@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": "Ultramarine: Recast",
+    "pack_format": 22,
+    "supported_formats": [
+      22,
+      26
+    ]
+  }
+}

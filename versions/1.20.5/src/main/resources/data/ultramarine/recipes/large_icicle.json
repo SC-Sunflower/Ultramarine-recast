@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+    "ingredient": {
+    "item": "minecraft:ice"
+  },
+  "result": {"id": "ultramarine:large_icicle", "count": 1}
+}

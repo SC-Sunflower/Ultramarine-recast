@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:purple_silk_fabric_roll"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "purple_silk_fabric_roll",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/purple_silk_fabric_roll"
+}

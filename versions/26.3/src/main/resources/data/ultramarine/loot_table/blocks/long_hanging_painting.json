@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:long_hanging_painting"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "long_hanging_painting",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/long_hanging_painting"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:bamboo_tea_basket"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "bamboo_tea_basket",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/bamboo_tea_basket"
+}

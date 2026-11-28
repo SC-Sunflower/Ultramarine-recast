@@ -1,0 +1,136 @@
+plugins {
+    id 'dev.architectury.loom' version '1.14.473'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = "${project.archives_base_name}-fabric-${project.minecraft_version}"
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    maven {
+        name = 'ParchmentMC'
+        url = 'https://maven.parchmentmc.org/'
+    }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+    }
+    maven {
+        url = 'https://maven.shedaniel.me/'
+    }
+}
+
+loom {
+    silentMojangMappingsLicense()
+    accessWidenerPath = file('src/main/resources/ultramarine.accesswidener')
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+    }
+
+    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
+    // 可选集成（仅编译期，运行时可选）
+    modCompileOnly "maven.modrinth:jade:${project.jade_version}"
+
+    // 开发运行（runClient）所需的运行时依赖
+
+    // 反编译产物引用 javax.annotation 注解（Java 11+ 已移除该包）
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+
+    var replaceProperties = [
+            minecraft_version: project.minecraft_version,
+            mod_id           : project.mod_id,
+            mod_name         : project.mod_name,
+            mod_license      : project.mod_license,
+            mod_version      : project.mod_version,
+            mod_authors      : project.mod_authors,
+            mod_description  : project.mod_description,
+            mod_display_url  : project.mod_display_url,
+            mod_issue_tracker: project.mod_issue_tracker,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching('fabric.mod.json') {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = project.java_version.toInteger()
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(project.java_toolchain.toInteger())
+    withSourcesJar()
+}
+
+// Apply the same copyright and license materials to binary and source archives.
+tasks.withType(Jar).matching { it.name in ['jar', 'sourcesJar'] }.configureEach {
+    from(project.files('../../LICENSE', '../../LICENSE-UPSTREAM')) {
+        rename { "${it}_${project.mod_id}" }
+    }
+    from(project.files('../../NOTICE.md', '../../CREDITS.md', '../../THIRD_PARTY_NOTICES.md'))
+    from('../../licenses') { into 'licenses' }
+}
+
+tasks.register('regressionTest', JavaExec) {
+    group = 'verification'
+    description = 'Checks block transforms, collision heights and archaeology probabilities using production methods.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.voxelutopia.ultramarine.world.block.RegressionChecks'
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('regressionTest')
+}
+
+tasks.named('test', Test) {
+    // Tests use a standalone assertion runner, not a JUnit discovery engine.
+    failOnNoDiscoveredTests = false
+}
+
+
+
+
+
+// Optional integration harness, kept outside the production binary and source archive.
+// Run it only in an isolated Fabric server; it does not open or modify a world.
+def runtimeChecksJar = tasks.register('runtimeChecksJar', Jar) {
+    dependsOn testClasses
+    archiveClassifier = 'runtime-checks-dev'
+    from(sourceSets.test.output)
+}
+tasks.register('remapRuntimeChecks', net.fabricmc.loom.task.RemapJarTask) {
+    group = 'verification'
+    description = 'Builds a separate Fabric-loaded integration harness.'
+    dependsOn runtimeChecksJar
+    inputFile = runtimeChecksJar.flatMap { it.archiveFile }
+    archiveClassifier = 'runtime-checks'
+    addNestedDependencies = false
+    classpath.from(sourceSets.main.output)
+}

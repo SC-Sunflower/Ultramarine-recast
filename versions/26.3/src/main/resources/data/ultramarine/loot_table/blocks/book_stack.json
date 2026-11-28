@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:book_stack"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "book_stack",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/book_stack"
+}

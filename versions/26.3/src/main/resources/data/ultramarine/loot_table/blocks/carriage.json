@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:carriage"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "carriage",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/carriage"
+}

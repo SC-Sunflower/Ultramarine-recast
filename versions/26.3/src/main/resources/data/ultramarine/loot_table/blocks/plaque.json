@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:plaque"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "plaque",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/plaque"
+}

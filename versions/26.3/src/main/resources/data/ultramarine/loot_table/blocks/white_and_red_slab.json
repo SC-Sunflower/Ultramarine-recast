@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:white_and_red_slab",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:white_and_red_slab"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "white_and_red_slab",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/white_and_red_slab"
+}

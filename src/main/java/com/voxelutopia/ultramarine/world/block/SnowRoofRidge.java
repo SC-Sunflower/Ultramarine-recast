@@ -22,7 +22,6 @@ import net.minecraft.world.phys.BlockHitResult;
 public interface SnowRoofRidge {
    IntegerProperty SNOW_LAYERS = ModBlockStateProperties.SNOW_LAYERS;
    ImmutableMap<Integer, Integer> SNOW_STAGES = ImmutableMap.ofEntries(
-      new Entry[]{
          Map.entry(0, 0),
          Map.entry(1, 0),
          Map.entry(2, 1),
@@ -39,7 +38,6 @@ public interface SnowRoofRidge {
          Map.entry(13, 4),
          Map.entry(14, 5),
          Map.entry(15, 5)
-      }
    );
    int MAX_SNOW_STAGES = 5;
 

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:weathered_stone_slab",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:weathered_stone_slab"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "weathered_stone_slab",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/weathered_stone_slab"
+}

@@ -9,12 +9,14 @@
 
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$RepoRoot,
     [string]$OutputDir,
     [switch]$DryRun
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($RepoRoot)) { $RepoRoot = Split-Path -Parent $PSScriptRoot }
+. (Join-Path $PSScriptRoot 'release-validation.ps1')
 $root = (Resolve-Path -LiteralPath $RepoRoot).Path
 $properties = @{}
 foreach ($line in Get-Content -LiteralPath (Join-Path $root 'gradle.properties')) {
@@ -24,6 +26,8 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $root 'gradle.properties')
 }
 if (-not $properties.ContainsKey('porting_lib_version')) { throw 'porting_lib_version missing from gradle.properties.' }
 $version = $properties.porting_lib_version
+$dependencyLock = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'release-dependencies.json') -Raw | ConvertFrom-Json
+if ([string]$dependencyLock.porting_lib_version -ne $version) { throw 'Porting Lib version does not match the reviewed release dependency lock.' }
 if (-not $OutputDir) { $OutputDir = Join-Path $root 'libs/porting-lib' }
 if (-not [IO.Path]::IsPathRooted($OutputDir)) { $OutputDir = Join-Path $root $OutputDir }
 $OutputDir = [IO.Path]::GetFullPath($OutputDir)
@@ -47,8 +51,9 @@ $stageDir = Join-Path $tempRoot 'modules'
 try {
     New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
     Invoke-WebRequest -Uri $jarFile.url -OutFile $tempJar
-    if ($jarFile.hashes.sha512 -and (Get-FileHash -LiteralPath $tempJar -Algorithm SHA512).Hash.ToLowerInvariant() -ne [string]$jarFile.hashes.sha512) {
-        throw 'Downloaded Porting Lib jar failed Modrinth SHA-512 verification.'
+    $downloadHash = Get-ReleaseFileHash -LiteralPath $tempJar -Algorithm SHA512
+    if (-not $jarFile.hashes.sha512 -or $downloadHash -ne [string]$jarFile.hashes.sha512 -or $downloadHash -ne [string]$dependencyLock.sha512) {
+        throw 'Downloaded Porting Lib jar failed Modrinth/repository SHA-512 verification.'
     }
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $zip = [IO.Compression.ZipFile]::OpenRead($tempJar)
@@ -76,5 +81,9 @@ try {
     Write-Output "Extracted $($modules.Count) module jars to $OutputDir"
 }
 finally {
-    Remove-Item -LiteralPath $tempRoot -Recurse -Force -ErrorAction SilentlyContinue
+    $resolvedTemp = [IO.Path]::GetFullPath($tempRoot)
+    $expectedTempParent = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar)
+    if ([IO.Path]::GetDirectoryName($resolvedTemp) -eq $expectedTempParent -and [IO.Path]::GetFileName($resolvedTemp) -like 'porting-lib-*') {
+        Remove-Item -LiteralPath $resolvedTemp -Recurse -Force -ErrorAction SilentlyContinue
+    }
 }

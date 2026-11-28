@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:square_palace_lantern"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "square_palace_lantern",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/square_palace_lantern"
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:brownish_red_stone_brick_slab",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:brownish_red_stone_brick_slab"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "brownish_red_stone_brick_slab",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/brownish_red_stone_brick_slab"
+}

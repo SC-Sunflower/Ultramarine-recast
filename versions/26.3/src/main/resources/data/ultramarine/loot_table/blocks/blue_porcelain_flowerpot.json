@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": "minecraft:tool/can_silk_touch",
+              "name": "ultramarine:blue_porcelain_flowerpot"
+            },
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.2
+              },
+              "modifier": [
+                {
+                  "type": "minecraft:apply_bonus",
+                  "enchantment": "minecraft:fortune",
+                  "formula": "minecraft:uniform_bonus_count",
+                  "parameters": {
+                    "bonusMultiplier": 2
+                  }
+                }
+              ],
+              "name": "ultramarine:porcelain_piece"
+            }
+          ]
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "blue_porcelain_flowerpot",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/blue_porcelain_flowerpot"
+}

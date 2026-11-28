@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "minecraft": "1.20.2",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 38,
+      "worldRestartAssertions": 12,
+      "runtimeJava": 17,
+      "verificationLog": "versions/1.20.2-final-packaged-verified.log",
+      "sourceVerificationLog": "versions/1.20.2-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.20.2-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.20.2/build/libs/ultramarine-recast-fabric-1.20.2-0.7.0.1fixed.jar",
+          "size": 4905265,
+          "sha256": "4cae13f5077639b770c4566f0be4ec0a4121617d10745f473697de999c43ce05"
+        },
+        {
+          "path": "versions/1.20.2/build/libs/ultramarine-recast-fabric-1.20.2-0.7.0.1fixed-sources.jar",
+          "size": 4672412,
+          "sha256": "383ee539b94dd01e23e3a2f63f3676c2ea570452c8aff69e2d3e359bad6e7b1f"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.20.2-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.20.3",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 38,
+      "worldRestartAssertions": 12,
+      "runtimeJava": 17,
+      "verificationLog": "versions/1.20.3-final-packaged-verified.log",
+      "sourceVerificationLog": "versions/1.20.3-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.20.3-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.20.3/build/libs/ultramarine-recast-fabric-1.20.3-0.7.0.1fixed.jar",
+          "size": 4906544,
+          "sha256": "80773a694138d06c5f22fe4451f724b8f77754953ea5cbccc3b282de323c680e"
+        },
+        {
+          "path": "versions/1.20.3/build/libs/ultramarine-recast-fabric-1.20.3-0.7.0.1fixed-sources.jar",
+          "size": 4672732,
+          "sha256": "4bad74617c38b65c6d57992e29f6dc60b44b3edc5995f5ddfa5a276147776856"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.20.3-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.20.4",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 38,
+      "worldRestartAssertions": 12,
+      "runtimeJava": 17,
+      "verificationLog": "versions/1.20.4-final-packaged-verified.log",
+      "sourceVerificationLog": "versions/1.20.4-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.20.4-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.20.4/build/libs/ultramarine-recast-fabric-1.20.4-0.7.0.1fixed.jar",
+          "size": 4906544,
+          "sha256": "1a2dce057f32a4b345689d3477312dc6f6cc05042f9910fbfd41be14be936a46"
+        },
+        {
+          "path": "versions/1.20.4/build/libs/ultramarine-recast-fabric-1.20.4-0.7.0.1fixed-sources.jar",
+          "size": 4672733,
+          "sha256": "085c6874a1532fb3b4054379a606d1eee8111d94969da3b137fd239789b13b5b"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.20.4-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.20.5",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 38,
+      "worldRestartAssertions": 12,
+      "runtimeJava": 21,
+      "verificationLog": "versions/1.20.5-final-packaged-verified.log",
+      "sourceVerificationLog": "versions/1.20.5-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.20.5-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.20.5/build/libs/ultramarine-recast-fabric-1.20.5-0.7.0.1fixed.jar",
+          "size": 4909315,
+          "sha256": "0b95a2467c5c21cdd730774be5c2637b5008f568252b2722156cb2286233e313"
+        },
+        {
+          "path": "versions/1.20.5/build/libs/ultramarine-recast-fabric-1.20.5-0.7.0.1fixed-sources.jar",
+          "size": 4675974,
+          "sha256": "eb3cfbfd754834e8af3c2171ca6c68c53dfaa17f2224a15c81841bad59df84ce"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.20.5-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.20.6",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 38,
+      "worldRestartAssertions": 12,
+      "runtimeJava": 21,
+      "verificationLog": "versions/1.20.6-final-packaged-verified.log",
+      "sourceVerificationLog": "versions/1.20.6-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.20.6-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.20.6/build/libs/ultramarine-recast-fabric-1.20.6-0.7.0.1fixed.jar",
+          "size": 4909316,
+          "sha256": "3aa12dd4eb5306862a40870f4d4fd369e63ddc40cc97e5ed5cd5f5aec28448b9"
+        },
+        {
+          "path": "versions/1.20.6/build/libs/ultramarine-recast-fabric-1.20.6-0.7.0.1fixed-sources.jar",
+          "size": 4675974,
+          "sha256": "3fab4f2e57748153029a9689e0bf89fe3adbd8a1da6b02d7ba51ad91401a171d"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.20.6-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.21.2",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 38,
+      "worldRestartAssertions": 142,
+      "runtimeJava": 21,
+      "verificationLog": "versions/1.21.2-dual-trade-tables-verified.log",
+      "sourceVerificationLog": "versions/1.21.2-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.21.2-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.21.2/build/libs/ultramarine-recast-fabric-1.21.2-0.7.0.1fixed.jar",
+          "size": 4925226,
+          "sha256": "53e9a12dbddcff2caefbc45ead9222d7c91340f92bbb3b00c3d72a3e9c8e8cc2"
+        },
+        {
+          "path": "versions/1.21.2/build/libs/ultramarine-recast-fabric-1.21.2-0.7.0.1fixed-sources.jar",
+          "size": 4674095,
+          "sha256": "6cf5162e25d9fc0c1458a1141e00fafccba0cda0aef28ce1767a60cadb5271fd"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.21.2-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.21.3",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 38,
+      "worldRestartAssertions": 142,
+      "runtimeJava": 21,
+      "verificationLog": "versions/1.21.3-dual-trade-tables-verified.log",
+      "sourceVerificationLog": "versions/1.21.3-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.21.3-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.21.3/build/libs/ultramarine-recast-fabric-1.21.3-0.7.0.1fixed.jar",
+          "size": 4925227,
+          "sha256": "cbd1e88c6f85fe3a20033c41bafa35ee17b59bd9661bc615105289f28600636e"
+        },
+        {
+          "path": "versions/1.21.3/build/libs/ultramarine-recast-fabric-1.21.3-0.7.0.1fixed-sources.jar",
+          "size": 4674095,
+          "sha256": "8cff86faaa9f07d8297a68db3675df6458a801924f26b5ee25c29b1ad1aeceb2"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.21.3-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.21.4",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 38,
+      "worldRestartAssertions": 142,
+      "runtimeJava": 21,
+      "verificationLog": "versions/1.21.4-dual-trade-tables-verified.log",
+      "sourceVerificationLog": "versions/1.21.4-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.21.4-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.21.4/build/libs/ultramarine-recast-fabric-1.21.4-0.7.0.1fixed.jar",
+          "size": 5099215,
+          "sha256": "783ad8878f5acce64788988f4cf577bba719ef68f05cad9387e5b1557f35f287"
+        },
+        {
+          "path": "versions/1.21.4/build/libs/ultramarine-recast-fabric-1.21.4-0.7.0.1fixed-sources.jar",
+          "size": 4847842,
+          "sha256": "9a9646d54f8969c05fcd38c1cdf5ae1f67c66f572f079df908c22e0150c1848e"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.21.4-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.21.5",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 38,
+      "worldRestartAssertions": 136,
+      "runtimeJava": 21,
+      "verificationLog": "versions/1.21.5-final-trade-tables-verified.log",
+      "sourceVerificationLog": "versions/1.21.5-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.21.5-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.21.5/build/libs/ultramarine-recast-fabric-1.21.5-0.7.0.1fixed.jar",
+          "size": 5098539,
+          "sha256": "e6dded2d9ed97e7840cff5c54bfcc3064af19634b3e6e18d2d0312b453f6f793"
+        },
+        {
+          "path": "versions/1.21.5/build/libs/ultramarine-recast-fabric-1.21.5-0.7.0.1fixed-sources.jar",
+          "size": 4847646,
+          "sha256": "417f2578f6aee5b2d3c340cc0c279c7e57385182b37546bbe5f9284a3182f606"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.21.5-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.21.6",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 40,
+      "worldRestartAssertions": 136,
+      "runtimeJava": 21,
+      "verificationLog": "versions/1.21.6-final-trade-tables-verified.log",
+      "sourceVerificationLog": "versions/1.21.6-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.21.6-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.21.6/build/libs/ultramarine-recast-fabric-1.21.6-0.7.0.1fixed.jar",
+          "size": 5098628,
+          "sha256": "dc93918ef47c910bfcdc4b9b38da83e9250ec4017e3a83a4fab3765980a00bae"
+        },
+        {
+          "path": "versions/1.21.6/build/libs/ultramarine-recast-fabric-1.21.6-0.7.0.1fixed-sources.jar",
+          "size": 4847480,
+          "sha256": "48451298b1ab763f6fe69aaeae0b4ca4f0d431ff9da9f3f06ba38bf25638f64c"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.21.6-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.21.7",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 40,
+      "worldRestartAssertions": 136,
+      "runtimeJava": 21,
+      "verificationLog": "versions/1.21.7-final-trade-tables-verified.log",
+      "sourceVerificationLog": "versions/1.21.7-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.21.7-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.21.7/build/libs/ultramarine-recast-fabric-1.21.7-0.7.0.1fixed.jar",
+          "size": 5098402,
+          "sha256": "24c306fa2e994b0862cce3d0ff720ae5e1f6a0e627b8e1acd04342c0b3c1fc87"
+        },
+        {
+          "path": "versions/1.21.7/build/libs/ultramarine-recast-fabric-1.21.7-0.7.0.1fixed-sources.jar",
+          "size": 4847429,
+          "sha256": "67a84398194b79c024c6fc4dafcf52cde184f8139c6a1cd8cd6ac67af20d2270"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.21.7-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    },
+    {
+      "minecraft": "1.21.8",
+      "version": "0.7.0.1fixed",
+      "productionAssertions": 1522,
+      "fabricAssertions": 40,
+      "worldRestartAssertions": 136,
+      "runtimeJava": 21,
+      "verificationLog": "versions/1.21.8-final-trade-tables-verified.log",
+      "sourceVerificationLog": "versions/1.21.8-final-source-verified.log",
+      "artifactVerificationLog": "versions/1.21.8-final-matrix-verified.log",
+      "artifacts": [
+        {
+          "path": "versions/1.21.8/build/libs/ultramarine-recast-fabric-1.21.8-0.7.0.1fixed.jar",
+          "size": 5098402,
+          "sha256": "0d8ee2884768bdf9ec497da9217d102971a25e85827f5e4bce526a53cb64b50a"
+        },
+        {
+          "path": "versions/1.21.8/build/libs/ultramarine-recast-fabric-1.21.8-0.7.0.1fixed-sources.jar",
+          "size": 4847429,
+          "sha256": "8bfd9c5ee9c20d157b473fcc15b24d4bcfddc8f18c62c15dfad079dde32fc51e"
+        }
+      ],
+      "packagingVerificationLog": "versions/1.21.8-notice-package-verified.log",
+      "bundledNoticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956"
+    }
+  ]
+}

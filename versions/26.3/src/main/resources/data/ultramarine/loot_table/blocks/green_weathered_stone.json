@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:green_weathered_stone"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "green_weathered_stone",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/green_weathered_stone"
+}

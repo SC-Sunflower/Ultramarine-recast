@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:portrait"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "portrait",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/portrait"
+}

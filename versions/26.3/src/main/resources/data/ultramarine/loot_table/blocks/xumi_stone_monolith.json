@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:xumi_stone_monolith"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "xumi_stone_monolith",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/xumi_stone_monolith"
+}

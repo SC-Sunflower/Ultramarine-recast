@@ -1,0 +1,125 @@
+[
+  {
+    "minecraft": "1.21.9",
+    "project": "versions/1.21.9",
+    "modVersion": "0.7.0.1fixed",
+    "path": "versions/1.21.9/build/libs/ultramarine-recast-fabric-1.21.9-0.7.0.1fixed.jar",
+    "sha256": "f36491063eabb56e01d7f59cf83a82f4154a2ce8c9f18730e80adb9f411d1078",
+    "bytes": 5099607,
+    "playerMixinPresent": true,
+    "artifacts": [
+      {
+        "producer": "remapJar",
+        "path": "versions/1.21.9/build/libs/ultramarine-recast-fabric-1.21.9-0.7.0.1fixed.jar",
+        "sha256": "f36491063eabb56e01d7f59cf83a82f4154a2ce8c9f18730e80adb9f411d1078",
+        "bytes": 5099607
+      },
+      {
+        "producer": "remapSourcesJar",
+        "path": "versions/1.21.9/build/libs/ultramarine-recast-fabric-1.21.9-0.7.0.1fixed-sources.jar",
+        "sha256": "7fab70744547612a360c5b12c6b00663b99cd09f4654d8bd178c36480843a264",
+        "bytes": 4847686
+      }
+    ],
+    "receipt": "versions/1.21.9/build/release-inputs-1.21.9.json",
+    "validation": {
+      "productionTransforms": 1474,
+      "fabricWorldSaveRestart": 120,
+      "buildLog": "versions/1.21.9-final-verified.log",
+      "archiveValidation": "scripts/validate-matrix.py; all8 PASS",
+      "resourceValidation": "6578 JSON; 33896 references",
+      "loadedSoundTemplateAndCarpetRecipe": true,
+      "runtimeDirectory": "versions/1.21.9/build/runtime-test-1.21.9",
+      "sameJvmTradeLifecycle": true,
+      "releaseDatagenEntrypoint": false,
+      "experimentalTradeTable": true,
+      "licenseRebuildLog": "versions/1.21.9-license-refresh.log",
+      "licenseRebuild": "Gradle build PASS; prior isolated-world runtime evidence retained",
+      "noticeRebuildLog": "versions/1.21.9-notice-refresh.log",
+      "noticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956",
+      "noticeRebuild": "Latest frozen NOTICE repackaged; Gradle build and exact-target archive validation PASS; prior runtime evidence retained"
+    }
+  },
+  {
+    "minecraft": "1.21.10",
+    "project": "versions/1.21.10",
+    "modVersion": "0.7.0.1fixed",
+    "path": "versions/1.21.10/build/libs/ultramarine-recast-fabric-1.21.10-0.7.0.1fixed.jar",
+    "sha256": "73692a30c399e15c41f0a6d121f3237f10a33ef9d1131483ce8b4cab2d061613",
+    "bytes": 5099606,
+    "playerMixinPresent": true,
+    "artifacts": [
+      {
+        "producer": "remapJar",
+        "path": "versions/1.21.10/build/libs/ultramarine-recast-fabric-1.21.10-0.7.0.1fixed.jar",
+        "sha256": "73692a30c399e15c41f0a6d121f3237f10a33ef9d1131483ce8b4cab2d061613",
+        "bytes": 5099606
+      },
+      {
+        "producer": "remapSourcesJar",
+        "path": "versions/1.21.10/build/libs/ultramarine-recast-fabric-1.21.10-0.7.0.1fixed-sources.jar",
+        "sha256": "c00461b1bfa45fc8adfc2a0f6b5cc5b82f40604702e3cf396e3dc324af575c19",
+        "bytes": 4847685
+      }
+    ],
+    "receipt": "versions/1.21.10/build/release-inputs-1.21.10.json",
+    "validation": {
+      "productionTransforms": 1474,
+      "fabricWorldSaveRestart": 120,
+      "buildLog": "versions/1.21.10-final-verified.log",
+      "archiveValidation": "scripts/validate-matrix.py; all8 PASS",
+      "resourceValidation": "6578 JSON; 33896 references",
+      "loadedSoundTemplateAndCarpetRecipe": true,
+      "runtimeDirectory": "versions/1.21.10/build/runtime-test-1.21.10",
+      "sameJvmTradeLifecycle": true,
+      "releaseDatagenEntrypoint": false,
+      "experimentalTradeTable": true,
+      "licenseRebuildLog": "versions/1.21.10-license-refresh.log",
+      "licenseRebuild": "Gradle build PASS; prior isolated-world runtime evidence retained",
+      "noticeRebuildLog": "versions/1.21.10-notice-refresh.log",
+      "noticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956",
+      "noticeRebuild": "Latest frozen NOTICE repackaged; Gradle build and exact-target archive validation PASS; prior runtime evidence retained"
+    }
+  },
+  {
+    "minecraft": "1.21.11",
+    "project": "versions/1.21.11",
+    "modVersion": "0.7.0.1fixed",
+    "path": "versions/1.21.11/build/libs/ultramarine-recast-fabric-1.21.11-0.7.0.1fixed.jar",
+    "sha256": "4b936be06a49daf8c6183a87f75c31c94230b8c9f8474501e5a5f78562886863",
+    "bytes": 5099776,
+    "playerMixinPresent": true,
+    "artifacts": [
+      {
+        "producer": "remapJar",
+        "path": "versions/1.21.11/build/libs/ultramarine-recast-fabric-1.21.11-0.7.0.1fixed.jar",
+        "sha256": "4b936be06a49daf8c6183a87f75c31c94230b8c9f8474501e5a5f78562886863",
+        "bytes": 5099776
+      },
+      {
+        "producer": "remapSourcesJar",
+        "path": "versions/1.21.11/build/libs/ultramarine-recast-fabric-1.21.11-0.7.0.1fixed-sources.jar",
+        "sha256": "49678e91c6999d8cf604f1541f0e94c1f1fa0ff6aa7d5edebea0092cf16442f8",
+        "bytes": 4847424
+      }
+    ],
+    "receipt": "versions/1.21.11/build/release-inputs-1.21.11.json",
+    "validation": {
+      "productionTransforms": 1474,
+      "fabricWorldSaveRestart": 120,
+      "buildLog": "versions/1.21.11-final-verified.log",
+      "archiveValidation": "scripts/validate-matrix.py; all8 PASS",
+      "resourceValidation": "6578 JSON; 33896 references",
+      "loadedSoundTemplateAndCarpetRecipe": true,
+      "runtimeDirectory": "versions/1.21.11/build/runtime-test-1.21.11",
+      "sameJvmTradeLifecycle": true,
+      "releaseDatagenEntrypoint": false,
+      "experimentalTradeTable": true,
+      "licenseRebuildLog": "versions/1.21.11-license-refresh.log",
+      "licenseRebuild": "Gradle build PASS; prior isolated-world runtime evidence retained",
+      "noticeRebuildLog": "versions/1.21.11-notice-refresh.log",
+      "noticeSha256": "0d97de5679df4066d1286f5bbe66ff6231ce23357f2260cd54b11028a82b6956",
+      "noticeRebuild": "Latest frozen NOTICE repackaged; Gradle build and exact-target archive validation PASS; prior runtime evidence retained"
+    }
+  }
+]

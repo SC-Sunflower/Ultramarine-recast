@@ -24,9 +24,6 @@
     "main": [
       "com.voxelutopia.ultramarine.Ultramarine"
     ],
-    "fabric-datagen": [
-      "com.voxelutopia.ultramarine.data.ModDataGenerator"
-    ],
     "jade": [
       "com.voxelutopia.ultramarine.client.integration.jade.UltramarineJadePlugin"
     ],

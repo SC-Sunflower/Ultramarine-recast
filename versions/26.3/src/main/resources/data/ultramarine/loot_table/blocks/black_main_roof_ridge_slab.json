@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:black_main_roof_ridge_slab",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:black_main_roof_ridge_slab"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "black_main_roof_ridge_slab",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/black_main_roof_ridge_slab"
+}

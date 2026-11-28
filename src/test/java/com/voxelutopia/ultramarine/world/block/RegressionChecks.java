@@ -4,6 +4,12 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.voxelutopia.ultramarine.data.loot.ReplaceToSingleItemLootModifier;
 import com.voxelutopia.ultramarine.world.block.state.StackableBlockType;
+import com.voxelutopia.ultramarine.world.block.entity.BottleGourdBlockEntity;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
 import net.fabricmc.fabric.api.loot.v2.LootTableSource;
 import net.minecraft.SharedConstants;
@@ -36,6 +42,10 @@ public final class RegressionChecks {
         checkDecorativeTransforms();
         checkHalfBlockCollision();
         checkArchaeologyWeights();
+        checkDirectionalSlabTransforms();
+        checkPlacementAngles();
+        checkRoofShapes();
+        checkGourdPersistence();
         System.out.println("PASS: " + checks + " production behavior assertions (no game world started)");
     }
 
@@ -121,6 +131,93 @@ public final class RegressionChecks {
             require(Math.abs(chance - (rarity.equals("rare") ? 0.1 : 0.2)) < 1e-12, "archaeology probability");
             require(LootTableEvents.REPLACE.invoker().replaceLootTable(null, null, id, original, LootTableSource.DATA_PACK) == null, "data pack override preserved");
         }
+    }
+
+    private static void checkDirectionalSlabTransforms() {
+        BaseHorizontalDirectionalSlab slab = new BaseHorizontalDirectionalSlab(BaseBlockProperty.TILE.copy());
+        for (BlockState state : slab.getStateDefinition().getPossibleStates()) {
+            for (Rotation rotation : Rotation.values()) {
+                BlockState actual = slab.rotate(state, rotation);
+                require(actual.getValue(BaseHorizontalDirectionalSlab.FACING) == rotation.rotate(state.getValue(BaseHorizontalDirectionalSlab.FACING)), "ridge slab facing rotation");
+                require(actual.getValue(BaseHorizontalDirectionalSlab.TYPE) == state.getValue(BaseHorizontalDirectionalSlab.TYPE), "ridge slab layer preserved");
+                require(actual.getValue(BaseHorizontalDirectionalSlab.WATERLOGGED) == state.getValue(BaseHorizontalDirectionalSlab.WATERLOGGED), "ridge slab water preserved");
+            }
+            for (Mirror mirror : Mirror.values()) {
+                BlockState actual = slab.mirror(state, mirror);
+                require(actual.getValue(BaseHorizontalDirectionalSlab.FACING) == mirror.mirror(state.getValue(BaseHorizontalDirectionalSlab.FACING)), "ridge slab facing mirror");
+                require(slab.mirror(actual, mirror).equals(state), "ridge slab double mirror restores state");
+                require(actual.getValue(BaseHorizontalDirectionalSlab.TYPE) == state.getValue(BaseHorizontalDirectionalSlab.TYPE), "ridge slab mirror layer preserved");
+                require(actual.getValue(BaseHorizontalDirectionalSlab.WATERLOGGED) == state.getValue(BaseHorizontalDirectionalSlab.WATERLOGGED), "ridge slab mirror water preserved");
+            }
+        }
+    }
+
+    private static void checkPlacementAngles() {
+        for (int octant = 0; octant < 8; octant++) {
+            float center = octant * 45.0F;
+            for (int turn = -4; turn <= 4; turn++) {
+                require(DiagonallyPlaceable.octaRotation(center + turn * 360.0F) == octant, "multi-turn placement direction");
+                require(DiagonallyPlaceable.octaRotation(center - 22.5F + turn * 360.0F) == octant, "lower octant boundary");
+                require(DiagonallyPlaceable.octaRotation(center + 22.5F + turn * 360.0F) == ((octant + 1) & 7), "upper octant boundary");
+                require(DiagonallyPlaceable.octaRotation(center + 22.49F + turn * 360.0F) == octant, "inside octant boundary");
+            }
+        }
+    }
+
+    private static void checkRoofShapes() {
+        for (RoofTiles.RoofTileType type : RoofTiles.RoofTileType.values()) {
+            RoofTiles tile = new RoofTiles(DyeColor.BLACK, type);
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                for (boolean shifted : new boolean[]{false, true}) {
+                    BlockState state = tile.defaultBlockState().setValue(RoofTiles.FACING, facing).setValue(RoofTiles.SHIFTED, shifted);
+                    var first = tile.getShape(state, null, BlockPos.ZERO, CollisionContext.empty());
+                    require(first == tile.getShape(state, null, BlockPos.ZERO, CollisionContext.empty()), "roof shape reused");
+                    require(first.min(Direction.Axis.Y) == (shifted ? -0.5 : 0.0), "roof shape base height");
+                    require(first.max(Direction.Axis.Y) == (type == RoofTiles.RoofTileType.STAIRS ? 1.0 : 0.5) - (shifted ? 0.5 : 0.0), "roof shape upper height");
+                }
+            }
+        }
+    }
+
+    private static final class GourdFixture extends BottleGourdBlockEntity {
+        GourdFixture() {
+            super(BlockEntityType.CHEST, BlockPos.ZERO, Blocks.CHEST.defaultBlockState());
+        }
+    }
+
+    private static void checkGourdPersistence() {
+        GourdFixture gourd = new GourdFixture();
+        require(!gourd.hasCharges() && gourd.takePotionCharge().isEmpty(), "new gourd is empty");
+        require(!gourd.addPotionCharge(Potions.EMPTY), "empty potion rejected");
+        for (int charge = 1; charge <= BottleGourdBlockEntity.MAX_CHARGE; charge++) {
+            require(gourd.addPotionCharge(Potions.HEALING), "instant potion accepted");
+            require(gourd.getCharges() == charge, "one potion adds one charge");
+        }
+        require(!gourd.addPotionCharge(Potions.HEALING), "full gourd rejected");
+        require(!gourd.addPotionCharge(Potions.SWIFTNESS), "mixed potion rejected");
+        GourdFixture clientSnapshot = new GourdFixture();
+        clientSnapshot.load(gourd.getUpdateTag());
+        require(clientSnapshot.getCharges() == 6 && clientSnapshot.getPotion() == Potions.HEALING, "initial chunk update contains potion and charges");
+        for (int charge = 5; charge >= 0; charge--) {
+            require(gourd.takePotionCharge().orElse(null) == Potions.HEALING, "drink returns stored instant potion");
+            require(gourd.getCharges() == charge, "drink consumes one charge");
+            clientSnapshot.load(gourd.getUpdateTag());
+            require(clientSnapshot.getCharges() == charge, "later update contains remaining charges");
+        }
+        require(!gourd.hasCharges() && gourd.takePotionCharge().isEmpty(), "empty gourd cannot overdraw");
+        require(gourd.addPotionCharge(Potions.SWIFTNESS), "empty gourd can change potion type");
+        GourdFixture restored = new GourdFixture();
+        restored.load(gourd.saveWithoutMetadata());
+        require(restored.getPotion() == Potions.SWIFTNESS && restored.getCharges() == 1, "duration potion survives persistence");
+        CompoundTag corrupt = new CompoundTag();
+        corrupt.putString("Potion", "INVALID POTION");
+        corrupt.putInt("Charges", 1000);
+        corrupt.putBoolean("Filled", true);
+        restored.load(corrupt);
+        require(!restored.hasCharges() && restored.getCharges() == 0, "invalid potion data recovers empty");
+        corrupt.putString("Potion", "minecraft:swiftness");
+        restored.load(corrupt);
+        require(restored.getCharges() == BottleGourdBlockEntity.MAX_CHARGE, "charge count clamped to capacity");
     }
 
     private static void require(boolean condition, String message) {

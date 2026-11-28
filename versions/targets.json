@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "modVersion": "0.7.0.1fixed",
+  "loader": "fabric",
+  "targets": [
+    {
+      "minecraft": "1.20",
+      "project": "versions/1.20",
+      "java": 21,
+      "runtimeJava": 17
+    },
+    {
+      "minecraft": "1.20.1",
+      "project": ".",
+      "java": 21,
+      "runtimeJava": 17
+    },
+    {
+      "minecraft": "1.20.2",
+      "project": "versions/1.20.2",
+      "java": 21,
+      "runtimeJava": 17
+    },
+    {
+      "minecraft": "1.20.3",
+      "project": "versions/1.20.3",
+      "java": 21,
+      "runtimeJava": 17
+    },
+    {
+      "minecraft": "1.20.4",
+      "project": "versions/1.20.4",
+      "java": 21,
+      "runtimeJava": 17
+    },
+    {
+      "minecraft": "1.20.5",
+      "project": "versions/1.20.5",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.20.6",
+      "project": "versions/1.20.6",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21",
+      "project": "versions/1.21",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.1",
+      "project": "versions/1.21.1",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.2",
+      "project": "versions/1.21.2",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.3",
+      "project": "versions/1.21.3",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.4",
+      "project": "versions/1.21.4",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.5",
+      "project": "versions/1.21.5",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.6",
+      "project": "versions/1.21.6",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.7",
+      "project": "versions/1.21.7",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.8",
+      "project": "versions/1.21.8",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.9",
+      "project": "versions/1.21.9",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.10",
+      "project": "versions/1.21.10",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "1.21.11",
+      "project": "versions/1.21.11",
+      "java": 21,
+      "runtimeJava": 21
+    },
+    {
+      "minecraft": "26.1",
+      "project": "versions/26.1",
+      "java": 25,
+      "runtimeJava": 25
+    },
+    {
+      "minecraft": "26.1.1",
+      "project": "versions/26.1",
+      "java": 25,
+      "runtimeJava": 25,
+      "properties": {
+        "minecraft_version": "26.1.1"
+      }
+    },
+    {
+      "minecraft": "26.1.2",
+      "project": "versions/26.1",
+      "java": 25,
+      "runtimeJava": 25,
+      "properties": {
+        "minecraft_version": "26.1.2"
+      }
+    },
+    {
+      "minecraft": "26.2",
+      "project": "versions/26.2",
+      "java": 25,
+      "runtimeJava": 25
+    },
+    {
+      "minecraft": "26.3",
+      "project": "versions/26.3",
+      "java": 25,
+      "runtimeJava": 25
+    }
+  ]
+}

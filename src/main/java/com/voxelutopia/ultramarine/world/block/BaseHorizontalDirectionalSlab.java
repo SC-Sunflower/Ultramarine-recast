@@ -5,6 +5,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -51,6 +53,16 @@ public class BaseHorizontalDirectionalSlab extends BaseSlab implements SimpleWat
       return !(pContext.getClickLocation().y - blockpos.getY() > 0.5)
          ? blockstate1
          : (BlockState)blockstate1.setValue(TYPE, SlabType.TOP);
+   }
+
+   @Override
+   public BlockState rotate(BlockState state, Rotation rotation) {
+      return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+   }
+
+   @Override
+   public BlockState mirror(BlockState state, Mirror mirror) {
+      return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
    }
 
    protected void createBlockStateDefinition(Builder<Block, BlockState> pBuilder) {

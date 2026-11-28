@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:knife_rest"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "knife_rest",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/knife_rest"
+}

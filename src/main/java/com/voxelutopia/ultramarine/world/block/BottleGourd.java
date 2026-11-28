@@ -33,46 +33,54 @@ public class BottleGourd extends DecorativeBlock implements EntityBlock {
       super(builder);
    }
 
+   @Override
    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
       ItemStack item = pPlayer.getItemInHand(pHand);
       Optional<BottleGourdBlockEntity> optionalBlockEntity = pLevel.getBlockEntity(pPos, BlockEntityRegistry.BOTTLE_GOURD);
-      if (!optionalBlockEntity.isPresent()) {
+      if (optionalBlockEntity.isEmpty()) {
          return InteractionResult.PASS;
       }
 
       BottleGourdBlockEntity blockEntity = optionalBlockEntity.get();
       if (item.is(Items.POTION)) {
          Potion potion = PotionUtils.getPotion(item);
-         if (blockEntity.addPotionCharge(potion)) {
-            if (!pLevel.isClientSide() && !pPlayer.getAbilities().instabuild) {
-               item.shrink(1);
-               ItemHandlerHelper.giveItemToPlayer(pPlayer, new ItemStack(Items.GLASS_BOTTLE));
-            }
-
-            pLevel.playSound(null, pPos, SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 1.0F, 1.0F);
-            return InteractionResult.sidedSuccess(pLevel.isClientSide);
-         }
-      } else if (blockEntity.hasCharges()) {
-         Optional<Potion> potion1 = blockEntity.takePotionCharge();
-         if (!potion1.isPresent()) {
+         if (!blockEntity.canAddPotionCharge(potion)) {
             return InteractionResult.PASS;
          }
-
-         if (!pLevel.isClientSide()) {
-            for (MobEffectInstance effectInstance : potion1.get().getEffects()) {
-               if (effectInstance.getEffect().isInstantenous()) {
-                  effectInstance.getEffect().applyInstantenousEffect(pPlayer, pPlayer, pPlayer, effectInstance.getAmplifier(), 1.0);
-               } else {
-                  pPlayer.addEffect(new MobEffectInstance(effectInstance));
-               }
-            }
+         if (pLevel.isClientSide) {
+            return InteractionResult.SUCCESS;
          }
-
-         pLevel.playSound(null, pPlayer, SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 1.0F, 1.0F);
-         return InteractionResult.sidedSuccess(pLevel.isClientSide);
+         if (!blockEntity.addPotionCharge(potion)) {
+            return InteractionResult.CONSUME;
+         }
+         if (!pPlayer.getAbilities().instabuild) {
+            item.shrink(1);
+            ItemHandlerHelper.giveItemToPlayer(pPlayer, new ItemStack(Items.GLASS_BOTTLE));
+         }
+         pLevel.playSound(null, pPos, SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 1.0F, 1.0F);
+         return InteractionResult.CONSUME;
       }
 
-      return InteractionResult.PASS;
+      // The client may try the other hand after PASS. Only the main hand can drink,
+      // and all charge/effect changes are committed once on the server.
+      if (pHand != InteractionHand.MAIN_HAND || !blockEntity.hasCharges()) {
+         return InteractionResult.PASS;
+      }
+      if (pLevel.isClientSide) {
+         return InteractionResult.SUCCESS;
+      }
+      Optional<Potion> charge = blockEntity.takePotionCharge();
+      if (charge.isPresent()) {
+         for (MobEffectInstance effect : charge.get().getEffects()) {
+            if (effect.getEffect().isInstantenous()) {
+               effect.getEffect().applyInstantenousEffect(pPlayer, pPlayer, pPlayer, effect.getAmplifier(), 1.0);
+            } else {
+               pPlayer.addEffect(new MobEffectInstance(effect));
+            }
+         }
+         pLevel.playSound(null, pPlayer, SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 1.0F, 1.0F);
+      }
+      return InteractionResult.CONSUME;
    }
 
    public void playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer) {

@@ -3,13 +3,14 @@
 
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$RepoRoot,
     [string]$SourceJar,
     [string]$ReleaseDir,
     [switch]$DryRun
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($RepoRoot)) { $RepoRoot = Split-Path -Parent $PSScriptRoot }
 $RepoRoot = (Resolve-Path -LiteralPath $RepoRoot).Path
 if (-not $ReleaseDir) { $ReleaseDir = Join-Path $RepoRoot 'release' }
 if (-not [IO.Path]::IsPathRooted($ReleaseDir)) { $ReleaseDir = Join-Path $RepoRoot $ReleaseDir }
@@ -43,35 +44,33 @@ if ($DryRun -and -not (Test-Path -LiteralPath $SourceJar -PathType Leaf)) {
 }
 if (-not (Test-Path -LiteralPath $SourceJar -PathType Leaf)) { throw "Built jar not found: $SourceJar. Run the project build first." }
 
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-$archive = [IO.Compression.ZipFile]::OpenRead($SourceJar)
-try {
-    $entry = $archive.GetEntry('fabric.mod.json')
-    if ($null -eq $entry) { throw "fabric.mod.json missing from $SourceJar" }
-    $reader = [IO.StreamReader]::new($entry.Open())
-    try { $metadata = $reader.ReadToEnd() | ConvertFrom-Json -ErrorAction Stop }
-    finally { $reader.Dispose() }
-}
-finally { $archive.Dispose() }
-if ($metadata.id -ne $properties.mod_id) { throw "Unexpected mod id '$($metadata.id)' in $SourceJar" }
-if ([string]$metadata.version -ne $modVersion) { throw "Jar mod version '$($metadata.version)' does not match gradle.properties ($modVersion)" }
-$mcDependency = [string]$metadata.depends.minecraft
-if ([string]::IsNullOrWhiteSpace($mcDependency)) { throw 'fabric.mod.json does not declare a Minecraft dependency.' }
-if ($mcDependency -ne $minecraftVersion) { throw "Jar Minecraft target '$mcDependency' does not match gradle.properties ($minecraftVersion)." }
+. (Join-Path $PSScriptRoot 'release-validation.ps1')
+Assert-ReleaseArchive -JarPath $SourceJar -ProjectRoot $RepoRoot -RequireReceipt
 
 $destination = Join-Path $ReleaseDir $expectedName
 Write-Output "Minecraft target: $minecraftVersion"
 Write-Output "Artifact: $destination"
-Write-Output "Declared Minecraft dependency: $mcDependency"
+Write-Output "Declared Minecraft dependency: $minecraftVersion"
 if ($DryRun) {
     Write-Output '[dry-run] No files were written.'
     exit 0
 }
 
 New-Item -ItemType Directory -Force -Path $ReleaseDir | Out-Null
-Copy-Item -LiteralPath $SourceJar -Destination $destination -Force
-if ((Get-FileHash -LiteralPath $SourceJar -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash) {
-    Remove-Item -LiteralPath $destination -Force -ErrorAction SilentlyContinue
-    throw 'Copied artifact failed SHA-256 verification.'
+$temporaryDestination = Join-Path $ReleaseDir ('.' + $expectedName + '.' + [guid]::NewGuid().ToString('N') + '.tmp')
+try {
+    Copy-Item -LiteralPath $SourceJar -Destination $temporaryDestination
+    if ((Get-ReleaseFileHash -LiteralPath $SourceJar) -ne (Get-ReleaseFileHash -LiteralPath $temporaryDestination)) {
+        throw 'Copied artifact failed SHA-256 verification.'
+    }
+    if (Test-Path -LiteralPath $destination -PathType Leaf) {
+        $replacementBackup = $temporaryDestination + '.backup'
+        [IO.File]::Replace($temporaryDestination, $destination, $replacementBackup)
+        Remove-Item -LiteralPath $replacementBackup -Force
+    }
+    else { Move-Item -LiteralPath $temporaryDestination -Destination $destination }
+}
+finally {
+    if (Test-Path -LiteralPath $temporaryDestination) { Remove-Item -LiteralPath $temporaryDestination -Force }
 }
 Write-Output "Created $destination"

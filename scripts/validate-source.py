@@ -4,19 +4,19 @@ from __future__ import annotations
 
 import argparse
 import ast
-import io
+import importlib.util
 import json
-import re
-import zipfile
 from pathlib import Path
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path)
+    parser.add_argument("--project", type=Path, help="Validate a version project resource tree")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    resources = root / "src/main/resources"
+    project = args.project.resolve() if args.project else root
+    resources = project / "src/main/resources"
     documents = {}
     for path in resources.rglob("*.json"):
         documents[path] = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -50,39 +50,29 @@ def main() -> None:
     for path, document in documents.items():
         if "/assets/" in path.as_posix():
             visit(document)
-    templates = json.loads((resources / "data/ultramarine/tags/items/chisel_templates.json").read_text())
+    template_path = resources / "data/ultramarine/tags/items/chisel_templates.json"
+    if not template_path.exists():
+        template_path = resources / "data/ultramarine/tags/item/chisel_templates.json"
+    templates = json.loads(template_path.read_text())
     assert "ultramarine:carved_wool_template" in templates["values"]
+    book = json.loads((resources / "data/ultramarine/patchouli_books/tiangong_kaiwu/book.json").read_text(encoding="utf8"))
+    assert book["creative_tab"] == "ultramarine:tools_tab", "Patchouli book must use the registered creative tab"
+    metadata = json.loads((resources / "fabric.mod.json").read_text(encoding="utf8"))
+    assert "fabric-datagen" not in metadata.get("entrypoints", {}), "Release metadata advertises an unconfigured datagen run"
     mixins = json.loads((resources / "ultramarine.mixins.json").read_text())
     assert "PlayerMixin" in mixins["mixins"]
     for path in (root / "scripts").glob("*.py"):
         ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
     print(f"PASS: {len(documents)} JSON files, {count} internal model/texture references, Python syntax")
 
+    if args.jar and project != root:
+        parser.error("Use validate-matrix.py for version-project archives")
     if args.jar:
-        properties = dict(re.findall(r"^([\w.]+)=(.*)$", (root / "gradle.properties").read_text(), re.M))
-        with zipfile.ZipFile(args.jar) as archive:
-            assert archive.testzip() is None
-            metadata = json.loads(archive.read("fabric.mod.json"))
-            assert metadata["id"] == properties["mod_id"]
-            assert metadata["version"] == properties["mod_version"]
-            assert metadata["depends"]["minecraft"] == properties["minecraft_version"]
-            assert "LICENSE_ultramarine" in archive.namelist()
-            assert "LICENSE-UPSTREAM_ultramarine" in archive.namelist()
-            nested_count = 0
-
-            def nested_metadata(parent):
-                nonlocal nested_count
-                data = json.loads(parent.read("fabric.mod.json"))
-                for entry in data.get("jars", []):
-                    with zipfile.ZipFile(io.BytesIO(parent.read(entry["file"]))) as nested:
-                        assert nested.testzip() is None
-                        nested_count += 1
-                        nested_metadata(nested)
-
-            nested_metadata(archive)
-            assert nested_count >= 39, f"Incomplete nested dependencies: {nested_count}"
-            assert not any(name.startswith("com/voxelutopia/ultramarine/world/block/RegressionChecks") for name in archive.namelist())
-            print(f"PASS: JAR id/version/target/license, ZIP integrity and {nested_count} nested dependencies")
+        spec = importlib.util.spec_from_file_location("release_validator", root / "scripts/validate-release.py")
+        validator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(validator)
+        nested_count = validator.validate_release(args.jar, root)
+        print(f"PASS: release structure, ZIP CRC, license contents and {nested_count} pinned recursive dependencies")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:ming_blue_gilded_jinzhuomo_shinianyu_xuanzi_fangxin"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "ming_blue_gilded_jinzhuomo_shinianyu_xuanzi_fangxin",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/ming_blue_gilded_jinzhuomo_shinianyu_xuanzi_fangxin"
+}

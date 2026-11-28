@@ -28,7 +28,7 @@ public abstract class ItemEntityMixin {
             return;
         }
         ItemStack stack = self.getItem();
-        if (self.isInWater() && stack.is(ItemRegistry.FIRED_BRICK) && this.age + 1 >= 6000) {
+        if (stack.is(ItemRegistry.FIRED_BRICK) && this.age + 1 >= 6000 && self.isInWater()) {
             self.setItem(new ItemStack(ItemRegistry.CYAN_BRICK, stack.getCount()));
             self.level().playSound(null, self, SoundEvents.LAVA_EXTINGUISH, SoundSource.NEUTRAL, 0.5F, 1.0F);
             this.age -= 6000;

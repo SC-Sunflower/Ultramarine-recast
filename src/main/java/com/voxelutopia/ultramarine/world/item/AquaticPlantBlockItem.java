@@ -26,6 +26,6 @@ public class AquaticPlantBlockItem extends BlockItem {
       BlockHitResult blockhitresult = getPlayerPOVHitResult(pLevel, pPlayer, Fluid.SOURCE_ONLY);
       BlockHitResult blockhitresult1 = blockhitresult.withPosition(blockhitresult.getBlockPos().above());
       InteractionResult interactionresult = super.useOn(new UseOnContext(pPlayer, pHand, blockhitresult1));
-      return new InteractionResultHolder(interactionresult, pPlayer.getItemInHand(pHand));
+      return new InteractionResultHolder<>(interactionresult, pPlayer.getItemInHand(pHand));
    }
 }

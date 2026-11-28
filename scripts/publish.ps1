@@ -3,13 +3,14 @@
 
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$RepoRoot,
     [string]$SourceJar,
     [string]$ReleaseDir,
     [switch]$DryRun
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($RepoRoot)) { $RepoRoot = Split-Path -Parent $PSScriptRoot }
 $RepoRoot = (Resolve-Path -LiteralPath $RepoRoot).Path
 $scriptPath = Join-Path $RepoRoot 'scripts\make-versioned-jars.ps1'
 if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) { throw "Packaging script missing: $scriptPath" }

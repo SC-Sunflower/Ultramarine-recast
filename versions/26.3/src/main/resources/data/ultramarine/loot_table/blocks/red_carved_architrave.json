@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:red_carved_architrave",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:red_carved_architrave"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "red_carved_architrave",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/red_carved_architrave"
+}

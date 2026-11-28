@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:loong_tuanhua"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "loong_tuanhua",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/loong_tuanhua"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:teahouse_flag"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "teahouse_flag",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/teahouse_flag"
+}

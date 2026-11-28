@@ -1,0 +1,32 @@
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+
+// A local association with the Gradle producer, not a signature or runtime test.
+def releaseBinary = tasks.named('remapJar')
+def releaseReceipt = tasks.register('releaseReceipt') {
+    group = 'verification'
+    description = 'Records the exact canonical remapJar input for release validation.'
+    dependsOn releaseBinary
+    inputs.file(releaseBinary.flatMap { it.archiveFile })
+    inputs.property('minecraftVersion', project.minecraft_version)
+    inputs.property('modVersion', project.mod_version)
+    outputs.file(layout.buildDirectory.file('release-inputs.json'))
+    doLast {
+        def binary = releaseBinary.get().archiveFile.get().asFile
+        def digest = MessageDigest.getInstance('SHA-256')
+        binary.withInputStream { stream ->
+            byte[] buffer = new byte[65536]
+            int count
+            while ((count = stream.read(buffer)) > 0) { digest.update(buffer, 0, count) }
+        }
+        def receipt = [schemaVersion: 1, producer: 'remapJar',
+                       minecraftVersion: project.minecraft_version,
+                       modVersion: project.mod_version,
+                       artifact: [path: project.relativePath(binary).replace('\\', '/'),
+                                  sha256: digest.digest().encodeHex().toString()]]
+        def output = layout.buildDirectory.file('release-inputs.json').get().asFile
+        output.parentFile.mkdirs()
+        output.setText(JsonOutput.prettyPrint(JsonOutput.toJson(receipt)) + '\n', 'UTF-8')
+    }
+}
+tasks.named('build') { dependsOn releaseReceipt }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:carved_stone_beam"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "carved_stone_beam",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/carved_stone_beam"
+}

@@ -64,7 +64,7 @@ public class DecorativeBlock extends HorizontalDirectionalBlock implements BaseB
       this.noCollision = noCollision;
       this.noFenceConnect = noFenceConnect;
       this.offsetDirection = offset;
-      net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> stateDefinationBuilder = new net.minecraft.world.level.block.state.StateDefinition.Builder(
+      net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> stateDefinationBuilder = new net.minecraft.world.level.block.state.StateDefinition.Builder<>(
          this
       );
       this.createBlockStateDefinition(stateDefinationBuilder);

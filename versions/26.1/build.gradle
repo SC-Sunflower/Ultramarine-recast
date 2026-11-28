@@ -1,0 +1,122 @@
+plugins {
+    id 'dev.architectury.loom-no-remap' version '1.17.493'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = "${project.archives_base_name}-fabric-${project.minecraft_version}"
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+        content { includeGroupByRegex 'net\\.fabricmc.*' }
+    }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven {
+        url = 'https://maven.shedaniel.me/'
+        content { includeGroupByRegex 'me\\.shedaniel.*' }
+    }
+    maven {
+        url = 'https://maven.architectury.dev/'
+        content { includeGroup 'dev.architectury' }
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/ultramarine.accesswidener')
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // Minecraft 26.1+ is not obfuscated: no mappings are needed and mod jars are used as-is.
+    implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    compileOnly "maven.modrinth:rei:${project.rei_version}"
+    compileOnly "dev.architectury:architectury-fabric:20.0.6"
+    compileOnly "maven.modrinth:jade:${project.jade_version}"
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+
+    var replaceProperties = [
+            minecraft_version: project.minecraft_version,
+            mod_id           : project.mod_id,
+            mod_name         : project.mod_name,
+            mod_license      : project.mod_license,
+            mod_version      : project.mod_version,
+            mod_authors      : project.mod_authors,
+            mod_description  : project.mod_description,
+            mod_display_url  : project.mod_display_url,
+            mod_issue_tracker: project.mod_issue_tracker,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching('fabric.mod.json') {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = project.java_version.toInteger()
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(project.java_toolchain.toInteger())
+    withSourcesJar()
+}
+
+// The 26.1 family may be compiled separately with -Pminecraft_version=26.1.1 or 26.1.2.
+def allowedTargets = project.name.endsWith('26.1') ? ['26.1', '26.1.1', '26.1.2'] : [project.findProperty('source_minecraft_version')]
+if (!allowedTargets.contains(project.minecraft_version)) {
+    throw new GradleException("Unsupported source target: ${project.minecraft_version}")
+}
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+tasks.withType(Jar).matching { it.name in ['jar', 'sourcesJar'] }.configureEach {
+    from(rootProject.file('../../LICENSE')) { rename { "LICENSE_ultramarine" } }
+    from(rootProject.file('../../LICENSE-UPSTREAM')) { rename { "LICENSE-UPSTREAM_ultramarine" } }
+    from(rootProject.files('../../NOTICE.md', '../../CREDITS.md', '../../THIRD_PARTY_NOTICES.md'))
+    from(rootProject.file('../../licenses')) { into 'licenses' }
+}
+
+tasks.register('regressionTest', JavaExec) {
+    group = 'verification'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.voxelutopia.ultramarine.world.block.ModernRegressionChecks'
+}
+tasks.named('check') { dependsOn tasks.named('regressionTest') }
+tasks.named('test', Test) { failOnNoDiscoveredTests = false }
+
+tasks.register('releaseReceipt') {
+    dependsOn tasks.named('jar'), tasks.named('sourcesJar')
+    inputs.files(tasks.named('jar').flatMap { it.archiveFile }, tasks.named('sourcesJar').flatMap { it.archiveFile })
+    outputs.file(layout.buildDirectory.file("release-inputs-${project.minecraft_version}.json"))
+    doLast {
+        def artifacts = ['jar', 'sourcesJar'].collect { producer ->
+            def artifact = tasks.named(producer).get().archiveFile.get().asFile
+            def hash = java.security.MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString()
+            [producer: producer, path: project.relativePath(artifact).replace('\\', '/'), sha256: hash]
+        }
+        def receipt = [schemaVersion: 1, producer: 'jar', minecraftVersion: project.minecraft_version, modVersion: project.mod_version, artifacts: artifacts]
+        layout.buildDirectory.file("release-inputs-${project.minecraft_version}.json").get().asFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(receipt)) + '\n', 'UTF-8')
+    }
+}
+tasks.named('build') { dependsOn tasks.named('releaseReceipt') }
+
+apply from: 'gradle/runtime-test.gradle'

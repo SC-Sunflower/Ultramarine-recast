@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:paper"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "paper",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/paper"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:oak_rafter_end"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "oak_rafter_end",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/oak_rafter_end"
+}

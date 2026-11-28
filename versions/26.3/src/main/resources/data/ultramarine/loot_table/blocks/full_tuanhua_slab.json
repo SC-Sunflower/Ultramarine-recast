@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "ultramarine:full_tuanhua_slab",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            }
+          ],
+          "name": "ultramarine:full_tuanhua_slab"
+        }
+      ],
+      "bonus_rolls": 0,
+      "name": "full_tuanhua_slab",
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/full_tuanhua_slab"
+}

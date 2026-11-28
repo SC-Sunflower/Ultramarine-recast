@@ -184,25 +184,17 @@ public class RoofTiles extends ShiftableBlock {
 
    private void updateNeighborSideSnow(BlockState pState, Level pLevel, BlockPos pPos) {
       Direction direction = (Direction)pState.getValue(FACING);
-      BlockPos[] posToUpdate = this.getSideUpdatePosArray(pPos, direction);
-
-      for (BlockPos pos : posToUpdate) {
-         Block block = pLevel.getBlockState(pos).getBlock();
-         if (block instanceof RoofTiles) {
-            this.updateSideSnow(pLevel.getBlockState(pos), pLevel, pos);
+      BlockPos.MutableBlockPos neighborPos = new BlockPos.MutableBlockPos();
+      for (int side = 0; side < 2; side++) {
+         Direction sideDirection = side == 0 ? direction.getClockWise() : direction.getCounterClockWise();
+         for (int height = -1; height <= 1; height++) {
+            neighborPos.set(pPos).move(sideDirection).move(Direction.UP, height);
+            BlockState neighborState = pLevel.getBlockState(neighborPos);
+            if (neighborState.getBlock() instanceof RoofTiles tile) {
+               tile.updateSideSnow(neighborState, pLevel, neighborPos);
+            }
          }
       }
-   }
-
-   private BlockPos[] getSideUpdatePosArray(BlockPos pPos, Direction direction) {
-      return new BlockPos[]{
-         pPos.relative(direction.getClockWise()),
-         pPos.relative(direction.getCounterClockWise()),
-         pPos.relative(direction.getClockWise()).above(),
-         pPos.relative(direction.getCounterClockWise()).above(),
-         pPos.relative(direction.getClockWise()).below(),
-         pPos.relative(direction.getCounterClockWise()).below()
-      };
    }
 
    private void updateSideSnow(BlockState pState, Level pLevel, BlockPos pPos) {
@@ -225,7 +217,9 @@ public class RoofTiles extends ShiftableBlock {
       }
 
       BlockState newState = (BlockState)pState.setValue(SNOW_SIDE, currentSnowSide);
-      pLevel.setBlockAndUpdate(pPos, newState);
+      if (newState != pState && pLevel.getBlockState(pPos).equals(pState)) {
+         pLevel.setBlockAndUpdate(pPos, newState);
+      }
    }
 
    private RoofTiles.SlopeAngle checkSideSlopeAngle(Level level, BlockState self, BlockPos selfPos, BlockState other, BlockPos otherPos) {
@@ -395,7 +389,7 @@ public class RoofTiles extends ShiftableBlock {
    public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
       Boolean shifted = (Boolean)pState.getValue(SHIFTED);
       if (this.type != RoofTiles.RoofTileType.STAIRS) {
-         return shifted ? Block.box(0.0, -8.0, 0.0, 16.0, 0.0, 16.0) : Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
+         return shifted ? BOTTOM_AABB_SHIFTED : BOTTOM_AABB;
       }
 
       return switch ((Direction)pState.getValue(FACING)) {

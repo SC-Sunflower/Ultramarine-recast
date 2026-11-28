@@ -56,3 +56,9 @@ release/
 ### Python tooling ###
 __pycache__/
 *.py[cod]
+
+### Local coordination and integration evidence ###
+coordination/
+*_HANDOFF.md
+versions/*_HANDOFF.md
+versions/*-build.log
