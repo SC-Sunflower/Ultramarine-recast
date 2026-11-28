@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": {
+    "tag": "minecraft:cherry_logs"
+  },
+  "result": "ultramarine:cherry_rafter_end",
+  "count": 1
+}
