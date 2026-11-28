@@ -13,24 +13,6 @@
 - 根工程通过 1,522 条生产断言、23 项脚本黑盒测试、23 条 Fabric 运行时断言，以及真实菜单与世界 CREATE 19 / RESTART 16 条检查。现代五个 26.x 目标最终均通过 1,474 条生产变换断言和每版 90 条 Fabric 世界断言（此前的 74 / 81 仅为早期记录）。客户端、联机与正式旧存档迁移的范围单独记录。
 - 多版本移植按 VERSION_SUPPORT.md 跟踪；已编译不代表已完成实机测试。
 
-## 0.7.0.1fixed (audit fixes, 2026-11-28)
-
-- Fixed A01–A29: roof snow coordinates and bounded propagation, local table
-  updates and transforms, kiln persistence/experience/fuel/progress, workbench
-  result conservation, carpet inputs, archaeology selection, merchant dimensions
-  and duplicate trades, REI ingredients/layout, shears hook, half-block collision,
-  container insertion rules, sounds and creative-tab initialization.
-- Reduced idle kiln and repeated chisel recipe work. Replaced duplicate inventory
-  transaction wrappers with vanilla player slots.
-- Target Minecraft **1.20.1** explicitly; no claim that this binary supports 1.20.
-  Standard Gradle builds embed Porting Lib without widening its dependency metadata.
-- Made release/deployment scripts portable, version-aware and fail-fast, with
-  default dry runs and verified backups for explicit deployments.
-- Added production-method regression checks, tooling fixtures, JSON/artifact
-  validation, CI, upstream license retention and documented game regression steps.
-- Game client/server, multiplayer, save reload and profiling checks remain outside
-  this delivery's executed validation; see TESTING.md.
-
 ## 0.7.0 (unreleased)
 
 First public release of **Ultramarine: Recast** — Ultramarine 0.7 content ported to
@@ -39,7 +21,7 @@ Minecraft 1.20.1 / Fabric.
 ### Supported Minecraft version
 
 This branch targets Minecraft 1.20.1 / Fabric. The previous 1.20 compatibility
-claim relied on dependency metadata rewriting and was withdrawn in 0.7.0.1fixed.
+claim relied on dependency metadata rewriting and has been withdrawn.
 
 ### Added
 
