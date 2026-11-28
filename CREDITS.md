@@ -4,8 +4,9 @@
 
 An unofficial, modified Fabric port of Ultramarine 0.7 for the exact Minecraft
 targets listed in VERSION_SUPPORT.md, distributed under the published upstream
-code and asset licenses. No separate authorization or endorsement from the
-original authors has been documented for this repair.
+code and asset licenses. The maintainer reports verbal permission from the
+original authors, contingent on following those licenses; no written record is
+published. Do not imply endorsement by the original authors.
 
 ## Original Ultramarine authors
 

@@ -3,9 +3,11 @@
 Ultramarine: Recast is an unofficial, modified port of
 [LocusAzzurro/Ultramarine](https://github.com/LocusAzzurro/Ultramarine).
 Changes include Fabric integration, version adaptation and the fixes recorded in
-CHANGELOG.md and FIX_LOG.md. No evidence of separate authorization or endorsement
-from the original authors has been provided for this repair. Do not imply their
-endorsement.
+CHANGELOG.md. The maintainer states that the original authors granted verbal
+permission to create this port, on the condition that the published licenses are
+followed. No written or public record of that permission is available for
+verification, so this notice relies solely on the published upstream licenses and
+claims no additional rights. Do not imply endorsement by the original authors.
 
 - Original Ultramarine: copyright (c) 2023 LocusAzzurro and Soul_Shadow;
   the complete original notice is retained verbatim in LICENSE-UPSTREAM.
@@ -24,10 +26,12 @@ Preserve attribution, indicate modifications, link the original project and the
 and do not imply endorsement. The code license does not remove the asset
 license's noncommercial restriction.
 
-The repository previously asserted separate express author permission without
-a public evidence link. No such evidence has been supplied for this repair.
-The present distribution basis is the published upstream licenses; this notice
-does not assert a separate commercial permission or private agreement.
+The maintainer reports that the original authors granted verbal permission for
+this port, subject to following the published licenses. That permission is
+reported as verbal only: no written agreement or public record has been supplied,
+so it is not presented here as verifiable evidence. The present distribution
+basis remains the published upstream licenses; this notice asserts no separate
+commercial permission.
 
 GitHub's [terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
 define "Your Content" to include the uploader's modifications and to exclude

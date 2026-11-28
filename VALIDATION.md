@@ -1,6 +1,6 @@
 # 0.7.0.1fixed 验证记录
 
-记录日期：2026-11-29，Asia/Shanghai。本次目标为 24 个精确 Minecraft 正式版本的 Fabric 移植。两份审核报告逐项复核见 [AUDIT_RESOLUTION.md](AUDIT_RESOLUTION.md)。逐版状态见 [VERSION_SUPPORT.md](VERSION_SUPPORT.md)。
+记录日期：2026-11-29，Asia/Shanghai。本次目标为 24 个精确 Minecraft 正式版本的 Fabric 移植。逐版状态见 [VERSION_SUPPORT.md](VERSION_SUPPORT.md)。
 
 ## 已执行的检查
 

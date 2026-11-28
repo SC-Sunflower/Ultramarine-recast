@@ -27,8 +27,8 @@ GitHub: publish the source tree, wrapper, build metadata, tests, docs and licens
 texts while retaining the upstream licenses and attribution. GitHub's definition
 of "Your Content" excludes underlying content created by others; this fork does
 not grant additional rights to upstream code or assets. Exclude
-build/.gradle/run/logs/libs/release, saves, machine paths, tokens and agent
-coordination scratch files. Push a reviewable branch and run CI before merging
+build/.gradle/run/logs/libs/release, saves, machine paths and tokens. Push a
+reviewable branch and run CI before merging
 or promoting a stable release. CI existence does not prove CI success. A
 draft/preview must clearly state remaining runtime and manual coverage.
 

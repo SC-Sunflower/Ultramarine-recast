@@ -2,7 +2,7 @@ name: Build and validate
 
 on:
   push:
-    branches: [main, 'fabric/**', 'release/**']
+    branches: [main, 'release/**']
   pull_request:
   workflow_dispatch:
 
