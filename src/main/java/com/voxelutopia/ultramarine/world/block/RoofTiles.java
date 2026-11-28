@@ -76,30 +76,42 @@ public class RoofTiles extends ShiftableBlock {
    }
 
    private void tryPushSnow(BlockState pState, Level pLevel, BlockPos pPos) {
+      this.tryPushSnow(pState, pLevel, pPos, 0);
+   }
+
+   private void tryPushSnow(BlockState pState, Level pLevel, BlockPos pPos, int depth) {
+      // Snow can only be transferred from the actual roof tile at this position.
+      // Bound the chain so malformed or adversarial state layouts cannot recurse forever.
+      if (!(pLevel.getBlockState(pPos).getBlock() instanceof RoofTiles) || depth >= 64) {
+         return;
+      }
+      pState = pLevel.getBlockState(pPos);
       RandomSource random = pLevel.getRandom();
       RoofTiles.SlopeAngle forwardAngle = this.checkForwardSlopeAngle(pLevel, pState, pPos);
       if (forwardAngle == RoofTiles.SlopeAngle.HIGHER) {
          this.handleSnow(pState, pLevel, pPos);
       } else {
-         BlockState blockForward = pLevel.getBlockState(pPos.relative(((Direction)pState.getValue(FACING)).getOpposite()));
-         BlockState blockForwardBelow = pLevel.getBlockState(pPos.relative(((Direction)pState.getValue(FACING)).getOpposite()).below());
+         BlockPos forwardPos = pPos.relative(((Direction)pState.getValue(FACING)).getOpposite());
+         BlockPos forwardBelowPos = forwardPos.below();
+         BlockState blockForward = pLevel.getBlockState(forwardPos);
+         BlockState blockForwardBelow = pLevel.getBlockState(forwardBelowPos);
          if (forwardAngle == RoofTiles.SlopeAngle.LEVEL
             && random.nextFloat() < 0.5F
             && blockForward.getBlock() instanceof RoofTiles
             && (Integer)blockForward.getValue(SNOW_LAYERS) == 15
             && random.nextFloat() > 0.9F) {
-            this.tryPushSnow(blockForward, pLevel, pPos.relative(((Direction)pState.getValue(FACING)).getOpposite()));
+            this.tryPushSnow(blockForward, pLevel, forwardPos, depth + 1);
          } else {
             if (forwardAngle == RoofTiles.SlopeAngle.LOWER && random.nextFloat() < 0.8F) {
                if (blockForward.getBlock() instanceof RoofTiles) {
                   if ((Integer)blockForward.getValue(SNOW_LAYERS) == 15 && random.nextFloat() > 0.9F) {
-                     this.tryPushSnow(blockForward, pLevel, pPos.relative(((Direction)pState.getValue(FACING)).getOpposite()));
+                     this.tryPushSnow(blockForward, pLevel, forwardPos, depth + 1);
                      return;
                   }
                } else if (blockForwardBelow.getBlock() instanceof RoofTiles
                   && (Integer)blockForwardBelow.getValue(SNOW_LAYERS) == 15
                   && random.nextFloat() > 0.9F) {
-                  this.tryPushSnow(blockForwardBelow, pLevel, pPos.relative(((Direction)pState.getValue(FACING)).getOpposite()));
+                  this.tryPushSnow(blockForwardBelow, pLevel, forwardBelowPos, depth + 1);
                   return;
                }
             }
@@ -130,6 +142,9 @@ public class RoofTiles extends ShiftableBlock {
    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
       ItemStack item = pPlayer.getItemInHand(pHand);
       if (item.is(Items.SNOWBALL)) {
+         if (pState.getValue(SNOW_LAYERS) >= 15) {
+            return InteractionResult.sidedSuccess(pLevel.isClientSide);
+         }
          this.handleSnow(pState, pLevel, pPos);
          if (!pPlayer.isCreative()) {
             item.shrink(1);
@@ -137,6 +152,9 @@ public class RoofTiles extends ShiftableBlock {
 
          return InteractionResult.sidedSuccess(pLevel.isClientSide);
       } else if (item.getItem() instanceof ShovelItem) {
+         if (pState.getValue(SNOW_LAYERS) <= 0) {
+            return InteractionResult.sidedSuccess(pLevel.isClientSide);
+         }
          this.removeSnow(pState, pLevel, pPos);
          if (!pPlayer.isCreative()) {
             item.hurtAndBreak(1, pPlayer, p -> p.broadcastBreakEvent(pHand));
@@ -292,7 +310,7 @@ public class RoofTiles extends ShiftableBlock {
                return tileForward.getType() == RoofTiles.RoofTileType.STAIRS ? RoofTiles.SlopeAngle.HIGHER : RoofTiles.SlopeAngle.LEVEL;
             }
 
-            BlockState blockForwardBelow = level.getBlockState(selfPos.relative(direction.getOpposite()).above());
+            BlockState blockForwardBelow = level.getBlockState(selfPos.relative(direction.getOpposite()).below());
             if (blockForwardBelow.getBlock() instanceof RoofTiles && !(Boolean)blockForwardBelow.getValue(SHIFTED)) {
                return RoofTiles.SlopeAngle.LOWER;
             }
@@ -319,7 +337,7 @@ public class RoofTiles extends ShiftableBlock {
             return RoofTiles.SlopeAngle.HIGHER;
          }
 
-         BlockState blockForwardBelow = level.getBlockState(selfPos.relative(direction.getOpposite()).above());
+         BlockState blockForwardBelow = level.getBlockState(selfPos.relative(direction.getOpposite()).below());
          if (blockForwardBelow.getBlock() instanceof RoofTiles tilesForwardBelow) {
             if ((Boolean)blockForwardBelow.getValue(SHIFTED)) {
                return tilesForwardBelow.getType() == RoofTiles.RoofTileType.STAIRS ? RoofTiles.SlopeAngle.LOWER : RoofTiles.SlopeAngle.HIGHER;

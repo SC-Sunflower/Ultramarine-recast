@@ -48,6 +48,11 @@ libs/porting-lib-120/
 
 ### Build/run logs ###
 *.log
+logs/
 
 ### versioned release jars ###
 release/
+
+### Python tooling ###
+__pycache__/
+*.py[cod]

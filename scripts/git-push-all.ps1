@@ -8,16 +8,19 @@
 
 param(
     [switch]$Force,
-    [string]$Branch = ""
+    [string]$Branch = "",
+    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot)
 )
 
-$Repo = "C:\Users\maintainer\Desktop\Ultramarine-recast-fabric"
+$Repo = (Resolve-Path -LiteralPath $RepoRoot).Path
+if (-not (Test-Path -LiteralPath (Join-Path $Repo '.git'))) { throw "Not a Git repository: $Repo" }
 
 if ($Branch) {
     $branches = @($Branch)
 }
 else {
     $branches = git -C $Repo branch --format "%(refname:short)"
+    if ($LASTEXITCODE -ne 0) { throw 'Could not enumerate local Git branches.' }
 }
 
 $ok = 0; $fail = 0
@@ -40,3 +43,4 @@ foreach ($b in $branches) {
 }
 Write-Output ""
 Write-Output ("summary: ok {0}, failed {1}" -f $ok, $fail)
+if ($fail -gt 0) { exit 1 }

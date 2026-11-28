@@ -168,9 +168,11 @@ public class DecorativeBlock extends HorizontalDirectionalBlock implements BaseB
    public BlockState mirror(BlockState pState, Mirror pMirror) {
       BlockState newState = pState;
       if (pState.getBlock() instanceof DecorativeBlock decorativeBlock && decorativeBlock.isDirectional()) {
-         newState = pState.rotate(pMirror.getRotation((Direction)pState.getValue(FACING)));
+         Direction facing = (Direction)pState.getValue(FACING);
+         newState = (BlockState)newState.setValue(FACING, pMirror.getRotation(facing).rotate(facing));
          if (decorativeBlock.isDiagonallyPlaceable()) {
-            newState = newState.rotate(pMirror.getRotation((Direction)pState.getValue(HORIZONTAL_FACING_SHIFT)));
+            Direction shift = (Direction)pState.getValue(HORIZONTAL_FACING_SHIFT);
+            newState = (BlockState)newState.setValue(HORIZONTAL_FACING_SHIFT, pMirror.getRotation(shift).rotate(shift));
          }
       }
 

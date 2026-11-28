@@ -31,7 +31,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -41,6 +40,7 @@ import net.minecraft.world.inventory.RecipeHolder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -91,6 +91,18 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, R
          BrickKilnBlockEntity.this.setChanged();
       }
    };
+   @Nullable
+   private RecipeManager.CachedCheck<Container, CompositeSmeltingRecipe> recipeCheck;
+   @Nullable
+   private CompositeSmeltingRecipe cachedResultRecipe;
+   private ItemStack cachedRecipeResult = ItemStack.EMPTY;
+   @Nullable
+   private CompositeSmeltingRecipe lastProgressRecipe;
+   private boolean hasProgressRecipeSnapshot;
+   @Nullable
+   private ItemStack lastPrimaryInput;
+   @Nullable
+   private ItemStack lastSecondaryInput;
    private final ItemStackHandler fuelHandler = new ItemStackHandler(1) {
       protected void onContentsChanged(int slot) {
          BrickKilnBlockEntity.this.setChanged();
@@ -157,35 +169,68 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, R
       ItemStack primaryItem = pBlockEntity.ingredientsHandler.getStackInSlot(0);
       ItemStack secondaryItem = pBlockEntity.ingredientsHandler.getStackInSlot(1);
       ItemStack resultItem = pBlockEntity.resultHandler.getStackInSlot(0);
-      CompositeSmeltingRecipe recipe = (CompositeSmeltingRecipe)pLevel.getRecipeManager()
-         .getRecipeFor(RecipeTypeRegistry.COMPOSITE_SMELTING, wrapRecipe(pBlockEntity), pLevel)
-         .orElse(null);
+      if (pBlockEntity.lastPrimaryInput == null || pBlockEntity.lastSecondaryInput == null) {
+         // Preserve saved progress on the first tick after loading; later input
+         // changes are detected independently of handler callbacks from burns.
+         pBlockEntity.lastPrimaryInput = primaryItem.copy();
+         pBlockEntity.lastSecondaryInput = secondaryItem.copy();
+      } else if (!ItemStack.isSameItemSameTags(pBlockEntity.lastPrimaryInput, primaryItem)
+         || !ItemStack.isSameItemSameTags(pBlockEntity.lastSecondaryInput, secondaryItem)) {
+         pBlockEntity.cookingProgress = 0;
+         pBlockEntity.lastPrimaryInput = primaryItem.copy();
+         pBlockEntity.lastSecondaryInput = secondaryItem.copy();
+      }
+
+      CompositeSmeltingRecipe recipe = null;
+      ItemStack recipeResult = ItemStack.EMPTY;
+      if (!primaryItem.isEmpty() && !secondaryItem.isEmpty()) {
+         RecipeManager recipeManager = pLevel.getRecipeManager();
+         if (pBlockEntity.recipeCheck == null) {
+            pBlockEntity.recipeCheck = recipeManager.createCheck(RecipeTypeRegistry.COMPOSITE_SMELTING);
+         }
+         recipe = pBlockEntity.recipeCheck.getRecipeFor(wrapRecipe(pBlockEntity), pLevel).orElse(null);
+         if (recipe != pBlockEntity.cachedResultRecipe) {
+            pBlockEntity.cachedResultRecipe = recipe;
+            pBlockEntity.cachedRecipeResult = recipe == null
+               ? ItemStack.EMPTY
+               : recipe.assemble(wrapRecipe(pBlockEntity), pLevel.registryAccess());
+         }
+         recipeResult = pBlockEntity.cachedRecipeResult;
+      }
+      if (pBlockEntity.hasProgressRecipeSnapshot && recipe != pBlockEntity.lastProgressRecipe) {
+         pBlockEntity.cookingProgress = 0;
+      }
+      pBlockEntity.lastProgressRecipe = recipe;
+      pBlockEntity.hasProgressRecipeSnapshot = true;
       if (pBlockEntity.isLit()) {
          pBlockEntity.litTime--;
       }
 
       if (recipe != null) {
-         pBlockEntity.cookingTotalTime = recipe.getCookingTime();
+         pBlockEntity.cookingTotalTime = Math.max(1, recipe.getCookingTime());
       }
 
       if (pBlockEntity.isLit() || !fuelItem.isEmpty() && !primaryItem.isEmpty() && !secondaryItem.isEmpty()) {
          int maxStack = 64;
-         if (!pBlockEntity.isLit() && recipe != null && pBlockEntity.canBurn(recipe, fuelItem, primaryItem, secondaryItem, resultItem, maxStack)) {
+         if (!pBlockEntity.isLit() && recipe != null && pBlockEntity.canBurn(recipeResult, resultItem, maxStack)) {
             pBlockEntity.litTime = pBlockEntity.getBurnTime(fuelItem);
             pBlockEntity.litDuration = pBlockEntity.litTime;
             if (pBlockEntity.isLit()) {
                changed = true;
+               ItemStack remainder = fuelItem.getItem().hasCraftingRemainingItem()
+                  ? new ItemStack(fuelItem.getItem().getCraftingRemainingItem())
+                  : ItemStack.EMPTY;
                fuelItem.shrink(1);
-               pBlockEntity.fuelHandler.setStackInSlot(0, fuelItem);
+               pBlockEntity.fuelHandler.setStackInSlot(0, fuelItem.isEmpty() && !remainder.isEmpty() ? remainder : fuelItem);
             }
          }
 
-         if (pBlockEntity.isLit() && pBlockEntity.canBurn(recipe, fuelItem, primaryItem, secondaryItem, resultItem, maxStack)) {
+         if (pBlockEntity.isLit() && pBlockEntity.canBurn(recipeResult, resultItem, maxStack)) {
             pBlockEntity.cookingProgress++;
-            if (pBlockEntity.cookingProgress == pBlockEntity.cookingTotalTime) {
+            if (pBlockEntity.cookingProgress >= pBlockEntity.cookingTotalTime) {
                pBlockEntity.cookingProgress = 0;
-               pBlockEntity.cookingTotalTime = getTotalCookTime(pLevel, pBlockEntity);
-               if (pBlockEntity.burn(recipe, pBlockEntity, fuelItem, primaryItem, secondaryItem, resultItem, maxStack)) {
+               pBlockEntity.cookingTotalTime = Math.max(1, recipe.getCookingTime());
+               if (pBlockEntity.burn(recipeResult, pBlockEntity, primaryItem, secondaryItem, resultItem, maxStack)) {
                   pBlockEntity.setRecipeUsed(recipe);
                }
 
@@ -209,37 +254,26 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, R
       }
    }
 
-   private boolean canBurn(@Nullable Recipe<Container> pRecipe, ItemStack fuel, ItemStack primary, ItemStack secondary, ItemStack resultPrev, int maxStackSize) {
-      if (!primary.isEmpty() && !secondary.isEmpty() && pRecipe != null) {
-         ItemStack result = pRecipe.assemble(new SimpleContainer(new ItemStack[]{primary, secondary}), this.level.registryAccess());
-         if (result.isEmpty()) {
-            return false;
-         } else if (resultPrev.isEmpty()) {
-            return true;
-         } else if (!ItemStack.isSameItem(resultPrev, result)) {
-            return false;
-         } else {
-            return resultPrev.getCount() + result.getCount() <= maxStackSize
-                  && resultPrev.getCount() + result.getCount() <= resultPrev.getMaxStackSize()
-               ? true
-               : resultPrev.getCount() + result.getCount() <= result.getMaxStackSize();
-         }
-      } else {
+   private boolean canBurn(ItemStack result, ItemStack resultPrev, int maxStackSize) {
+      if (result.isEmpty()) {
          return false;
+      } else if (resultPrev.isEmpty()) {
+         return result.getCount() <= Math.min(maxStackSize, result.getMaxStackSize());
+      } else if (!ItemStack.isSameItemSameTags(resultPrev, result)) {
+         return false;
+      } else {
+         return resultPrev.getCount() + result.getCount() <= maxStackSize
+               && resultPrev.getCount() + result.getCount() <= resultPrev.getMaxStackSize();
       }
    }
 
    private boolean burn(
-      Recipe<Container> pRecipe, BrickKilnBlockEntity entity, ItemStack fuel, ItemStack primary, ItemStack secondary, ItemStack resultPrev, int maxStackSize
+      ItemStack newResult, BrickKilnBlockEntity entity, ItemStack primary, ItemStack secondary, ItemStack resultPrev, int maxStackSize
    ) {
-      if (this.canBurn(pRecipe, fuel, primary, secondary, resultPrev, maxStackSize)) {
-         ItemStack newResult = pRecipe.assemble(new SimpleContainer(new ItemStack[]{primary, secondary}), this.level.registryAccess());
+      if (this.canBurn(newResult, resultPrev, maxStackSize)) {
          if (resultPrev.isEmpty()) {
             entity.resultHandler.setStackInSlot(0, newResult.copy());
-         } else if (resultPrev.is(newResult.getItem())) {
-
-            // Write the merged stack back explicitly: handler getters may return a copy.
-
+         } else if (ItemStack.isSameItemSameTags(resultPrev, newResult)) {
             entity.resultHandler.setStackInSlot(0, resultPrev.copyWithCount(resultPrev.getCount() + newResult.getCount()));
          }
 
@@ -251,13 +285,6 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, R
       } else {
          return false;
       }
-   }
-
-   private static int getTotalCookTime(Level pLevel, BrickKilnBlockEntity entity) {
-      return pLevel.getRecipeManager()
-         .getRecipeFor(RecipeTypeRegistry.COMPOSITE_SMELTING, wrapRecipe(entity), pLevel)
-         .map(CompositeSmeltingRecipe::getCookingTime)
-         .orElse(200);
    }
 
    public void setRecipeUsed(@Nullable Recipe<?> pRecipe) {
@@ -280,6 +307,7 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, R
          List<Recipe<?>> list = this.getRecipesToAwardAndPopExperience((ServerLevel)pPlayer.level(), pPlayer.position());
          pPlayer.awardRecipes(list);
          this.recipesUsed.clear();
+         this.setChanged();
       }
    }
 

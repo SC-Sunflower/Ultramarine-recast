@@ -2,10 +2,7 @@ package com.voxelutopia.ultramarine.world.block;
 
 import com.voxelutopia.ultramarine.data.shape.RawVoxelShape;
 import com.voxelutopia.ultramarine.world.block.state.ModBlockStateProperties;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.Objects;
-import java.util.Set;
 import java.util.function.Function;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -87,33 +84,30 @@ public class LongTableBlock extends Block implements BaseBlockPropertyHolder {
 
    public void neighborChanged(BlockState pState, Level pLevel, BlockPos pPos, Block pBlock, BlockPos pFromPos, boolean pIsMoving) {
       super.neighborChanged(pState, pLevel, pPos, pBlock, pFromPos, pIsMoving);
-      this.update(pLevel, pPos, new HashSet<>());
+      this.updateNearbyTables(pLevel, pPos);
    }
 
-   private void update(Level level, BlockPos pos, Set<BlockPos> visited) {
-      ArrayList<BlockPos> toVisit = new ArrayList<>();
-
-      for (int x = -1; x <= 1; x++) {
-         for (int z = -1; z <= 1; z++) {
-            BlockPos neighbor = pos.offset(x, 0, z);
-            toVisit.add(neighbor);
-         }
+   public void onPlace(BlockState pState, Level pLevel, BlockPos pPos, BlockState pOldState, boolean pIsMoving) {
+      super.onPlace(pState, pLevel, pPos, pOldState, pIsMoving);
+      if (!pState.is(pOldState.getBlock())) {
+         this.updateNearbyTables(pLevel, pPos);
       }
+   }
 
-      for (BlockPos p : toVisit) {
-         if (!visited.contains(p)) {
-            visited.add(p);
-            if (this.isTableBlock(level, p)) {
-               this.updateState(level, p);
-               this.update(level, p, visited);
-            }
-         }
-      }
+   private void updateNearbyTables(Level level, BlockPos pos) {
+      this.updateState(level, pos);
+      this.updateState(level, pos.east());
+      this.updateState(level, pos.west());
+      this.updateState(level, pos.north());
+      this.updateState(level, pos.south());
    }
 
    private void updateState(Level level, BlockPos pos) {
       if (level.isLoaded(pos)) {
          BlockState state = level.getBlockState(pos);
+         if (state.getBlock() != this) {
+            return;
+         }
          BlockPos east = pos.east();
          BlockPos west = pos.west();
          boolean isTableAtEast = this.isTableBlock(level, east);
@@ -132,7 +126,11 @@ public class LongTableBlock extends Block implements BaseBlockPropertyHolder {
                .setValue(RIGHT, isTableAtWest);
          }
 
-         level.setBlock(pos, state, 3);
+         if (!state.equals(level.getBlockState(pos))) {
+            // Connections depend only on neighboring block types, never their
+            // state. The five local updates already cover every affected table.
+            level.setBlock(pos, state, 2);
+         }
       }
    }
 
@@ -148,16 +146,33 @@ public class LongTableBlock extends Block implements BaseBlockPropertyHolder {
             case Z -> (BlockState)pState.setValue(AXIS, Axis.X);
             default -> newState;
          };
+         // LEFT points east on X and north on Z. Only one of the two
+         // quarter-turn mappings reverses that endpoint convention.
+         boolean swapsEnds = pRot == Rotation.CLOCKWISE_90
+            ? pState.getValue(AXIS) == Axis.X
+            : pState.getValue(AXIS) == Axis.Z;
+         if (swapsEnds) {
+            newState = this.swapEnds(newState);
+         }
       } else if (pRot == Rotation.CLOCKWISE_180) {
-         newState = (BlockState)((BlockState)pState.setValue(LEFT, !(Boolean)pState.getValue(LEFT)))
-            .setValue(RIGHT, !(Boolean)pState.getValue(RIGHT));
+         newState = this.swapEnds(pState);
       }
 
       return newState;
    }
 
    public BlockState mirror(BlockState pState, Mirror pMirror) {
-      return (BlockState)((BlockState)pState.setValue(LEFT, !(Boolean)pState.getValue(LEFT))).setValue(RIGHT, !(Boolean)pState.getValue(RIGHT));
+      boolean swapsEnds = switch (pMirror) {
+         case NONE -> false;
+         case LEFT_RIGHT -> pState.getValue(AXIS) == Axis.Z;
+         case FRONT_BACK -> pState.getValue(AXIS) == Axis.X;
+      };
+      return swapsEnds ? this.swapEnds(pState) : pState;
+   }
+
+   private BlockState swapEnds(BlockState state) {
+      boolean left = state.getValue(LEFT);
+      return state.setValue(LEFT, state.getValue(RIGHT)).setValue(RIGHT, left);
    }
 
    @Override

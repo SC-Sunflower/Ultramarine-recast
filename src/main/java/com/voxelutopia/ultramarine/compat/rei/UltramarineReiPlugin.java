@@ -11,6 +11,8 @@ import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
+import me.shedaniel.rei.api.common.entry.EntryIngredient;
+import java.util.ArrayList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
@@ -52,8 +54,12 @@ public class UltramarineReiPlugin implements REIClientPlugin {
       }
       for (Recipe<?> recipe : recipeManager.getAllRecipesFor(RecipeTypeRegistry.CHISEL_TABLE)) {
          ChiselTableRecipe chisel = (ChiselTableRecipe) recipe;
+         List<EntryIngredient> inputs = new ArrayList<>();
+         inputs.add(EntryIngredients.ofIngredient(chisel.getMaterial()));
+         inputs.add(EntryIngredients.ofIngredient(chisel.getTemplate()));
+         chisel.getColors().stream().map(EntryIngredients::ofIngredient).forEach(inputs::add);
          registry.add(new UltramarineReiDisplays.ChiselTable(
-               List.of(EntryIngredients.ofIngredient(chisel.getMaterial()), EntryIngredients.ofIngredient(chisel.getTemplate())),
+               inputs,
                List.of(EntryIngredients.of(chisel.getResultStack()))));
       }
       for (Recipe<?> recipe : recipeManager.getAllRecipesFor(RecipeTypeRegistry.COMPOSITE_SMELTING)) {

@@ -38,6 +38,11 @@ public class StackableHalfBlock extends BaseBlock {
       };
    }
 
+   @Override
+   public VoxelShape getCollisionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+      return this.getShape(pState, pLevel, pPos, pContext);
+   }
+
    public boolean useShapeForLightOcclusion(BlockState pState) {
       return false;
    }

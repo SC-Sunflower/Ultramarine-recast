@@ -1,99 +1,135 @@
-# deploy-to-instances.ps1
-# Copies the per-version jars from release/ into matching PCL game instances:
-#   D:\PCL\.minecraft\versions\<instance>\mods\
-#
-# Selection rule: only instances whose mods/ already contains an ultramarine*.jar
-# are updated (so other modpacks are never touched, and renaming instances is safe).
-# The instance's real MC version is read from its json (clientVersion / inheritsFrom / id).
-#
-# Idempotent: deletes old ultramarine-*.jar in mods, then copies the matching new jar.
-# Usage:
-#   powershell -ExecutionPolicy Bypass -File scripts/deploy-to-instances.ps1
-#   powershell -ExecutionPolicy Bypass -File scripts/deploy-to-instances.ps1 -DryRun
+# Deploys this checkout's exact Fabric/Minecraft artifact to explicitly selected instances.
+# Defaults to dry-run. This script never runs against a machine path unless -VersionsDir is supplied.
 
+[CmdletBinding()]
 param(
+    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$ReleaseDir,
+    [Parameter(Mandatory = $true)][string]$VersionsDir,
+    [switch]$Apply,
     [switch]$DryRun
 )
 
-$Repo = "C:\Users\maintainer\Desktop\Ultramarine-recast-fabric"
-$ReleaseDir = Join-Path $Repo "release"
-$VersionsDir = "D:\PCL\.minecraft\versions"
-$JarPrefix = "ultramarine-recast-fabric-"
+$ErrorActionPreference = 'Stop'
+$RepoRoot = (Resolve-Path -LiteralPath $RepoRoot).Path
+if (-not $ReleaseDir) { $ReleaseDir = Join-Path $RepoRoot 'release' }
+if (-not [IO.Path]::IsPathRooted($ReleaseDir)) { $ReleaseDir = Join-Path $RepoRoot $ReleaseDir }
+if (-not [IO.Path]::IsPathRooted($VersionsDir)) { $VersionsDir = Join-Path $RepoRoot $VersionsDir }
+$ReleaseDir = [IO.Path]::GetFullPath($ReleaseDir)
+$VersionsDir = [IO.Path]::GetFullPath($VersionsDir)
+if ($Apply -and $DryRun) { throw 'Choose either -Apply or -DryRun, not both.' }
+$ShouldWrite = [bool]$Apply -and -not $DryRun
 
-if (-not (Test-Path $VersionsDir)) { Write-Output "ERROR: instance dir not found: $VersionsDir"; exit 1 }
-if (-not (Test-Path $ReleaseDir)) { Write-Output "ERROR: release dir not found: $ReleaseDir"; exit 1 }
-
-$candidates = @()
-foreach ($dir in (Get-ChildItem $VersionsDir -Directory)) {
-    $mods = Join-Path $dir.FullName "mods"
-    if (-not (Test-Path $mods)) { continue }
-    $modsJars = @(Get-ChildItem $mods -Filter "ultramarine*.jar" -ErrorAction SilentlyContinue)
-    if ($modsJars.Count -eq 0) { continue }
-    $candidates += $dir
-}
-$candidates = $candidates | Sort-Object Name
-Write-Output ("instances with ultramarine: {0}" -f $candidates.Count)
-
-$ok = 0; $skip = 0; $missing = @()
-foreach ($inst in $candidates) {
-    $jsonPath = Join-Path $inst.FullName ($inst.Name + ".json")
-    if (-not (Test-Path $jsonPath)) { $jsonPath = Join-Path $inst.FullName "version.json" }
-    if (-not (Test-Path $jsonPath)) {
-        Write-Output ("[skip] {0} : no instance json" -f $inst.Name)
-        $skip++
-        continue
+$propertiesPath = Join-Path $RepoRoot 'gradle.properties'
+$properties = @{}
+foreach ($line in Get-Content -LiteralPath $propertiesPath) {
+    if ($line -match '^\s*([A-Za-z0-9_.-]+)\s*=\s*(.*?)\s*$' -and $Matches[1] -notmatch '^#') {
+        $properties[$Matches[1]] = $Matches[2]
     }
+}
+foreach ($required in @('minecraft_version', 'mod_version', 'archives_base_name', 'mod_id')) {
+    if (-not $properties.ContainsKey($required)) { throw "Missing $required in $propertiesPath" }
+}
+$mcVersion = $properties.minecraft_version
+$artifact = "$($properties.archives_base_name)-fabric-$mcVersion-$($properties.mod_version).jar"
+$sourceJar = Join-Path $ReleaseDir $artifact
+if (-not (Test-Path -LiteralPath $VersionsDir -PathType Container)) { throw "Instance versions directory not found: $VersionsDir" }
+if (-not (Test-Path -LiteralPath $sourceJar -PathType Leaf)) { throw "Release jar not found: $sourceJar" }
 
-    $mc = $null
-    try {
-        $j = Get-Content $jsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        foreach ($cand in @($j.clientVersion, $j.inheritsFrom, $j.id)) {
-            if ($null -ne $cand) {
-                $s = [string]$cand
-                if ($s -match '^\d+\.\d+(\.\d+)?$') { $mc = $s; break }
-            }
+# Validate the source artifact before making any changes.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$archive = [IO.Compression.ZipFile]::OpenRead($sourceJar)
+try {
+    $entry = $archive.GetEntry('fabric.mod.json')
+    if ($null -eq $entry) { throw "fabric.mod.json missing from $sourceJar" }
+    $reader = [IO.StreamReader]::new($entry.Open())
+    try { $fabricMetadata = $reader.ReadToEnd() | ConvertFrom-Json -ErrorAction Stop }
+    finally { $reader.Dispose() }
+}
+finally { $archive.Dispose() }
+if ($fabricMetadata.id -ne $properties.mod_id) { throw "Source artifact has unexpected mod id '$($fabricMetadata.id)'" }
+if ([string]$fabricMetadata.version -ne $properties.mod_version) { throw 'Source artifact version does not match gradle.properties.' }
+if ([string]$fabricMetadata.depends.minecraft -ne $mcVersion) { throw "Source artifact targets '$($fabricMetadata.depends.minecraft)', expected '$mcVersion'." }
+
+$candidateInstances = Get-ChildItem -LiteralPath $VersionsDir -Directory | Sort-Object Name
+$plans = @()
+foreach ($instance in $candidateInstances) {
+    $jsonPath = Join-Path $instance.FullName ($instance.Name + '.json')
+    if (-not (Test-Path -LiteralPath $jsonPath -PathType Leaf)) { continue }
+    try { $metadata = Get-Content -LiteralPath $jsonPath -Raw -Encoding UTF8 | ConvertFrom-Json -ErrorAction Stop }
+    catch { Write-Warning "Skipping '$($instance.Name)': invalid version JSON ($($_.Exception.Message))"; continue }
+
+    # Only explicit Fabric instances are eligible. Never touch Forge/NeoForge or unknown profiles.
+    $loaderText = @($metadata.id, $metadata.inheritsFrom, $metadata.type, $metadata.mainClass) -join ' '
+    $fabricDetected = ($loaderText -match '(?i)fabric') -or ($metadata.libraries.name -match '^net\.fabricmc:fabric-loader:')
+    $otherLoaderDetected = ($loaderText -match '(?i)forge|neoforge|quilt') -or ($metadata.libraries.name -match '^(?:net\.minecraftforge|net\.neoforged|org\.quiltmc):')
+    if (-not $fabricDetected -or $otherLoaderDetected) { continue }
+
+    $declaredMc = $null
+    foreach ($value in @($metadata.clientVersion, $metadata.minecraftVersion, $metadata.inheritsFrom)) {
+        if ($null -ne $value -and [string]$value -match '^1\.\d+(?:\.\d+)?$') {
+            if ($null -ne $declaredMc -and $declaredMc -ne [string]$value) { $declaredMc = 'conflicting-version-metadata'; break }
+            $declaredMc = [string]$value
         }
-    } catch {
-        Write-Output ("[skip] {0} : json parse error" -f $inst.Name)
-        $skip++
-        continue
     }
-
-    if (-not $mc) {
-        Write-Output ("[skip] {0} : no MC version in json" -f $inst.Name)
-        $skip++
-        continue
+    if ($null -eq $declaredMc -and [string]$metadata.id -match '(?<!\d)1\.\d+(?:\.\d+)?(?!\d)') {
+        $declaredMc = $Matches[0]
     }
-
-    $srcJar = Join-Path $ReleaseDir ($JarPrefix + $mc + "-0.7.0.jar")
-    if (-not (Test-Path $srcJar)) {
-        Write-Output ("[missing] {0} (MC {1}) : no release jar" -f $inst.Name, $mc)
-        $missing += $mc
-        continue
+    if ($declaredMc -ne $mcVersion) { continue }
+    $modsDir = Join-Path $instance.FullName 'mods'
+    if (-not (Test-Path -LiteralPath $modsDir -PathType Container)) { continue }
+    $oldJars = @()
+    foreach ($candidateJar in Get-ChildItem -LiteralPath $modsDir -File -Filter '*.jar') {
+        try {
+            $candidateArchive = [IO.Compression.ZipFile]::OpenRead($candidateJar.FullName)
+            try {
+                $candidateEntry = $candidateArchive.GetEntry('fabric.mod.json')
+                if ($null -eq $candidateEntry) { continue }
+                $candidateReader = [IO.StreamReader]::new($candidateEntry.Open())
+                try { $candidateMetadata = $candidateReader.ReadToEnd() | ConvertFrom-Json -ErrorAction Stop }
+                finally { $candidateReader.Dispose() }
+                if ($candidateMetadata.id -eq $properties.mod_id) { $oldJars += $candidateJar }
+            }
+            finally { $candidateArchive.Dispose() }
+        }
+        catch { Write-Warning "Skipping unreadable mod archive '$($candidateJar.Name)'." }
     }
-
-    $modsDir = Join-Path $inst.FullName "mods"
-    $old = @(Get-ChildItem $modsDir -Filter "ultramarine*.jar" -ErrorAction SilentlyContinue)
-    $leaf = Split-Path $srcJar -Leaf
-    $srcSize = [Math]::Round((Get-Item $srcJar).Length / 1MB, 2)
-
-    if ($DryRun) {
-        Write-Output ("[dry] {0} (MC {1}) : remove {2} old, copy {3} ({4} MB)" -f $inst.Name, $mc, $old.Count, $leaf, $srcSize)
-        $ok++
-        continue
-    }
-
-    foreach ($o in $old) { Remove-Item $o.FullName -Force }
-    Copy-Item $srcJar (Join-Path $modsDir $leaf) -Force
-    $stillOld = @(Get-ChildItem $modsDir -Filter "ultramarine*.jar" | Where-Object { $_.Name -ne $leaf })
-    if ($stillOld.Count -gt 0) {
-        Write-Output ("[warn] {0} : other ultramarine jars remain: {1}" -f $inst.Name, ($stillOld.Name -join ', '))
-    }
-    Write-Output ("[done] {0} (MC {1}) : {2} ({3} MB)" -f $inst.Name, $mc, $leaf, $srcSize)
-    $ok++
+    if ($oldJars.Count -eq 0) { continue }
+    $plans += [pscustomobject]@{ Instance = $instance; ModsDir = $modsDir; OldJars = $oldJars }
 }
 
-Write-Output ""
-Write-Output ("summary: ok {0}, skip {1}, missing {2}" -f $ok, $skip, $missing.Count)
-if ($missing.Count -gt 0) { Write-Output ("missing versions: {0}" -f (($missing | Sort-Object -Unique) -join ', ')) }
-if ($DryRun) { Write-Output "(dry run, nothing written)" }
+Write-Output "Artifact: $sourceJar"
+Write-Output "Eligible matching Fabric $mcVersion instances: $($plans.Count)"
+if (-not $ShouldWrite) { Write-Output '[dry-run] No instance files will be changed. Pass -Apply to deploy.' }
+$failed = 0
+foreach ($plan in $plans) {
+    $destination = Join-Path $plan.ModsDir $artifact
+    Write-Output "[$(if ($ShouldWrite) { 'deploy' } else { 'dry-run' })] $($plan.Instance.Name): replace $($plan.OldJars.Count) matching mod jar(s) with $artifact"
+    if (-not $ShouldWrite) { continue }
+
+    $tempPath = Join-Path $plan.ModsDir ('.' + $artifact + '.' + [guid]::NewGuid().ToString('N') + '.tmp')
+    $backupDir = Join-Path $plan.ModsDir ('.ultramarine-backup-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+    $newArtifactInstalled = $false
+    try {
+        Copy-Item -LiteralPath $sourceJar -Destination $tempPath
+        if ((Get-FileHash -LiteralPath $sourceJar -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $tempPath -Algorithm SHA256).Hash) {
+            throw 'Temporary copy failed SHA-256 verification.'
+        }
+        New-Item -ItemType Directory -Path $backupDir | Out-Null
+        foreach ($oldJar in $plan.OldJars) { Move-Item -LiteralPath $oldJar.FullName -Destination $backupDir }
+        Move-Item -LiteralPath $tempPath -Destination $destination -Force
+        $newArtifactInstalled = $true
+        Write-Output "  deployed; backup retained at $backupDir"
+    }
+    catch {
+        if ($newArtifactInstalled -and (Test-Path -LiteralPath $destination -PathType Leaf)) { Remove-Item -LiteralPath $destination -Force -ErrorAction SilentlyContinue }
+        if (Test-Path -LiteralPath $backupDir -PathType Container) {
+            Get-ChildItem -LiteralPath $backupDir -File | ForEach-Object { Move-Item -LiteralPath $_.FullName -Destination $plan.ModsDir -Force }
+            Remove-Item -LiteralPath $backupDir -Force -ErrorAction SilentlyContinue
+        }
+        Remove-Item -LiteralPath $tempPath -Force -ErrorAction SilentlyContinue
+        Write-Warning "Deployment failed for '$($plan.Instance.Name)' and was rolled back: $($_.Exception.Message)"
+        $failed++
+    }
+}
+if ($failed -gt 0) { throw "$failed instance deployment(s) failed." }

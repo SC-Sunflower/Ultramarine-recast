@@ -1,0 +1,40 @@
+name: Build and validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Prepare Porting Lib modules
+        shell: pwsh
+        run: ./scripts/fetch-porting-lib.ps1
+      - name: Build and run regression checks
+        shell: pwsh
+        run: ./gradlew.bat build --no-daemon --console=plain
+      - name: Validate source and artifact
+        shell: pwsh
+        run: |
+          $jar = Get-ChildItem build/libs/*.jar | Where-Object Name -notlike '*-sources.jar' | Select-Object -First 1
+          python scripts/validate-source.py --jar $jar.FullName
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultramarine-recast-fabric
+          path: build/libs/*.jar

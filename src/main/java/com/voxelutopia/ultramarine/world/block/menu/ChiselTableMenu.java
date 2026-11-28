@@ -12,9 +12,6 @@ import io.github.fabricators_of_create.porting_lib.transfer.item.SlottedStackSto
 import java.util.List;
 import java.util.function.Predicate;
 import javax.annotation.Nonnull;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
-import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -37,14 +34,16 @@ public class ChiselTableMenu extends AbstractContainerMenu {
    private static final int INV_SLOT_END = 34;
    private static final int USE_ROW_SLOT_START = 34;
    private static final int USE_ROW_SLOT_END = 43;
-   private static final Predicate<ItemStack> IS_WOOD = i -> i.is(ItemTags.LOGS) || i.is(ModItemTags.POLISHED_PLANKS);
+   private static final Predicate<ItemStack> IS_WOOD = i -> i.is(ItemTags.LOGS) || i.is(ItemTags.WOOL) || i.is(ModItemTags.POLISHED_PLANKS);
    private static final Predicate<ItemStack> IS_TEMPLATE = i -> i.is(ModItemTags.CHISEL_TEMPLATES);
    private static final Predicate<ItemStack> IS_COLOR = i -> i.is(ModItemTags.DYES) || i.is(ModItemTags.DYE_POWDER);
    private final ContainerLevelAccess access;
    private final Player player;
    private final ItemStackHandler crafting = new ItemStackHandler(6);
    private final ItemStackHandler result = new ItemStackHandler(1);
-   private final SlottedStackStorage inventory;
+
+   private final ItemStack[] lastRecipeInputs = new ItemStack[6];
+   private boolean batchingInputUpdates;
 
    public ChiselTableMenu(int id, Inventory inventory) {
       this(id, inventory, ContainerLevelAccess.NULL);
@@ -52,9 +51,12 @@ public class ChiselTableMenu extends AbstractContainerMenu {
 
    public ChiselTableMenu(int id, Inventory inventory, ContainerLevelAccess access) {
       super(MenuTypeRegistry.CHISEL_TABLE, id);
-      this.inventory = new ChiselTableMenu.InventoryWrapper(inventory);
+
       this.access = access;
       this.player = inventory.player;
+      for (int input = 0; input < this.lastRecipeInputs.length; input++) {
+         this.lastRecipeInputs[input] = ItemStack.EMPTY;
+      }
       this.addSlot(new ChiselTableMenu.MaterialSlot(this.crafting, 0, 26, 25));
       this.addSlot(new ChiselTableMenu.TemplateSlot(this.crafting, 1, 53, 25));
       int i = 2;
@@ -68,20 +70,38 @@ public class ChiselTableMenu extends AbstractContainerMenu {
 
       for (int r = 0; r < 3; r++) {
          for (int c = 0; c < 9; c++) {
-            this.addSlot(new SlotItemHandler(this.inventory, c + r * 9 + 9, 8 + c * 18, 84 + r * 18));
+            this.addSlot(new Slot(inventory, c + r * 9 + 9, 8 + c * 18, 84 + r * 18));
          }
       }
 
       for (int k = 0; k < 9; k++) {
-         this.addSlot(new SlotItemHandler(this.inventory, k, 8 + k * 18, 142));
+         this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
       }
    }
 
    public void slotsChanged(SlotItemHandler slot) {
-      this.broadcastChanges();
-      if (slot.getSlotIndex() <= 6) {
+      if (this.batchingInputUpdates) {
+         return;
+      }
+      if ((slot.getItemHandler() == this.crafting || slot.getItemHandler() == this.result) && this.recipeInputsChanged()) {
          this.createResult();
       }
+      this.broadcastChanges();
+   }
+
+   private boolean recipeInputsChanged() {
+      boolean changed = false;
+      for (int i = 0; i < this.crafting.getSlotCount(); i++) {
+         ItemStack current = this.crafting.getStackInSlot(i);
+         // Recipes only require a non-empty stack; count changes do not affect
+         // matching or output, so normalize counts to avoid redundant scans.
+         ItemStack snapshot = current.isEmpty() ? ItemStack.EMPTY : current.copyWithCount(1);
+         if (!ItemStack.matches(this.lastRecipeInputs[i], snapshot)) {
+            this.lastRecipeInputs[i] = snapshot;
+            changed = true;
+         }
+      }
+      return changed;
    }
 
    public void createResult() {
@@ -94,63 +114,42 @@ public class ChiselTableMenu extends AbstractContainerMenu {
       }
 
       if (list.isEmpty()) {
-         this.result.setStackInSlot(0, ItemStack.EMPTY);
+         if (!this.result.getStackInSlot(0).isEmpty()) {
+            this.result.setStackInSlot(0, ItemStack.EMPTY);
+         }
       } else {
          ChiselTableRecipe recipe = list.get(0);
          ItemStack resultItemStack = recipe.assemble(ingredients, level.registryAccess());
-         this.result.setStackInSlot(0, resultItemStack);
+         if (!ItemStack.matches(this.result.getStackInSlot(0), resultItemStack)) {
+            this.result.setStackInSlot(0, resultItemStack);
+         }
       }
    }
 
    protected void onTake(Player player, ItemStack itemStack, SlotItemHandler slot) {
-
-
-      for (int i = 0; i < 6; i++) {
-
-
-         ItemStack item = this.crafting.getStackInSlot(i);
-
-
-         if (item.isEmpty()) {
-
-
-            continue;
-
-
-         }
-
-
-         // Consume one from every ingredient except the template slot (1) and
-
-
-         // write the reduced stack back explicitly: never rely on the handler
-
-
-         // returning a live reference.
-
-
-         if (i != 1) {
-
-
-            this.crafting.setStackInSlot(i, item.copyWithCount(item.getCount() - 1));
-
-
-         } else {
-
-
-            this.crafting.setStackInSlot(i, item);
-
-
-         }
-
-
+      ItemStack remainder = this.result.getStackInSlot(0).copy();
+      this.result.setStackInSlot(0, ItemStack.EMPTY);
+      if (!remainder.isEmpty() && !player.getInventory().add(remainder)) {
+         player.drop(remainder, false);
       }
-
-
-
-      this.slotsChanged(slot);
-
-
+      this.batchingInputUpdates = true;
+      try {
+         for (int i = 0; i < 6; i++) {
+            ItemStack item = this.crafting.getStackInSlot(i);
+            if (item.isEmpty()) {
+               continue;
+            }
+            // Consume one from every ingredient except the reusable template.
+            if (i != 1) {
+               this.crafting.setStackInSlot(i, item.copyWithCount(item.getCount() - 1));
+            }
+         }
+      } finally {
+         this.batchingInputUpdates = false;
+      }
+      this.recipeInputsChanged();
+      this.createResult();
+      this.broadcastChanges();
    }
 
    public ItemStack quickMoveStack(Player pPlayer, int pIndex) {
@@ -160,6 +159,9 @@ public class ChiselTableMenu extends AbstractContainerMenu {
          ItemStack slotItem = slot.getItem();
          itemstack = slotItem.copy();
          if (pIndex == 6) {
+            if (!this.canFitResultInPlayerInventory(slotItem)) {
+               return ItemStack.EMPTY;
+            }
             slotItem.getItem().onCraftedBy(slotItem, pPlayer.level(), pPlayer);
             if (!this.moveItemStackTo(slotItem, 7, 43, true)) {
                return ItemStack.EMPTY;
@@ -200,14 +202,33 @@ public class ChiselTableMenu extends AbstractContainerMenu {
          }
 
          slot.onTake(pPlayer, slotItem);
-         this.broadcastChanges();
+         if (pIndex != SLOT_RESULT) {
+            this.broadcastChanges();
+         }
       }
 
       return itemstack;
    }
 
+   private boolean canFitResultInPlayerInventory(ItemStack stack) {
+      int remaining = stack.getCount();
+      for (int i = INV_SLOT_START; i < USE_ROW_SLOT_END && remaining > 0; i++) {
+         Slot target = this.slots.get(i);
+         if (!target.mayPlace(stack)) {
+            continue;
+         }
+         ItemStack existing = target.getItem();
+         if (existing.isEmpty()) {
+            remaining -= target.getMaxStackSize(stack);
+         } else if (ItemStack.isSameItemSameTags(existing, stack)) {
+            remaining -= Math.max(0, target.getMaxStackSize(stack) - existing.getCount());
+         }
+      }
+      return remaining <= 0;
+   }
+
    public boolean canTakeItemForPickAll(ItemStack pStack, Slot pSlot) {
-      return ((SlotItemHandler)pSlot).getItemHandler() != this.result && super.canTakeItemForPickAll(pStack, pSlot);
+      return (!(pSlot instanceof SlotItemHandler handler) || handler.getItemHandler() != this.result) && super.canTakeItemForPickAll(pStack, pSlot);
    }
 
    public void removed(Player pPlayer) {
@@ -250,133 +271,7 @@ public class ChiselTableMenu extends AbstractContainerMenu {
       }
    }
 
-   public static class InventoryWrapper implements SlottedStackStorage {
-      private final Inventory inventory;
 
-      public InventoryWrapper(Inventory inventory) {
-         this.inventory = inventory;
-      }
-
-      public int getSlotCount() {
-         return this.inventory.getContainerSize();
-      }
-
-      public SingleSlotStorage<ItemVariant> getSlot(int slot) {
-         return slot >= 0 && slot < this.inventory.getContainerSize() ? new SingleSlotStorage<ItemVariant>() {
-            public long insert(ItemVariant resource, long maxAmount, TransactionContext transaction) {
-               ItemStack stack = InventoryWrapper.this.inventory.getItem(slot);
-               if (stack.isEmpty()) {
-                  int toInsert = (int)Math.min(maxAmount, Math.min(InventoryWrapper.this.inventory.getMaxStackSize(), resource.toStack(1).getMaxStackSize()));
-                  ItemStack original = stack.copy();
-                  InventoryWrapper.this.inventory.setItem(slot, resource.toStack(toInsert));
-                  transaction.addCloseCallback((context, result) -> {
-                     if (result.wasAborted()) {
-                        InventoryWrapper.this.inventory.setItem(slot, original);
-                     }
-                  });
-                  return toInsert;
-               }
-
-               if (ItemVariant.of(stack).equals(resource)) {
-                  int canInsert = Math.min((int)maxAmount, Math.min(InventoryWrapper.this.inventory.getMaxStackSize(), stack.getMaxStackSize()) - stack.getCount());
-                  if (canInsert > 0) {
-                     ItemStack original = stack.copy();
-                     stack.grow(canInsert);
-                     transaction.addCloseCallback((context, result) -> {
-                        if (result.wasAborted()) {
-                           InventoryWrapper.this.inventory.setItem(slot, original);
-                        }
-                     });
-                     return canInsert;
-                  }
-               }
-
-               return 0L;
-            }
-
-
-            public long extract(ItemVariant resource, long maxAmount, TransactionContext transaction) {
-               ItemStack stack = InventoryWrapper.this.inventory.getItem(slot);
-               if (!stack.isEmpty() && ItemVariant.of(stack).equals(resource)) {
-                  int toExtract = (int)Math.min(maxAmount, stack.getCount());
-                  ItemStack original = stack.copy();
-                  stack.shrink(toExtract);
-                  if (stack.isEmpty()) {
-                     InventoryWrapper.this.inventory.setItem(slot, ItemStack.EMPTY);
-                  }
-
-                  transaction.addCloseCallback((context, result) -> {
-                     if (result.wasAborted()) {
-                        InventoryWrapper.this.inventory.setItem(slot, original);
-                     }
-                  });
-                  return toExtract;
-               } else {
-                  return 0L;
-               }
-            }
-
-
-            public boolean isResourceBlank() {
-               return InventoryWrapper.this.inventory.getItem(slot).isEmpty();
-            }
-
-            public ItemVariant getResource() {
-               return ItemVariant.of(InventoryWrapper.this.inventory.getItem(slot));
-            }
-
-            public long getAmount() {
-               return InventoryWrapper.this.inventory.getItem(slot).getCount();
-            }
-
-            public long getCapacity() {
-               return InventoryWrapper.this.inventory.getMaxStackSize();
-            }
-         } : null;
-      }
-
-      public ItemStack getStackInSlot(int slot) {
-         return this.inventory.getItem(slot);
-      }
-
-      public void setStackInSlot(int slot, ItemStack stack) {
-         this.inventory.setItem(slot, stack);
-      }
-
-      public int getSlotLimit(int slot) {
-         return this.inventory.getMaxStackSize();
-      }
-
-      public boolean isItemValid(int slot, ItemVariant resource, int count) {
-         return true;
-      }
-
-      public long insert(ItemVariant resource, long maxAmount, TransactionContext transaction) {
-         long inserted = 0L;
-
-         for (int i = 0; i < this.inventory.getContainerSize() && inserted < maxAmount; i++) {
-            SingleSlotStorage<ItemVariant> slot = this.getSlot(i);
-            if (slot != null) {
-               inserted += slot.insert(resource, maxAmount - inserted, transaction);
-            }
-         }
-
-         return inserted;
-      }
-
-      public long extract(ItemVariant resource, long maxAmount, TransactionContext transaction) {
-         long extracted = 0L;
-
-         for (int i = 0; i < this.inventory.getContainerSize() && extracted < maxAmount; i++) {
-            SingleSlotStorage<ItemVariant> slot = this.getSlot(i);
-            if (slot != null) {
-               extracted += slot.extract(resource, maxAmount - extracted, transaction);
-            }
-         }
-
-         return extracted;
-      }
-   }
 
    class MaterialSlot extends ChiselTableMenu.IngredientSlot {
       public MaterialSlot(SlottedStackStorage itemHandler, int index, int xPosition, int yPosition) {
@@ -400,11 +295,6 @@ public class ChiselTableMenu extends AbstractContainerMenu {
       public void onTake(Player pPlayer, ItemStack pStack) {
          super.onTake(pPlayer, pStack);
          ChiselTableMenu.this.onTake(pPlayer, pStack, this);
-      }
-
-      public void setChanged() {
-         super.setChanged();
-         ChiselTableMenu.this.slotsChanged(this);
       }
 
       public void onQuickCraft(@NotNull ItemStack oldStackIn, @NotNull ItemStack newStackIn) {

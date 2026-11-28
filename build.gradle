@@ -49,11 +49,8 @@ dependencies {
     //   added from libs/porting-lib (the nested jars of the aggregate jar are not on
     //   the compile classpath).
     // - Packaging: the aggregate jar is included first (Loom only accepts a module
-    //   component), then scripts/fix-1.20-fatjar.ps1 flattens the 39 module jars into
-    //   META-INF/jars and rewrites the fabric.mod.json jars array.
-    //   Reason: with two-level nesting (fat jar -> aggregate jar -> module jar) Fabric
-    //   Loader cannot see porting_lib_common (IPlantable etc.) and crashes with
-    //   NoClassDefFoundError on startup.
+    //   component). Fabric Loader recursively discovers its nested module jars;
+    //   no metadata widening or manual post-processing is needed for 1.20.1.
     modImplementation fileTree(dir: 'libs/porting-lib', include: '*.jar')
     include "maven.modrinth:porting_lib:${project.porting_lib_version}"
 
@@ -92,6 +89,29 @@ processResources {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = project.java_version.toInteger()
+}
+
+tasks.named('jar') {
+    from(project.files('LICENSE', 'LICENSE-UPSTREAM')) {
+        rename { "${it}_${project.mod_id}" }
+    }
+}
+
+tasks.register('regressionTest', JavaExec) {
+    group = 'verification'
+    description = 'Checks block transforms, collision heights and archaeology probabilities using production methods.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.voxelutopia.ultramarine.world.block.RegressionChecks'
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('regressionTest')
+}
+
+tasks.named('test', Test) {
+    // Tests use a standalone assertion runner, not a JUnit discovery engine.
+    failOnNoDiscoveredTests = false
 }
 
 java {

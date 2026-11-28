@@ -1,17 +1,32 @@
 # Changelog
 
+## 0.7.0.1fixed (audit fixes, 2026-11-28)
+
+- Fixed A01–A29: roof snow coordinates and bounded propagation, local table
+  updates and transforms, kiln persistence/experience/fuel/progress, workbench
+  result conservation, carpet inputs, archaeology selection, merchant dimensions
+  and duplicate trades, REI ingredients/layout, shears hook, half-block collision,
+  container insertion rules, sounds and creative-tab initialization.
+- Reduced idle kiln and repeated chisel recipe work. Replaced duplicate inventory
+  transaction wrappers with vanilla player slots.
+- Target Minecraft **1.20.1** explicitly; no claim that this binary supports 1.20.
+  Standard Gradle builds embed Porting Lib without widening its dependency metadata.
+- Made release/deployment scripts portable, version-aware and fail-fast, with
+  default dry runs and verified backups for explicit deployments.
+- Added production-method regression checks, tooling fixtures, JSON/artifact
+  validation, CI, upstream license retention and documented game regression steps.
+- Game client/server, multiplayer, save reload and profiling checks remain outside
+  this delivery's executed validation; see TESTING.md.
+
 ## 0.7.0 (unreleased)
 
 First public release of **Ultramarine: Recast** — Ultramarine 0.7 content ported to
 Minecraft 1.20.1 / Fabric.
 
-### Minecraft 1.20 support
+### Supported Minecraft version
 
-- The same jar now also runs on Minecraft 1.20: 1.20 and 1.20.1 share identical Fabric
-  intermediary mappings, so the build is binary-compatible.
-- `scripts/patch-mc-version.ps1` rewrites the bundled Porting Lib version declarations
-  from `= 1.20.1` to `>=1.20 <1.20.2` so Fabric Loader accepts the jar on 1.20.
-- 1.20 requires Fabric API 0.92.12+1.20.1; 1.20.1 uses the regular 1.20.1 Fabric API.
+This branch targets Minecraft 1.20.1 / Fabric. The previous 1.20 compatibility
+claim relied on dependency metadata rewriting and was withdrawn in 0.7.0.1fixed.
 
 ### Added
 

@@ -1,24 +1,46 @@
 # fix-1.20-fatjar.ps1
-# Rewrites the 1.20/1.20.1 fat jar so Porting Lib ships as flat nested mods
-# (fat jar -> META-INF/jars/<module>.jar) instead of two-level nesting.
-# Also patches each module's minecraft declaration "=1.20.1" -> ">=1.20 <1.20.2"
-# so the jar loads on Minecraft 1.20 as well.
+# Rewrites this checkout's fat jar so Porting Lib ships as flat nested mods
+# (fat jar -> META-INF/jars/<module>.jar) instead of two-level nesting. Module
+# metadata is constrained to the exact Minecraft version declared by this project.
 #
 # Implementation: full extract -> patch files -> re-zip. In-place ZipArchive Update
 # corrupted the jar for Java's strict ZipInputStream (invalid entry size).
 #
 # Usage: powershell -ExecutionPolicy Bypass -File scripts/fix-1.20-fatjar.ps1
 
+[CmdletBinding()]
+param(
+    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$FatJar,
+    [string]$LibDir,
+    [switch]$DryRun
+)
+
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$Repo = Split-Path $PSScriptRoot -Parent
-$root = Split-Path -Parent $PSScriptRoot
-$version = (Select-String -Path (Join-Path $root 'gradle.properties') -Pattern '^mod_version=(.+)$').Matches[0].Groups[1].Value.Trim()
-$FatJar = Join-Path $Repo "build\libs\ultramarine-recast-fabric-1.20.1-$version.jar"
-$LibDir = Join-Path $Repo "libs\porting-lib"
+$root = (Resolve-Path -LiteralPath $RepoRoot).Path
+$properties = @{}
+foreach ($line in Get-Content -LiteralPath (Join-Path $root 'gradle.properties')) {
+    if ($line -match '^\s*([A-Za-z0-9_.-]+)\s*=\s*(.*?)\s*$' -and $Matches[1] -notmatch '^#') {
+        $properties[$Matches[1]] = $Matches[2]
+    }
+}
+foreach ($required in @('minecraft_version', 'mod_version', 'archives_base_name')) {
+    if (-not $properties.ContainsKey($required)) { throw "Missing $required in gradle.properties" }
+}
+$minecraftVersion = $properties.minecraft_version
+$version = $properties.mod_version
+if (-not $FatJar) { $FatJar = Join-Path $root "build\libs\$($properties.archives_base_name)-fabric-$minecraftVersion-$version.jar" }
+if (-not $LibDir) { $LibDir = Join-Path $root "libs\porting-lib" }
+if (-not [IO.Path]::IsPathRooted($FatJar)) { $FatJar = Join-Path $root $FatJar }
+if (-not [IO.Path]::IsPathRooted($LibDir)) { $LibDir = Join-Path $root $LibDir }
 
 if (-not (Test-Path $FatJar)) { throw "fat jar not found: $FatJar" }
+if (-not (Test-Path -LiteralPath $LibDir -PathType Container)) { throw "Porting Lib modules not found: $LibDir. Run fetch-porting-lib.ps1 first." }
+$moduleJars = @(Get-ChildItem -LiteralPath $LibDir -Filter '*.jar' -File | Sort-Object Name)
+if ($moduleJars.Count -eq 0) { throw "No Porting Lib module jars found in $LibDir" }
+if ($DryRun) { Write-Output "[dry-run] Would flatten $($moduleJars.Count) modules into $FatJar"; exit 0 }
 
 # Use the system temp directory instead of a hardcoded drive path so the
 # script works on any machine / checkout location.
@@ -53,17 +75,14 @@ try {
     Write-Output "cleared META-INF/jars"
 
     # 3. for each module: extract, patch fabric.mod.json, re-zip into META-INF/jars
-    $patchPattern = '"minecraft"\s*:\s*"(?:\\u003d|=|>=|>)[^"]*"'
-    $fabricApiPattern = '"fabric-api"\s*:\s*"[^"]*"'
-    $moduleJars = Get-ChildItem $LibDir -Filter *.jar | Sort-Object Name
+    $patchPattern = '("minecraft"\s*:\s*")[^"]*(")'
     foreach ($m in $moduleJars) {
         $mdir = Join-Path $work ("m-" + [guid]::NewGuid().ToString('N'))
         [System.IO.Compression.ZipFile]::ExtractToDirectory($m.FullName, $mdir)
         $fmj = Join-Path $mdir 'fabric.mod.json'
         if (Test-Path $fmj) {
             $t = [System.IO.File]::ReadAllText($fmj)
-            $n = [regex]::Replace($t, $patchPattern, '"minecraft": "*"')
-            $n = [regex]::Replace($n, $fabricApiPattern, '"fabric-api": ">=0.83.0+1.20"')
+            $n = [regex]::Replace($t, $patchPattern, ('${1}' + $minecraftVersion + '${2}'))
             if ($n -ne $t) {
                 [System.IO.File]::WriteAllText($fmj, $n, (New-Object System.Text.UTF8Encoding($false)))
             }
@@ -71,26 +90,44 @@ try {
         New-JarFromDirectory -dir $mdir -jarPath (Join-Path $jarsDir $m.Name)
         Remove-Item $mdir -Recurse -Force
     }
-    Write-Output ("flattened {0} module jars (declarations patched)" -f $moduleJars.Count)
+    Write-Output ("flattened {0} module jars (Minecraft dependency: {1})" -f $moduleJars.Count, $minecraftVersion)
 
     # 4. rewrite the top-level fabric.mod.json "jars" array
     $topFmj = Join-Path $fatDir 'fabric.mod.json'
-    $json = [System.IO.File]::ReadAllText($topFmj)
-    $jarEntries = ($moduleJars | ForEach-Object { '      {"file": "META-INF/jars/' + $_.Name + '"}' }) -join ",`r`n"
-    $jarsBlock = "  `"jars`": [`r`n" + $jarEntries + "`r`n  ],"
-    if ($json -match '"jars"\s*:\s*\[') {
-        $json = [regex]::Replace($json, '"jars"\s*:\s*\[[\s\S]*?\]', $jarsBlock.TrimEnd(','), 1)
-    } else {
-        $json = $json -replace '(\s*)(\}\s*$)', ("`r`n" + $jarsBlock + "`r`n" + '$2')
-    }
+    $metadata = [System.IO.File]::ReadAllText($topFmj) | ConvertFrom-Json -ErrorAction Stop
+    $nestedJars = @($moduleJars | ForEach-Object { [pscustomobject]@{ file = ('META-INF/jars/' + $_.Name) } })
+    $metadata | Add-Member -NotePropertyName 'jars' -NotePropertyValue $nestedJars -Force
+    $json = $metadata | ConvertTo-Json -Depth 100
     [System.IO.File]::WriteAllText($topFmj, $json, (New-Object System.Text.UTF8Encoding($false)))
-    $declared = ([regex]::Matches($json, '"file": "META-INF/jars/')).Count
+    $declared = $nestedJars.Count
     Write-Output ("fabric.mod.json jars entries: {0}" -f $declared)
 
     # 5. re-zip the fat jar
     $outJar = Join-Path $work 'out.jar'
     New-JarFromDirectory -dir $fatDir -jarPath $outJar
-    Copy-Item $outJar $FatJar -Force
+    $verify = [System.IO.Compression.ZipFile]::OpenRead($outJar)
+    try {
+        $verifyEntry = $verify.GetEntry('fabric.mod.json')
+        if ($null -eq $verifyEntry) { throw 'Rebuilt jar is missing fabric.mod.json.' }
+        $verifyReader = [IO.StreamReader]::new($verifyEntry.Open())
+        try { $verifyMetadata = $verifyReader.ReadToEnd() | ConvertFrom-Json -ErrorAction Stop }
+        finally { $verifyReader.Dispose() }
+        if ([string]$verifyMetadata.depends.minecraft -ne $minecraftVersion) { throw 'Rebuilt jar declares an unexpected Minecraft dependency.' }
+        if (@($verifyMetadata.jars).Count -ne $moduleJars.Count) { throw 'Rebuilt jar nested-module list is incomplete.' }
+    }
+    finally { $verify.Dispose() }
+    $backup = "$FatJar.bak"
+    Copy-Item -LiteralPath $FatJar -Destination $backup -Force
+    try {
+        Copy-Item -LiteralPath $outJar -Destination $FatJar -Force
+        $verifyInstalled = [System.IO.Compression.ZipFile]::OpenRead($FatJar)
+        $verifyInstalled.Dispose()
+        Remove-Item -LiteralPath $backup -Force
+    }
+    catch {
+        Copy-Item -LiteralPath $backup -Destination $FatJar -Force
+        throw
+    }
     Write-Output ("fat jar rebuilt: {0} MB" -f [Math]::Round((Get-Item $FatJar).Length / 1MB, 2))
 }
 finally {

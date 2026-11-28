@@ -50,7 +50,7 @@ public class CommonEventHandler {
 
    private static void breakSpeed() {
       PlayerEvents.BREAK_SPEED.register((PlayerEvents.BreakSpeed)(player, state, pos, speed) -> {
-         if (state.is(ModBlockTags.MINEABLE_WITH_SHEARS) && player.getItemInHand(player.getUsedItemHand()).is(Items.SHEARS)) {
+         if (state.is(ModBlockTags.MINEABLE_WITH_SHEARS) && player.getMainHandItem().is(Items.SHEARS)) {
             speed *= 4.0F;
          }
 

@@ -35,4 +35,4 @@ The complete credits list including supporters is preserved in
 - Source code and binaries: BSD 3-Clause License
 - Assets: CC BY-NC 4.0
 
-See [LICENSE](LICENSE).
+See [LICENSE](LICENSE) and the preserved [upstream notice](LICENSE-UPSTREAM).

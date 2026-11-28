@@ -22,6 +22,7 @@ public class VillagerTradingsRegister {
    // Trades added by this mod, kept separate from the vanilla tables so the live
    // tables can be merged instead of replaced (other mods may register trades too).
    private static final List<ItemListing> WANDERER_RARE_TRADES = new ArrayList<>();
+   private static boolean tradesApplied;
 
    public static void loadTrades() {
       ServerLifecycleEvents.SERVER_STARTING.register((ServerStarting)server -> {
@@ -39,6 +40,9 @@ public class VillagerTradingsRegister {
    }
 
    private static void postWandererEvent() {
+      if (tradesApplied) {
+         return;
+      }
       // Append our rare trades to whatever is currently in the live table instead of
       // overwriting trades other mods may have registered.
       List<ItemListing> rare = new ArrayList<>(Arrays.asList(safeTrades(VillagerTrades.WANDERING_TRADER_TRADES.get(2))));
@@ -47,6 +51,9 @@ public class VillagerTradingsRegister {
    }
 
    private static void postVillagerEvents() {
+      if (tradesApplied) {
+         return;
+      }
       for (VillagerProfession prof : BuiltInRegistries.VILLAGER_PROFESSION) {
          // Start from the live table so trades registered by other mods survive this merge.
          Int2ObjectMap<ItemListing[]> current = VillagerTrades.TRADES.get(prof);
@@ -67,6 +74,7 @@ public class VillagerTradingsRegister {
          }
          VillagerTrades.TRADES.put(prof, newTrades);
       }
+      tradesApplied = true;
    }
 
    private static ItemListing[] safeTrades(ItemListing[] arr) {

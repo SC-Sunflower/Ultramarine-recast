@@ -1,92 +1,77 @@
-# make-versioned-jars.ps1
-# Produces one jar per Minecraft game version (independent file names) from the jars
-# collected in build/collected, and rewrites the "minecraft" dependency inside
-# fabric.mod.json to that exact version.
-# Usage (from repo root): powershell -ExecutionPolicy Bypass -File scripts/make-versioned-jars.ps1
+# Creates the release artifact for the Minecraft version this checkout actually targets.
+# It deliberately does not rewrite fabric.mod.json to claim compatibility with other versions.
+
+[CmdletBinding()]
+param(
+    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$SourceJar,
+    [string]$ReleaseDir,
+    [switch]$DryRun
+)
 
 $ErrorActionPreference = 'Stop'
-$Repo = "C:\Users\maintainer\Desktop\Ultramarine-recast-fabric"
-$OutDir = Join-Path $Repo "release"
-# 收集目录放在工程之外：gradle clean 会删除 build/，放工程内会被清掉
-$BaseDir = "C:\um-collected"
-New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+$RepoRoot = (Resolve-Path -LiteralPath $RepoRoot).Path
+if (-not $ReleaseDir) { $ReleaseDir = Join-Path $RepoRoot 'release' }
+if (-not [IO.Path]::IsPathRooted($ReleaseDir)) { $ReleaseDir = Join-Path $RepoRoot $ReleaseDir }
 
-# base jar name in build/collected -> target game versions
-$plan = [ordered]@{
-    "ultramarine-recast-fabric-1.20.1-0.7.0.jar"  = @("1.20", "1.20.1")
-    "ultramarine-recast-fabric-1.20.2-0.7.0.jar"  = @("1.20.2")
-    "ultramarine-recast-fabric-1.20.3-0.7.0.jar"  = @("1.20.3")
-    "ultramarine-recast-fabric-1.20.4-0.7.0.jar"  = @("1.20.4")
-    "ultramarine-recast-fabric-1.20.5-0.7.0.jar"  = @("1.20.5")
-    "ultramarine-recast-fabric-1.20.6-0.7.0.jar"  = @("1.20.6")
-    "ultramarine-recast-fabric-1.21.1-0.7.0.jar"  = @("1.21", "1.21.1")
-    "ultramarine-recast-fabric-1.21.2-0.7.0.jar"  = @("1.21.2", "1.21.3")
-    "ultramarine-recast-fabric-1.21.4-0.7.0.jar"  = @("1.21.4")
-    "ultramarine-recast-fabric-1.21.5-0.7.0.jar"  = @("1.21.5")
-    "ultramarine-recast-fabric-1.21.6-0.7.0.jar"  = @("1.21.6")
-    "ultramarine-recast-fabric-1.21.7-0.7.0.jar"  = @("1.21.7", "1.21.8")
-    "ultramarine-recast-fabric-1.21.9-0.7.0.jar"  = @("1.21.9")
-    "ultramarine-recast-fabric-1.21.10-0.7.0.jar" = @("1.21.10")
-    "ultramarine-recast-fabric-1.21.11-0.7.0.jar" = @("1.21.11")
+$propertiesPath = Join-Path $RepoRoot 'gradle.properties'
+if (-not (Test-Path -LiteralPath $propertiesPath -PathType Leaf)) { throw "gradle.properties not found: $propertiesPath" }
+$properties = @{}
+foreach ($line in Get-Content -LiteralPath $propertiesPath) {
+    if ($line -match '^\s*([A-Za-z0-9_.-]+)\s*=\s*(.*?)\s*$' -and $Matches[1] -notmatch '^#') {
+        $properties[$Matches[1]] = $Matches[2]
+    }
+}
+foreach ($required in @('minecraft_version', 'mod_version', 'archives_base_name')) {
+    if (-not $properties.ContainsKey($required)) { throw "Missing $required in $propertiesPath" }
 }
 
-Add-Type -AssemblyName System.IO.Compression
+$minecraftVersion = $properties.minecraft_version
+$modVersion = $properties.mod_version
+$artifactBase = $properties.archives_base_name
+$expectedName = "$artifactBase-fabric-$minecraftVersion-$modVersion.jar"
+if (-not $SourceJar) { $SourceJar = Join-Path $RepoRoot "build\libs\$expectedName" }
+if (-not [IO.Path]::IsPathRooted($SourceJar)) { $SourceJar = Join-Path $RepoRoot $SourceJar }
+$SourceJar = [IO.Path]::GetFullPath($SourceJar)
+$ReleaseDir = [IO.Path]::GetFullPath($ReleaseDir)
+if ($DryRun -and -not (Test-Path -LiteralPath $SourceJar -PathType Leaf)) {
+    Write-Output "Minecraft target: $minecraftVersion"
+    Write-Output "Artifact: $(Join-Path $ReleaseDir $expectedName)"
+    Write-Output "[dry-run] Expected build input: $SourceJar"
+    Write-Output '[dry-run] No files were written; run the build to create the artifact.'
+    exit 0
+}
+if (-not (Test-Path -LiteralPath $SourceJar -PathType Leaf)) { throw "Built jar not found: $SourceJar. Run the project build first." }
+
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+$archive = [IO.Compression.ZipFile]::OpenRead($SourceJar)
+try {
+    $entry = $archive.GetEntry('fabric.mod.json')
+    if ($null -eq $entry) { throw "fabric.mod.json missing from $SourceJar" }
+    $reader = [IO.StreamReader]::new($entry.Open())
+    try { $metadata = $reader.ReadToEnd() | ConvertFrom-Json -ErrorAction Stop }
+    finally { $reader.Dispose() }
+}
+finally { $archive.Dispose() }
+if ($metadata.id -ne $properties.mod_id) { throw "Unexpected mod id '$($metadata.id)' in $SourceJar" }
+if ([string]$metadata.version -ne $modVersion) { throw "Jar mod version '$($metadata.version)' does not match gradle.properties ($modVersion)" }
+$mcDependency = [string]$metadata.depends.minecraft
+if ([string]::IsNullOrWhiteSpace($mcDependency)) { throw 'fabric.mod.json does not declare a Minecraft dependency.' }
+if ($mcDependency -ne $minecraftVersion) { throw "Jar Minecraft target '$mcDependency' does not match gradle.properties ($minecraftVersion)." }
 
-function Set-MinecraftVersionInJar {
-    param([string]$JarPath, [string]$Version)
-    $zip = [System.IO.Compression.ZipFile]::Open($JarPath, [System.IO.Compression.ZipArchiveMode]::Update)
-    try {
-        $entry = $zip.GetEntry("fabric.mod.json")
-        $sr = New-Object System.IO.StreamReader($entry.Open())
-        $json = $sr.ReadToEnd()
-        $sr.Close()
-        $original = $json
-        $json = [regex]::Replace($json, '("minecraft"\s*:\s*")[^"]*(")', ('${1}' + $Version + '${2}'))
-        if ($json -ne $original) {
-            $entry.Delete()
-            $newEntry = $zip.CreateEntry("fabric.mod.json")
-            $sw = New-Object System.IO.StreamWriter($newEntry.Open())
-            $sw.Write($json)
-            $sw.Close()
-            return $true
-        }
-        return $false
-    }
-    finally {
-        $zip.Dispose()
-    }
+$destination = Join-Path $ReleaseDir $expectedName
+Write-Output "Minecraft target: $minecraftVersion"
+Write-Output "Artifact: $destination"
+Write-Output "Declared Minecraft dependency: $mcDependency"
+if ($DryRun) {
+    Write-Output '[dry-run] No files were written.'
+    exit 0
 }
 
-$report = @()
-foreach ($baseName in $plan.Keys) {
-    $versions = $plan[$baseName]
-    $baseJar = Join-Path $BaseDir $baseName
-    if (-not (Test-Path $baseJar)) {
-        Write-Warning ("base jar missing: {0}" -f $baseName)
-        continue
-    }
-    foreach ($v in $versions) {
-        $outJar = Join-Path $OutDir ("ultramarine-recast-fabric-" + $v + "-0.7.0.jar")
-        Copy-Item $baseJar $outJar -Force
-        $patched = Set-MinecraftVersionInJar -JarPath $outJar -Version $v
-        $zip2 = [System.IO.Compression.ZipFile]::OpenRead($outJar)
-        $e2 = $zip2.GetEntry("fabric.mod.json")
-        $sr2 = New-Object System.IO.StreamReader($e2.Open())
-        $check = $sr2.ReadToEnd()
-        $sr2.Close()
-        $zip2.Dispose()
-        $minecraftLine = ($check -split "`n") | Where-Object { $_ -match '"minecraft"' } | Select-Object -First 1
-        $size = [Math]::Round((Get-Item $outJar).Length / 1MB, 2)
-        $declared = if ($minecraftLine) { $minecraftLine.Trim() } else { "?" }
-        $report += ("{0} : {1} MB, {2}, patched={3}" -f $v, $size, $declared, $patched)
-        Write-Output ("produced {0}: {1} MB ({2})" -f $v, $size, $declared)
-    }
+New-Item -ItemType Directory -Force -Path $ReleaseDir | Out-Null
+Copy-Item -LiteralPath $SourceJar -Destination $destination -Force
+if ((Get-FileHash -LiteralPath $SourceJar -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash) {
+    Remove-Item -LiteralPath $destination -Force -ErrorAction SilentlyContinue
+    throw 'Copied artifact failed SHA-256 verification.'
 }
-
-Write-Output ""
-Write-Output "== summary =="
-$report | ForEach-Object { Write-Output $_ }
-Write-Output ""
-$count = (Get-ChildItem $OutDir -Filter *.jar | Measure-Object).Count
-Write-Output ("release dir: {0}, {1} jars" -f $OutDir, $count)
+Write-Output "Created $destination"

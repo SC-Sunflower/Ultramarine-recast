@@ -18,7 +18,6 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -62,6 +61,12 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
          }
 
          public void onTake(Player player, ItemStack itemStack) {
+            // Taking any part commits one craft. Deliver the rest before the
+            // input change can rebuild the preview (right-click takes half).
+            ItemStack remainder = WoodworkingWorkbenchMenu.this.resultContainer.removeItemNoUpdate(1);
+            if (!remainder.isEmpty() && !player.getInventory().add(remainder)) {
+               player.drop(remainder, false);
+            }
             itemStack.onCraftedBy(player.level(), player, itemStack.getCount());
             WoodworkingWorkbenchMenu.this.resultContainer.awardUsedRecipes(player, List.of(itemStack));
             ItemStack itemstack = WoodworkingWorkbenchMenu.this.inputSlot.remove(1);
@@ -172,10 +177,11 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
       Slot slot = (Slot)this.slots.get(pIndex);
       if (slot.hasItem()) {
          ItemStack slotItem = slot.getItem();
-         Item item = slotItem.getItem();
          itemstack = slotItem.copy();
          if (pIndex == 1) {
-            item.onCraftedBy(slotItem, pPlayer.level(), pPlayer);
+            if (!this.canFitResultInPlayerInventory(slotItem)) {
+               return ItemStack.EMPTY;
+            }
             if (!this.moveItemStackTo(slotItem, 2, 38, true)) {
                return ItemStack.EMPTY;
             }
@@ -209,11 +215,28 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
             return ItemStack.EMPTY;
          }
 
-         slot.onTake(pPlayer, slotItem);
+         slot.onTake(pPlayer, pIndex == RESULT_SLOT ? itemstack : slotItem);
          this.broadcastChanges();
       }
 
       return itemstack;
+   }
+
+   private boolean canFitResultInPlayerInventory(ItemStack stack) {
+      int remaining = stack.getCount();
+      for (int i = INV_SLOT_START; i < 38 && remaining > 0; i++) {
+         Slot target = this.slots.get(i);
+         if (!target.mayPlace(stack)) {
+            continue;
+         }
+         ItemStack existing = target.getItem();
+         if (existing.isEmpty()) {
+            remaining -= target.getMaxStackSize(stack);
+         } else if (ItemStack.isSameItemSameTags(existing, stack)) {
+            remaining -= Math.max(0, target.getMaxStackSize(stack) - existing.getCount());
+         }
+      }
+      return remaining <= 0;
    }
 
    public void removed(Player pPlayer) {

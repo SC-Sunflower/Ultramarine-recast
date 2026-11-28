@@ -3,14 +3,15 @@
 Ultramarine: Recast — ports of [Ultramarine](https://github.com/LocusAzzurro/Ultramarine) to
 multiple Minecraft versions, with permission from the original authors.
 
-Current release: **0.7.0 content, Minecraft 1.20.1 / Fabric** (this repository's `main`).
+Current build: **0.7.0.1fixed, Minecraft 1.20.1 / Fabric**. Future rows are proposals,
+not delivered or tested compatibility claims.
 
 ## Version matrix plan
 
 | Phase | Versions | Loader | Difficulty | Notes |
 | --- | --- | --- | --- | --- |
 | ✅ Done | 1.20.1 | Fabric | — | Baseline, content = Ultramarine 0.7 |
-| ✅ Done | 1.20 | Fabric | Very low | Same jar + `scripts/patch-mc-version.ps1`; 1.20 uses Fabric API 0.83.0+1.20 |
+| Unverified | 1.20 | Fabric | TBD | Requires its own dependency/build/runtime validation; not supported by this JAR |
 | 2 | 26.1, 26.1.1, 26.1.2 | Fabric | Low–medium | Official `fabric/1.20`-era 26.1 Fabric sources exist in Flechazo's fork branches |
 | 2 | 26.2, 26.3 | Fabric | Medium | Iterate forward from the 26.1 port |
 | 3 | 1.21, 1.21.1, 1.21.2 – 1.21.11 | Fabric | Medium–high | Data components (1.20.5+), item/recipe format changes, new render pipeline in 1.21.11+ |

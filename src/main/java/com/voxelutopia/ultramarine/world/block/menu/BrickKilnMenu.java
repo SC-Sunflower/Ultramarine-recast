@@ -4,14 +4,12 @@ import com.voxelutopia.ultramarine.data.registry.BlockRegistry;
 import com.voxelutopia.ultramarine.data.registry.MenuTypeRegistry;
 import com.voxelutopia.ultramarine.data.recipe.CompositeSmeltingRecipe;
 import com.voxelutopia.ultramarine.data.registry.RecipeTypeRegistry;
+import com.voxelutopia.ultramarine.world.block.entity.BrickKilnBlockEntity;
 import io.github.fabricators_of_create.porting_lib.transfer.item.ItemStackHandler;
 import io.github.fabricators_of_create.porting_lib.transfer.item.SlotItemHandler;
 import io.github.fabricators_of_create.porting_lib.transfer.item.SlottedStackStorage;
 import javax.annotation.Nonnull;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
-import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -47,7 +45,7 @@ public class BrickKilnMenu extends AbstractContainerMenu {
       super(MenuTypeRegistry.BRICK_KILN, id);
       this.playerEntity = inventory.player;
       this.blockEntity = this.playerEntity.getCommandSenderWorld().getBlockEntity(pos);
-      SlottedStackStorage inventory1 = new BrickKilnMenu.InventoryWrapper(inventory);
+
       this.data = containerData;
       this.addSlot(new BrickKilnMenu.IngredientSlot(container, 0, 46, 17));
       this.addSlot(new BrickKilnMenu.IngredientSlot(container, 1, 66, 17));
@@ -56,12 +54,12 @@ public class BrickKilnMenu extends AbstractContainerMenu {
 
       for (int r = 0; r < 3; r++) {
          for (int c = 0; c < 9; c++) {
-            this.addSlot(new SlotItemHandler(inventory1, c + r * 9 + 9, 8 + c * 18, 84 + r * 18));
+            this.addSlot(new Slot(inventory, c + r * 9 + 9, 8 + c * 18, 84 + r * 18));
          }
       }
 
       for (int k = 0; k < 9; k++) {
-         this.addSlot(new SlotItemHandler(inventory1, k, 8 + k * 18, 142));
+         this.addSlot(new Slot(inventory, k, 8 + k * 18, 142));
       }
 
       this.addDataSlots(this.data);
@@ -99,10 +97,13 @@ public class BrickKilnMenu extends AbstractContainerMenu {
             return ItemStack.EMPTY;
          }
 
-         if (slotItem.isEmpty()) {
-            slot.set(ItemStack.EMPTY);
-         } else {
-            slot.setChanged();
+         slot.set(slotItem.isEmpty() ? ItemStack.EMPTY : slotItem.copy());
+         // moveItemStackTo mutates live stacks when merging into occupied slots.
+         // Write all kiln slots through the handler so both directions mark dirty.
+         if (this.blockEntity instanceof BrickKilnBlockEntity kiln) {
+            for (int i = 0; i < INV_SLOT_START; i++) {
+               kiln.setStackInSlot(i, this.slots.get(i).getItem().copy());
+            }
          }
 
          if (slotItem.getCount() == itemstack.getCount()) {
@@ -198,141 +199,52 @@ public class BrickKilnMenu extends AbstractContainerMenu {
       }
    }
 
-   public static class InventoryWrapper implements SlottedStackStorage {
-      private final Inventory inventory;
-
-      public InventoryWrapper(Inventory inventory) {
-         this.inventory = inventory;
-      }
-
-      public int getSlotCount() {
-         return this.inventory.getContainerSize();
-      }
-
-      public SingleSlotStorage<ItemVariant> getSlot(int slot) {
-         return slot >= 0 && slot < this.inventory.getContainerSize() ? new SingleSlotStorage<ItemVariant>() {
-            public long insert(ItemVariant resource, long maxAmount, TransactionContext transaction) {
-               ItemStack stack = InventoryWrapper.this.inventory.getItem(slot);
-               if (stack.isEmpty()) {
-                  int toInsert = (int)Math.min(maxAmount, Math.min(InventoryWrapper.this.inventory.getMaxStackSize(), resource.toStack(1).getMaxStackSize()));
-                  ItemStack original = stack.copy();
-                  InventoryWrapper.this.inventory.setItem(slot, resource.toStack(toInsert));
-                  transaction.addCloseCallback((context, result) -> {
-                     if (result.wasAborted()) {
-                        InventoryWrapper.this.inventory.setItem(slot, original);
-                     }
-                  });
-                  return toInsert;
-               }
-
-               if (ItemVariant.of(stack).equals(resource)) {
-                  int canInsert = Math.min((int)maxAmount, Math.min(InventoryWrapper.this.inventory.getMaxStackSize(), stack.getMaxStackSize()) - stack.getCount());
-                  if (canInsert > 0) {
-                     ItemStack original = stack.copy();
-                     stack.grow(canInsert);
-                     transaction.addCloseCallback((context, result) -> {
-                        if (result.wasAborted()) {
-                           InventoryWrapper.this.inventory.setItem(slot, original);
-                        }
-                     });
-                     return canInsert;
-                  }
-               }
-
-               return 0L;
-            }
 
 
-            public long extract(ItemVariant resource, long maxAmount, TransactionContext transaction) {
-               ItemStack stack = InventoryWrapper.this.inventory.getItem(slot);
-               if (!stack.isEmpty() && ItemVariant.of(stack).equals(resource)) {
-                  int toExtract = (int)Math.min(maxAmount, stack.getCount());
-                  ItemStack original = stack.copy();
-                  stack.shrink(toExtract);
-                  if (stack.isEmpty()) {
-                     InventoryWrapper.this.inventory.setItem(slot, ItemStack.EMPTY);
-                  }
-
-                  transaction.addCloseCallback((context, result) -> {
-                     if (result.wasAborted()) {
-                        InventoryWrapper.this.inventory.setItem(slot, original);
-                     }
-                  });
-                  return toExtract;
-               } else {
-                  return 0L;
-               }
-            }
-
-
-            public boolean isResourceBlank() {
-               return InventoryWrapper.this.inventory.getItem(slot).isEmpty();
-            }
-
-            public ItemVariant getResource() {
-               return ItemVariant.of(InventoryWrapper.this.inventory.getItem(slot));
-            }
-
-            public long getAmount() {
-               return InventoryWrapper.this.inventory.getItem(slot).getCount();
-            }
-
-            public long getCapacity() {
-               return InventoryWrapper.this.inventory.getMaxStackSize();
-            }
-         } : null;
-      }
-
-      public ItemStack getStackInSlot(int slot) {
-         return this.inventory.getItem(slot);
-      }
-
-      public void setStackInSlot(int slot, ItemStack stack) {
-         this.inventory.setItem(slot, stack);
-      }
-
-      public int getSlotLimit(int slot) {
-         return this.inventory.getMaxStackSize();
-      }
-
-      public boolean isItemValid(int slot, ItemVariant resource, int count) {
-         return true;
-      }
-
-      public long insert(ItemVariant resource, long maxAmount, TransactionContext transaction) {
-         long inserted = 0L;
-
-         for (int i = 0; i < this.inventory.getContainerSize() && inserted < maxAmount; i++) {
-            SingleSlotStorage<ItemVariant> slot = this.getSlot(i);
-            if (slot != null) {
-               inserted += slot.insert(resource, maxAmount - inserted, transaction);
-            }
-         }
-
-         return inserted;
-      }
-
-      public long extract(ItemVariant resource, long maxAmount, TransactionContext transaction) {
-         long extracted = 0L;
-
-         for (int i = 0; i < this.inventory.getContainerSize() && extracted < maxAmount; i++) {
-            SingleSlotStorage<ItemVariant> slot = this.getSlot(i);
-            if (slot != null) {
-               extracted += slot.extract(resource, maxAmount - extracted, transaction);
-            }
-         }
-
-         return extracted;
-      }
-   }
-
-   static class OutputSlot extends SlotItemHandler {
+   class OutputSlot extends SlotItemHandler {
+      private int removeCount;
       public OutputSlot(SlottedStackStorage itemHandler, int index, int xPosition, int yPosition) {
          super(itemHandler, index, xPosition, yPosition);
       }
 
       public boolean mayPlace(@Nonnull ItemStack stack) {
          return false;
+      }
+
+      @Override
+      public void onTake(Player player, ItemStack stack) {
+         this.checkTakeAchievements(stack);
+         super.onTake(player, stack);
+      }
+
+      @Override
+      public ItemStack remove(int amount) {
+         ItemStack removed = super.remove(amount);
+         this.removeCount += removed.getCount();
+         return removed;
+      }
+
+      @Override
+      protected void onQuickCraft(ItemStack stack, int amount) {
+         this.removeCount += amount;
+         this.checkTakeAchievements(stack);
+      }
+
+      @Override
+      protected void checkTakeAchievements(ItemStack stack) {
+         if (this.removeCount > 0) {
+            stack.onCraftedBy(BrickKilnMenu.this.playerEntity.level(), BrickKilnMenu.this.playerEntity, this.removeCount);
+            if (BrickKilnMenu.this.playerEntity instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+               BrickKilnMenu.this.awardKilnExperience(serverPlayer);
+            }
+            this.removeCount = 0;
+         }
+      }
+   }
+
+   private void awardKilnExperience(net.minecraft.server.level.ServerPlayer player) {
+      if (this.blockEntity instanceof com.voxelutopia.ultramarine.world.block.entity.BrickKilnBlockEntity kiln) {
+         kiln.awardUsedRecipesAndPopExperience(player);
       }
    }
 }

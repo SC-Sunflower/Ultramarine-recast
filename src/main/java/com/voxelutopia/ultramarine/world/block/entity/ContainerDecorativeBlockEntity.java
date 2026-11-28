@@ -74,6 +74,13 @@ public class ContainerDecorativeBlockEntity extends RandomizableContainerBlockEn
       return this.rows * 9;
    }
 
+   @Override
+   public boolean canPlaceItem(int slot, ItemStack stack) {
+      return this.block instanceof ContainerDecorativeBlock container
+         ? container.getContainerType().check(stack)
+         : super.canPlaceItem(slot, stack);
+   }
+
    protected void saveAdditional(CompoundTag nbt) {
       super.saveAdditional(nbt);
       nbt.putString("Block", BuiltInRegistries.BLOCK.getKey(this.block).toString());
@@ -85,8 +92,12 @@ public class ContainerDecorativeBlockEntity extends RandomizableContainerBlockEn
 
    public void load(CompoundTag nbt) {
       super.load(nbt);
-      this.block = (Block)BuiltInRegistries.BLOCK.get(ResourceLocation.tryParse(nbt.getString("Block")));
-      this.rows = nbt.getByte("Rows");
+      // The placed block defines the menu and capacity; saved metadata must not
+      // turn a food container into another container or allocate arbitrary rows.
+      this.block = this.getBlockState().getBlock();
+      this.rows = this.block instanceof ContainerDecorativeBlock container
+         ? container.getContainerType().getRows()
+         : 3;
       this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
       if (!this.tryLoadLootTable(nbt)) {
          ContainerHelper.loadAllItems(nbt, this.items);

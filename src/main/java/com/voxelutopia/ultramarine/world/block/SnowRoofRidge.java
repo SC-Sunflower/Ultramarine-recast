@@ -70,6 +70,9 @@ public interface SnowRoofRidge {
    default InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
       ItemStack item = pPlayer.getItemInHand(pHand);
       if (item.is(Items.SNOWBALL)) {
+         if (pState.getValue(SNOW_LAYERS) >= 15) {
+            return InteractionResult.sidedSuccess(pLevel.isClientSide());
+         }
          this.handleSnow(pState, pLevel, pPos);
          if (!pPlayer.isCreative()) {
             item.shrink(1);
@@ -77,6 +80,9 @@ public interface SnowRoofRidge {
 
          return InteractionResult.sidedSuccess(pLevel.isClientSide);
       } else if (item.getItem() instanceof ShovelItem) {
+         if (pState.getValue(SNOW_LAYERS) <= 0) {
+            return InteractionResult.sidedSuccess(pLevel.isClientSide());
+         }
          this.removeSnow(pState, pLevel, pPos);
          if (!pPlayer.isCreative()) {
             item.hurtAndBreak(1, pPlayer, p -> p.broadcastBreakEvent(pHand));

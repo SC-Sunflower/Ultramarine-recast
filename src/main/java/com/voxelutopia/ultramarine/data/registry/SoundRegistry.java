@@ -39,10 +39,11 @@ public class SoundRegistry {
    }
 
    private static SoundEvent register(String name) {
-      return (SoundEvent)Registry.register(BuiltInRegistries.SOUND_EVENT, name, SoundEvent.createVariableRangeEvent(new ResourceLocation("ultramarine", name)));
+      ResourceLocation id = new ResourceLocation("ultramarine", name);
+      return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
    }
 
    private static SoundEvent register(String name, SoundEvent soundEvent) {
-      return (SoundEvent)Registry.register(BuiltInRegistries.SOUND_EVENT, name, soundEvent);
+      return Registry.register(BuiltInRegistries.SOUND_EVENT, new ResourceLocation("ultramarine", name), soundEvent);
    }
 }

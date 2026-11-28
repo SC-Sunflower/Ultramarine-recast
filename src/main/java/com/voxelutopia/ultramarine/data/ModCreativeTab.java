@@ -6,24 +6,25 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 
 public enum ModCreativeTab {
-   MATERIALS(CreativeTabRegistry.MATERIALS),
-   TOOLS(CreativeTabRegistry.TOOLS),
-   BUILDING_BLOCKS(CreativeTabRegistry.BUILDING_BLOCKS),
-   DECORATIVE_BLOCKS(CreativeTabRegistry.DECORATIVE_BLOCKS),
-   DECORATIONS(CreativeTabRegistry.DECORATIONS),
-   FURNITURE(CreativeTabRegistry.FURNITURE),
-   WINDOWS_AND_DOORS(CreativeTabRegistry.WINDOWS_AND_DOORS),
-   PLANTS(CreativeTabRegistry.PLANTS),
-   LAMPS(CreativeTabRegistry.LAMPS);
+   MATERIALS(() -> CreativeTabRegistry.MATERIALS),
+   TOOLS(() -> CreativeTabRegistry.TOOLS),
+   BUILDING_BLOCKS(() -> CreativeTabRegistry.BUILDING_BLOCKS),
+   DECORATIVE_BLOCKS(() -> CreativeTabRegistry.DECORATIVE_BLOCKS),
+   DECORATIONS(() -> CreativeTabRegistry.DECORATIONS),
+   FURNITURE(() -> CreativeTabRegistry.FURNITURE),
+   WINDOWS_AND_DOORS(() -> CreativeTabRegistry.WINDOWS_AND_DOORS),
+   PLANTS(() -> CreativeTabRegistry.PLANTS),
+   LAMPS(() -> CreativeTabRegistry.LAMPS);
 
    public static final Map<ModCreativeTab, Set<Item>> itemSets = new LinkedHashMap<>();
-   final CreativeModeTab tab;
+   final Supplier<CreativeModeTab> tab;
 
-   ModCreativeTab(CreativeModeTab tab) {
+   ModCreativeTab(Supplier<CreativeModeTab> tab) {
       this.tab = tab;
    }
 
@@ -32,7 +33,7 @@ public enum ModCreativeTab {
    }
 
    public CreativeModeTab getTab() {
-      return this.tab;
+      return this.tab.get();
    }
 
    static {
