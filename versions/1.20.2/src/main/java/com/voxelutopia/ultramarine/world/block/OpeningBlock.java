@@ -54,6 +54,7 @@ public class OpeningBlock extends DecorativeBlock {
       return (Boolean)pState.getValue(OPEN);
    }
 
+   @Override
    public void neighborChanged(BlockState pState, Level pLevel, BlockPos pPos, Block pBlock, BlockPos pFromPos, boolean pIsMoving) {
       boolean signal = pLevel.hasNeighborSignal(pPos);
       if (!this.defaultBlockState().is(pBlock) && signal != (Boolean)pState.getValue(POWERED)) {

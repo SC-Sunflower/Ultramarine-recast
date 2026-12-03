@@ -31,7 +31,7 @@ public class WoodworkingWorkBench extends Block {
    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
    public WoodworkingWorkBench() {
-      super(BaseBlockProperty.WOOD.properties);
+      super(BaseBlockProperty.WOOD.copy().properties.noOcclusion());
       this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH));
    }
 

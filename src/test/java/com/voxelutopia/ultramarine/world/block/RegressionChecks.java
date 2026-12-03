@@ -38,6 +38,7 @@ public final class RegressionChecks {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
         allowTestBlocks();
+        checks += RenderingRegressionChecks.run();
         checkLongTableTransforms();
         checkDecorativeTransforms();
         checkHalfBlockCollision();

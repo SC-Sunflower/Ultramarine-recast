@@ -45,6 +45,14 @@ public interface SnowRoofRidge {
    );
    int MAX_SNOW_STAGES = 5;
 
+   static boolean canAddSnow(BlockState state) {
+      return state.getValue(SNOW_LAYERS) < 15;
+   }
+
+   static boolean canRemoveSnow(BlockState state) {
+      return state.getValue(SNOW_LAYERS) > 0;
+   }
+
    default void handleSnow(BlockState pState, Level pLevel, BlockPos pPos) {
       if (!pLevel.isClientSide()) {
          int snow = (Integer)pState.getValue(SNOW_LAYERS);
@@ -72,8 +80,11 @@ public interface SnowRoofRidge {
    default ItemInteractionResult useItemOn(ItemStack stack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
       ItemStack item = stack;
       if (item.is(Items.SNOWBALL)) {
-         if (pState.getValue(SNOW_LAYERS) >= 15) {
+         if (!canAddSnow(pState)) {
             return ItemInteractionResult.sidedSuccess(pLevel.isClientSide());
+         }
+         if (pLevel.isClientSide()) {
+            return ItemInteractionResult.SUCCESS;
          }
          this.handleSnow(pState, pLevel, pPos);
          if (!pPlayer.isCreative()) {
@@ -82,8 +93,11 @@ public interface SnowRoofRidge {
 
          return ItemInteractionResult.sidedSuccess(pLevel.isClientSide);
       } else if (item.getItem() instanceof ShovelItem) {
-         if (pState.getValue(SNOW_LAYERS) <= 0) {
+         if (!canRemoveSnow(pState)) {
             return ItemInteractionResult.sidedSuccess(pLevel.isClientSide());
+         }
+         if (pLevel.isClientSide()) {
+            return ItemInteractionResult.SUCCESS;
          }
          this.removeSnow(pState, pLevel, pPos);
          if (!pPlayer.isCreative()) {

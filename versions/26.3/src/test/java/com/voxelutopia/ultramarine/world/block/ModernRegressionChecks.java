@@ -25,12 +25,19 @@ public final class ModernRegressionChecks {
         var holders = MappedRegistry.class.getDeclaredField("unregisteredIntrusiveHolders");
         holders.setAccessible(true);
         holders.set(BuiltInRegistries.BLOCK, new java.util.IdentityHashMap<>());
+        checks += RenderingRegressionChecks.run();
         checkLongTableTransforms();
         checkDecorativeTransforms();
         checkHalfBlockCollision();
         checkDirectionalSlabTransforms();
         checkPlacementAngles();
         checkRoofShapes();
+        checkWoodworkingMenuSession();
+        checkKilnClientDoesNotResolveWorldBlockEntity();
+        checkSnowInteractionBounds();
+        checkCenserBurnTimeClamping();
+        checkFoodSaturationConversion();
+        checkShearsToolDetection();
         System.out.println("PASS: " + checks + " modern production transform assertions (no world started)");
     }
     private static void checkLongTableTransforms() {
@@ -79,6 +86,36 @@ public final class ModernRegressionChecks {
         }
     }
 
+    private static void checkSnowInteractionBounds() {
+        RoofRidge ridge = (RoofRidge)BlockConstruction.create("test_snow_ridge", () -> new RoofRidge(DyeColor.BLACK, SnowRoofRidge.RoofRidgeType.UPPER));
+        for (int layers = 0; layers <= 15; layers++) {
+            BlockState state = ridge.defaultBlockState().setValue(SnowRoofRidge.SNOW_LAYERS, layers);
+            require(SnowRoofRidge.canAddSnow(state) == (layers < 15), "snowball accepted only below maximum snow layers");
+            require(SnowRoofRidge.canRemoveSnow(state) == (layers > 0), "shovel accepted only above zero snow layers");
+        }
+    }
+
+    private static void checkCenserBurnTimeClamping() {
+        require(com.voxelutopia.ultramarine.world.block.entity.CenserBlockEntity.clampBurnTime(-1) == 0, "censer rejects negative burn time");
+        require(com.voxelutopia.ultramarine.world.block.entity.CenserBlockEntity.clampBurnTime(600) == 600, "censer preserves valid burn time");
+        require(com.voxelutopia.ultramarine.world.block.entity.CenserBlockEntity.clampBurnTime(1201) == 1200, "censer caps oversized burn time");
+        require(com.voxelutopia.ultramarine.world.block.entity.CenserBlockEntity.clampBurnTime(600, false) == 0, "unlit censer cannot retain burn time");
+    }
+
+    private static void checkFoodSaturationConversion() {
+        net.minecraft.world.food.FoodData foodData = new net.minecraft.world.food.FoodData();
+        foodData.setSaturation(0.0F);
+        net.minecraft.world.food.FoodProperties food = new net.minecraft.world.food.FoodProperties.Builder()
+                .nutrition(4).saturationModifier(0.5F).build();
+        ConsumableDecorativeBlock.applyFoodNutrition(foodData, food);
+        require(foodData.getSaturationLevel() == 4.0F, "FoodData applies the saturation modifier only once");
+    }
+
+    private static void checkShearsToolDetection() {
+        require(com.voxelutopia.ultramarine.event.PlayerEvents.isShearsItem(net.minecraft.world.item.Items.SHEARS), "main-hand shears are recognized");
+        require(!com.voxelutopia.ultramarine.event.PlayerEvents.isShearsItem(net.minecraft.world.item.Items.IRON_SHOVEL), "a non-shears main-hand item is not recognized");
+    }
+
     private static void checkDirectionalSlabTransforms() {
         BaseHorizontalDirectionalSlab slab = (BaseHorizontalDirectionalSlab)BlockConstruction.create("test_slab", () -> new BaseHorizontalDirectionalSlab(BaseBlockProperty.TILE.copy()));
         for (BlockState state : slab.getStateDefinition().getPossibleStates()) {
@@ -125,6 +162,17 @@ public final class ModernRegressionChecks {
         }
     }
 
+    private static void checkWoodworkingMenuSession() {
+        long revision = new com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession().nextRevision();
+        require(com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession.accepts(7, 7, revision, 0), "current woodworking session accepts fresh recipe update");
+        require(!com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession.accepts(7, 8, revision, 0), "old menu recipe update cannot populate another session");
+        require(!com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession.accepts(7, 7, revision, revision), "out-of-order woodworking update is rejected");
+    }
+
+    private static void checkKilnClientDoesNotResolveWorldBlockEntity() {
+        require(!com.voxelutopia.ultramarine.world.block.menu.BrickKilnMenu.shouldResolveBlockEntity(true), "client kiln menu does not bind the block entity at the fallback position");
+        require(com.voxelutopia.ultramarine.world.block.menu.BrickKilnMenu.shouldResolveBlockEntity(false), "server kiln menu resolves its authoritative block entity");
+    }
 
     private static void require(boolean condition, String message) {
         checks++;

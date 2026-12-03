@@ -247,21 +247,21 @@ public class BlockRegistry {
    public static final Block VARNISHED_ROSEWOOD_BRACKET = registerBlock("varnished_rosewood_bracket", () -> new Bracket(BaseBlockProperty.WOOD));
    public static final Block RED_CARVED_WOOD = registerBlock("red_carved_wood", () -> new BaseBlock(BaseBlockProperty.WOOD));
    public static final Block RED_CARVED_WOODEN_SLAB = registerBlock("red_carved_wooden_slab", () -> new BaseSlab(BaseBlockProperty.WOOD));
-   public static final Block RED_CARVED_WOODEN_STAIRS = registerBlock("red_carved_wooden_stairs", () -> new StraightStairBlock(BaseBlockProperty.WOOD));
+   public static final Block RED_CARVED_WOODEN_STAIRS = registerBlock("red_carved_wooden_stairs", () -> new BaseStairs((BaseBlock)RED_CARVED_WOOD));
    public static final Block BLUE_CARVED_WOOD = registerBlock("blue_carved_wood", () -> new BaseBlock(BaseBlockProperty.WOOD));
    public static final Block BLUE_CARVED_WOODEN_SLAB = registerBlock("blue_carved_wooden_slab", () -> new BaseSlab(BaseBlockProperty.WOOD));
-   public static final Block BLUE_CARVED_WOODEN_STAIRS = registerBlock("blue_carved_wooden_stairs", () -> new StraightStairBlock(BaseBlockProperty.WOOD));
+   public static final Block BLUE_CARVED_WOODEN_STAIRS = registerBlock("blue_carved_wooden_stairs", () -> new BaseStairs((BaseBlock)BLUE_CARVED_WOOD));
    public static final Block BLUE_CARVED_WOODEN_BRACKET_STAIRS = registerBlock(
-      "blue_carved_wooden_bracket_stairs", () -> new StraightStairBlock(BaseBlockProperty.WOOD)
+      "blue_carved_wooden_bracket_stairs", () -> new BaseStairs((BaseBlock)BLUE_CARVED_WOOD)
    );
    public static final Block BLUE_CARVED_WOODEN_BRACKET = registerBlock("blue_carved_wooden_bracket", () -> new Bracket(BaseBlockProperty.WOOD));
    public static final Block CYAN_CARVED_WOOD = registerBlock("cyan_carved_wood", () -> new BaseBlock(BaseBlockProperty.WOOD));
    public static final Block CYAN_CARVED_WOODEN_SLAB = registerBlock("cyan_carved_wooden_slab", () -> new BaseSlab(BaseBlockProperty.WOOD));
-   public static final Block CYAN_CARVED_WOODEN_STAIRS = registerBlock("cyan_carved_wooden_stairs", () -> new StraightStairBlock(BaseBlockProperty.WOOD));
+   public static final Block CYAN_CARVED_WOODEN_STAIRS = registerBlock("cyan_carved_wooden_stairs", () -> new BaseStairs((BaseBlock)CYAN_CARVED_WOOD));
    public static final Block CYAN_CARVED_WOODEN_BRACKET = registerBlock("cyan_carved_wooden_bracket", () -> new Bracket(BaseBlockProperty.WOOD));
    public static final Block GREEN_CARVED_WOOD = registerBlock("green_carved_wood", () -> new BaseBlock(BaseBlockProperty.WOOD));
    public static final Block GREEN_CARVED_WOODEN_SLAB = registerBlock("green_carved_wooden_slab", () -> new BaseSlab(BaseBlockProperty.WOOD));
-   public static final Block GREEN_CARVED_WOODEN_STAIRS = registerBlock("green_carved_wooden_stairs", () -> new StraightStairBlock(BaseBlockProperty.WOOD));
+   public static final Block GREEN_CARVED_WOODEN_STAIRS = registerBlock("green_carved_wooden_stairs", () -> new BaseStairs((BaseBlock)GREEN_CARVED_WOOD));
    public static final Block GREEN_CARVED_WOODEN_BRACKET = registerBlock("green_carved_wooden_bracket", () -> new Bracket(BaseBlockProperty.WOOD));
    public static final Block ORANGE_AND_BLUE_CARVED_WOOD = registerBlock("orange_and_blue_carved_wood", () -> new BaseBlock(BaseBlockProperty.WOOD));
    public static final Block ORANGE_AND_GREEN_CARVED_WOOD = registerBlock("orange_and_green_carved_wood", () -> new BaseBlock(BaseBlockProperty.WOOD));
@@ -290,7 +290,7 @@ public class BlockRegistry {
    public static final Block GILDED_DARK_OAK = registerBlock("gilded_dark_oak", () -> new BaseBlock(BaseBlockProperty.WOOD));
    public static final Block CHISELED_GILDED_DARK_OAK = registerBlock("chiseled_gilded_dark_oak", () -> new BaseBlock(BaseBlockProperty.WOOD));
    public static final Block GILDED_DARK_OAK_SLAB = registerBlock("gilded_dark_oak_slab", () -> new BaseSlab(BaseBlockProperty.WOOD));
-   public static final Block GILDED_DARK_OAK_STAIRS = registerBlock("gilded_dark_oak_stairs", () -> new StraightStairBlock(BaseBlockProperty.WOOD));
+   public static final Block GILDED_DARK_OAK_STAIRS = registerBlock("gilded_dark_oak_stairs", () -> new BaseStairs((BaseBlock)GILDED_DARK_OAK));
    public static final Block GILDED_DARK_OAK_BRACKET = registerBlock("gilded_dark_oak_bracket", () -> new Bracket(BaseBlockProperty.WOOD));
    public static final Block CARVED_RED_PILLAR = registerBlock("carved_red_pillar", () -> new BaseBlock(BaseBlockProperty.TERRACOTTA));
    public static final Block CARVED_RED_PILLAR_BASE = registerBlock("carved_red_pillar_base", () -> new BaseBlock(BaseBlockProperty.TERRACOTTA));
@@ -1779,13 +1779,13 @@ public class BlockRegistry {
       "small_red_lantern", () -> DecorativeBlock.with(BaseBlockProperty.WOOD).shaped(ShapeFunction.diagonalSquare(10, 10)).diagonallyPlaceable().luminous().build()
    );
    public static final Block WHITE_SKY_LANTERN = registerBlock(
-      "white_sky_lantern", () -> DecorativeBlock.with(BaseBlockProperty.BAMBOO).shaped(ShapeFunction.centeredSquare(16, 24)).luminous().build()
+      "white_sky_lantern", () -> DecorativeBlock.with(BaseBlockProperty.BAMBOO).noOcclusion().shaped(ShapeFunction.centeredSquare(16, 24)).luminous().build()
    );
    public static final Block RED_SKY_LANTERN = registerBlock(
-      "red_sky_lantern", () -> DecorativeBlock.with(BaseBlockProperty.BAMBOO).shaped(ShapeFunction.centeredSquare(16, 24)).luminous().build()
+      "red_sky_lantern", () -> DecorativeBlock.with(BaseBlockProperty.BAMBOO).noOcclusion().shaped(ShapeFunction.centeredSquare(16, 24)).luminous().build()
    );
    public static final Block YELLOW_SKY_LANTERN = registerBlock(
-      "yellow_sky_lantern", () -> DecorativeBlock.with(BaseBlockProperty.BAMBOO).shaped(ShapeFunction.centeredSquare(16, 24)).luminous().build()
+      "yellow_sky_lantern", () -> DecorativeBlock.with(BaseBlockProperty.BAMBOO).noOcclusion().shaped(ShapeFunction.centeredSquare(16, 24)).luminous().build()
    );
    public static final Block STANDING_LAMP = registerBlock(
       "standing_lamp",

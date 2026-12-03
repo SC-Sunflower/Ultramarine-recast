@@ -38,10 +38,12 @@ public class ContainerDecorativeBlock extends DecorativeBlock implements EntityB
       }
    }
 
+   @Override
    public boolean hasAnalogOutputSignal(BlockState stateIn) {
       return true;
    }
 
+   @Override
    public int getAnalogOutputSignal(BlockState pState, Level pLevel, BlockPos pPos) {
       return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(pLevel.getBlockEntity(pPos));
    }

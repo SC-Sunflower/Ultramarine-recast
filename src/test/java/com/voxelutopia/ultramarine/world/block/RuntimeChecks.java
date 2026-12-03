@@ -20,6 +20,7 @@ public final class RuntimeChecks implements ModInitializer {
          WorldRuntimeChecks.register();
       }
       persistence();
+      burnDurationPersistence();
       transactions();
       burnConservation();
       System.out.println("ULTRAMARINE_RUNTIME_PASS: " + checks + " Fabric-loaded production assertions; no world started");
@@ -53,6 +54,45 @@ public final class RuntimeChecks implements ModInitializer {
          require(restored.getStackInSlot(slot).isEmpty(), "reload clears missing slot " + slot);
       }
       require(restored.saveWithoutMetadata().getCompound("RecipesUsed").isEmpty(), "reload clears old recipes");
+   }
+
+   private void burnDurationPersistence() {
+      CompoundTag legacySaved = new CompoundTag();
+      legacySaved.putInt("BurnTime", 40);
+      BrickKilnBlockEntity legacyRestored = kiln();
+      legacyRestored.load(legacySaved);
+      try {
+         var dataField = BrickKilnBlockEntity.class.getDeclaredField("dataAccess");
+         dataField.setAccessible(true);
+         var data = (net.minecraft.world.inventory.ContainerData)dataField.get(legacyRestored);
+         require(data.get(0) == 40 && data.get(1) >= data.get(0),
+               "legacy burning kiln without fuel retains a valid total burn duration");
+      } catch (ReflectiveOperationException exception) {
+         throw new IllegalStateException("Unable to inspect legacy kiln burn data", exception);
+      }
+
+      BrickKilnBlockEntity kiln = kiln();
+      try {
+         var dataField = BrickKilnBlockEntity.class.getDeclaredField("dataAccess");
+         dataField.setAccessible(true);
+         var data = (net.minecraft.world.inventory.ContainerData)dataField.get(kiln);
+         data.set(0, 40);
+         data.set(1, 200);
+      } catch (ReflectiveOperationException exception) {
+         throw new IllegalStateException("Unable to set kiln burn data", exception);
+      }
+      CompoundTag saved = kiln.saveWithoutMetadata();
+      require(saved.getInt("BurnDuration") == 200, "total burn duration is saved");
+      BrickKilnBlockEntity restored = kiln();
+      restored.load(saved);
+      try {
+         var dataField = BrickKilnBlockEntity.class.getDeclaredField("dataAccess");
+         dataField.setAccessible(true);
+         var data = (net.minecraft.world.inventory.ContainerData)dataField.get(restored);
+         require(data.get(0) == 40 && data.get(1) == 200, "remaining and total burn time survive reload");
+      } catch (ReflectiveOperationException exception) {
+         throw new IllegalStateException("Unable to inspect kiln burn data", exception);
+      }
    }
 
    private void transactions() {

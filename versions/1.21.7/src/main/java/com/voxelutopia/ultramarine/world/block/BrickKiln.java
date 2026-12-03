@@ -3,7 +3,6 @@ package com.voxelutopia.ultramarine.world.block;
 import com.voxelutopia.ultramarine.data.registry.BlockEntityRegistry;
 import com.voxelutopia.ultramarine.world.block.entity.BlockEntityHelper;
 import com.voxelutopia.ultramarine.world.block.entity.BrickKilnBlockEntity;
-import com.voxelutopia.ultramarine.data.storage.RecipeWrapper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -12,7 +11,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -33,7 +31,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class BrickKiln extends DecorativeBlock implements EntityBlock, BaseBlockPropertyHolder {
@@ -73,11 +70,7 @@ public class BrickKiln extends DecorativeBlock implements EntityBlock, BaseBlock
 
    protected void affectNeighborsAfterRemoval(BlockState pState, ServerLevel pLevel, BlockPos pPos, boolean pIsMoving) {
       if (!pState.is(pLevel.getBlockState(pPos).getBlock())) {
-         if (pLevel.getBlockEntity(pPos) instanceof BrickKilnBlockEntity furnace) {
-            Containers.dropContents(pLevel, pPos, new RecipeWrapper(furnace.wrapHandlers()));
-            furnace.getRecipesToAwardAndPopExperience(pLevel, Vec3.atCenterOf(pPos));
-            pLevel.updateNeighbourForOutputSignal(pPos, this);
-         }
+         pLevel.updateNeighbourForOutputSignal(pPos, this);
 
          super.affectNeighborsAfterRemoval(pState, pLevel, pPos, pIsMoving);
       }

@@ -22,6 +22,8 @@ public final class RuntimeChecks implements ModInitializer {
       if (Boolean.getBoolean("ultramarine.worldChecks")) WorldRuntimeChecks.register();
       net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> {
          persistence();
+         burnDurationPersistence();
+         legacySparseSlotMigration();
          transactions();
          burnConservation();
          nestedTransactions();
@@ -65,6 +67,49 @@ public final class RuntimeChecks implements ModInitializer {
          require(restored.getStackInSlot(slot).isEmpty(), "reload clears missing slot " + slot);
       }
       require(restored.saveWithoutMetadata(provider).getCompoundOrEmpty("RecipesUsed").isEmpty(), "reload clears old recipes");
+   }
+
+   private void legacySparseSlotMigration() {
+      CompoundTag saved = new CompoundTag();
+      net.minecraft.nbt.ListTag oldItems = new net.minecraft.nbt.ListTag();
+      CompoundTag fuel = (CompoundTag)ItemStack.OPTIONAL_CODEC.encodeStart(
+            net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, provider),
+            new ItemStack(Items.STICK, 2)).getOrThrow();
+      fuel.putByte("Slot", (byte)2);
+      oldItems.add(fuel);
+      CompoundTag result = (CompoundTag)ItemStack.OPTIONAL_CODEC.encodeStart(
+            net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE, provider),
+            new ItemStack(Items.BRICK, 7)).getOrThrow();
+      result.putByte("Slot", (byte)3);
+      oldItems.add(result);
+      saved.put("Items", oldItems);
+
+      BrickKilnBlockEntity restored = kiln();
+      restored.loadWithComponents(input(saved));
+      require(restored.getStackInSlot(0).isEmpty() && restored.getStackInSlot(1).isEmpty(),
+            "legacy sparse item slots do not shift into ingredient slots");
+      require(restored.getStackInSlot(2).is(Items.STICK) && restored.getStackInSlot(2).getCount() == 2,
+            "legacy fuel slot migrates by saved slot index");
+      require(restored.getStackInSlot(3).is(Items.BRICK) && restored.getStackInSlot(3).getCount() == 7,
+            "legacy result slot migrates by saved slot index");
+   }
+
+   private void burnDurationPersistence() {
+      CompoundTag saved = new CompoundTag();
+      saved.putInt("BurnTime", 40);
+      saved.putInt("BurnDuration", 200);
+      BrickKilnBlockEntity kiln = kiln();
+      kiln.loadWithComponents(input(saved));
+      try {
+         var field = BrickKilnBlockEntity.class.getDeclaredField("dataAccess");
+         field.setAccessible(true);
+         var data = (net.minecraft.world.inventory.ContainerData)field.get(kiln);
+         require(data.get(0) == 40 && data.get(1) == 200, "remaining and total burn duration load independently of fuel");
+         CompoundTag roundTrip = kiln.saveWithoutMetadata(provider);
+         require(roundTrip.getIntOr("BurnDuration", 0) == 200, "total burn duration is saved");
+      } catch (ReflectiveOperationException exception) {
+         throw new IllegalStateException("Unable to inspect kiln burn data", exception);
+      }
    }
 
    private void transactions() {

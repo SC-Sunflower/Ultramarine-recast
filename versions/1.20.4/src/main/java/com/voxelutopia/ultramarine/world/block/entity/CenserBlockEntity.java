@@ -24,20 +24,31 @@ public class CenserBlockEntity extends BlockEntity {
          )
          .apply(instance, (pos, state, remainingTime, lit) -> {
             CenserBlockEntity entity = new CenserBlockEntity(pos, state);
-            entity.remainingTime = remainingTime;
-            entity.lit = lit;
+            entity.remainingTime = clampBurnTime(remainingTime, lit);
+            entity.lit = lit && entity.remainingTime > 0;
             return entity;
          })
    );
-   private final int BURN_TIME = 1200;
+   public static final int BURN_TIME = 1200;
    private int remainingTime = 0;
    private boolean lit = false;
+
+   public static int clampBurnTime(int remainingTime) {
+      return Math.max(0, Math.min(BURN_TIME, remainingTime));
+   }
+
+   public static int clampBurnTime(int remainingTime, boolean lit) {
+      return lit ? clampBurnTime(remainingTime) : 0;
+   }
 
    public CenserBlockEntity(BlockPos pos, BlockState state) {
       super(BlockEntityRegistry.CENSER, pos, state);
    }
 
    public static void tick(Level pLevel, BlockPos pPos, BlockState pState, CenserBlockEntity pBlockEntity) {
+      if (pLevel.isClientSide) {
+         return;
+      }
       // Only burn while lit; an unlit censer must not keep flipping state,
       // calling setChanged() and dirtying chunks every tick.
       if (!pBlockEntity.lit) {
@@ -60,6 +71,9 @@ public class CenserBlockEntity extends BlockEntity {
    }
 
    public void lightIncense(Level pLevel, BlockPos pPos, BlockState pState) {
+      if (pLevel.isClientSide) {
+         return;
+      }
       this.lit = true;
       this.remainingTime = 1200;
       pLevel.setBlock(pPos, (BlockState)pState.setValue(DecorativeBlock.LIT, true), 3);
@@ -67,6 +81,9 @@ public class CenserBlockEntity extends BlockEntity {
    }
 
    public void finishIncense(Level pLevel, BlockPos pPos, BlockState pState) {
+      if (pLevel.isClientSide) {
+         return;
+      }
       this.lit = false;
       this.remainingTime = 0;
       pLevel.setBlock(pPos, (BlockState)pState.setValue(DecorativeBlock.LIT, false), 3);
@@ -79,9 +96,9 @@ public class CenserBlockEntity extends BlockEntity {
 
    public void load(CompoundTag pTag) {
       super.load(pTag);
-      this.remainingTime = pTag.getInt("BurnTime");
       BlockState state = this.getBlockState();
       this.lit = state.hasProperty(DecorativeBlock.LIT) && state.getValue(DecorativeBlock.LIT);
+      this.remainingTime = clampBurnTime(pTag.getInt("BurnTime"), this.lit);
    }
 
    protected void saveAdditional(CompoundTag pTag) {

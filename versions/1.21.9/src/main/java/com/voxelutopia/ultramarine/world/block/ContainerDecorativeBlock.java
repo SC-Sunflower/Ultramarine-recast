@@ -39,11 +39,13 @@ public class ContainerDecorativeBlock extends DecorativeBlock implements EntityB
       }
    }
 
+   @Override
    public boolean hasAnalogOutputSignal(BlockState stateIn) {
       return true;
    }
 
-   public int getAnalogOutputSignal(BlockState pState, Level pLevel, BlockPos pPos) {
+   @Override
+   public int getAnalogOutputSignal(BlockState pState, Level pLevel, BlockPos pPos, net.minecraft.core.Direction direction) {
       return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(pLevel.getBlockEntity(pPos));
    }
 

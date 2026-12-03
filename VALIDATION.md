@@ -1,16 +1,18 @@
-# 0.7.0.1fixed 验证记录
+# 验证记录 — 当前版本0.7.0.2fixed
 
-记录日期：2026-11-29，Asia/Shanghai。本次目标为 24 个精确 Minecraft 正式版本的 Fabric 移植。逐版状态见 [VERSION_SUPPORT.md](VERSION_SUPPORT.md)。
+以下原始记录的版本为 `0.7.0.1fixed`，记录日期：2026-11-29，Asia/Shanghai，覆盖24个精确Minecraft正式版本的Fabric移植。当前 `0.7.0.2fixed` 的24目标完整构建、方法回归与归档校验已全部通过，结果见本文件末尾和 [VERSION_SUPPORT.md](VERSION_SUPPORT.md)。
+
+2026-12-03 修复后的补充回归记录见本文件末尾；以下原始记录保留其当时的测试范围和日期。
 
 ## 已执行的检查
 
 - 根 1.20.1 和独立 1.20 工程完整构建通过；各 1,522 条直接调用生产方法的断言通过。隔离 Fabric 运行各 23 条断言通过。最新真实菜单点击、配方、窑炉和葫芦隔离世界检查为 CREATE 19 / RESTART 16 条通过。
-- 1.20.2–1.20.6 完整构建、每版 1,522 条生产方法断言、38 条 Fabric 加载断言和隔离世界 RESTART 12 通过。1.21、1.21.1 每版通过 1,522 条方法断言、38 条 Fabric 断言和 RESTART 35。
-- 1.21.2–1.21.4 每版通过 1,522 条方法断言、38 条 Fabric 断言和 RESTART 142，真实检查六个职业的普通/实验交易表及游商普通/实验特殊物品池。1.21.5 每版通过 1,522 条方法断言、38 条 Fabric 断言和 RESTART 136；1.21.6–1.21.8 为 1,522、40、136。后四版的目标 API 不公开实验游商池字段/注册接口；普通特殊物品池与职业实验交易均有实际断言。
+- 1.20.2–1.20.6 原始构建记录为每版 1,522 条生产方法断言、38 条 Fabric 加载断言和隔离世界 RESTART 12；2026-12-03 的 1.20.5 回归更新为 1,528 条。1.21、1.21.1 每版通过 1,522 条方法断言、38 条 Fabric 断言和 RESTART 35。
+- 1.21.2–1.21.4 每版通过 1,522 条方法断言、38 条 Fabric 断言和 RESTART 142，真实检查六个职业的普通/实验交易表及游商普通/实验特殊物品池。1.21.5 当前回归为 1,555 条；1.21.6–1.21.7 原始回归为 1,522 条；1.21.8 当前回归为 1,527 条（早前补充笔记的 1,525 已被新增精确结果数量断言取代）。世界检查的原始记录为 RESTART 136。后四版的目标 API 不公开实验游商池字段/注册接口；普通特殊物品池与职业实验交易均有实际断言。
 - 1.21.9–1.21.11 每版通过 1,474 条生产变换断言和 120 条真实 Fabric 世界断言，包括职业及游商实验交易、重复服务启动、配方加载和存档重启。
-- 26.1、26.1.1、26.1.2、26.2、26.3 每版实际独立构建，1,474 条变换方法断言和最终每版 90 条真实 Fabric 世界断言通过。早期 74/81 是历史验证数量，已由90条最终套件取代。
+- 26.1、26.1.1、26.1.2、26.2 的原始验证记录为每版 1,474 条变换方法断言和 90 条真实 Fabric 世界断言。26.3 于 2026-12-03 的回归和隔离服务器测试结果见下方补充记录。早期 74/81 是历史验证数量。
 - 根资源检查：5,946 份 JSON、33,237 处内部模型/材质引用和 40 个递归嵌套依赖检查通过。脚本黑盒回归 23 项通过，包含 PowerShell 5.1 / 7、预演、失败传播及复制一致性。
-- 24 个目标的主包和 sources 全部通过 ZIP CRC、重复及大小写冲突、入口和 Mixin 类、正式 AW namespace、精确 Minecraft 和模组版本、许可证和第三方声明检查。测试模组与测试资源不进入正式产物。48 个文件已收集到 `release/verified-0.7.0.1fixed/`，SHA-256 与大小清单见 `versions/release-artifacts.json` 和该目录下的 `SHA256SUMS.txt`。执行 `python scripts/validate-matrix.py` 可重现完整检查；存在未构建目标时命令会失败。
+- 24 个目标的主包和 sources 全部通过 ZIP CRC、重复及大小写冲突、入口和 Mixin 类、正式 AW namespace、精确 Minecraft 和模组版本、许可证和第三方声明检查。测试模组与测试资源不进入正式产物。48 个文件已收集到 `release/verified-0.7.0.1fixed/`，旧版本SHA-256清单保留在该目录的 `SHA256SUMS.txt`；当前版本的机器可读索引见 `versions/release-artifacts.json`。执行 `python scripts/validate-matrix.py` 可重现完整检查；存在未构建目标时命令会失败。
 
 ## 世界与菜单证据的含义
 
@@ -39,3 +41,24 @@
 ## 26.3 客户端资源加载记录
 
 修复 wind_chime 模型的原版纹理引用后，实际 26.3 客户端启动到主菜单；资源管理器重载完成。`versions/26.3/run/logs/latest.log` 未发现 Missing textures、Missing model 或 Failed to load texture 记录。该运行只确认客户端启动和资源加载，不代表其它版本客户端、游戏交互、多人或菜单功能已验收。
+
+## 2026-12-03 修复回归
+
+- root `regressionTest`：1,522 条生产行为断言通过。
+- 1.20.5 `regressionTest`：1,528 条断言通过；`runIsolatedWorld -PacceptMinecraftEula` 通过，包含 `ULTRAMARINE_RUNTIME_PASS: 39` 和 `ULTRAMARINE_WORLD_PASS: RESTART 12`。
+- 1.21.2、1.21.3、1.21.4 强制 `compileJava --rerun-tasks` 通过。1.21.5 `regressionTest` 通过 1,555 条断言；1.21.6 `runIsolatedWorld -PacceptMinecraftEula` 通过，包含 `ULTRAMARINE_RUNTIME_PASS: 45` 和 `ULTRAMARINE_WORLD_PASS: RESTART 139`；1.21.8 `regressionTest` 通过 1,527 条断言。
+- 1.21.9 和 1.21.10 强制编译、完整 `build` 通过，回归各 1,474 条断言；1.21.11 完整 `build` 通过，回归 1,474 条断言。
+- 26.3 `regressionTest` 通过 1,518 条断言；`runRuntimeTest` 通过 100 条生产断言，其中包含窑炉菜单注册命名空间、木工台过期输出数量、食物效果配置及香炉持久化边界检查。
+- root `regressionTest`、1.20.5 full `build`、1.21.5/1.21.8 `regressionTest`、1.21.9/1.21.10/1.21.11 full `build`、26.3 full `build` 均通过。26.1/26.2 `compileJava` 通过；1.20.2–1.20.4、1.20.6、1.21–1.21.4 `compileJava` 通过。Python 工具单测 23 项通过。全部 24 个 Minecraft 目标的完整构建矩阵未在本次补充验证中重跑。真实 datapack 热重载客户端操作、多人菜单竞态以及全部目标的客户端交互仍未覆盖。
+
+## 2026-12-03 渲染与装饰楼梯修复回归（0.7.0.1fixed历史证据）
+
+24个精确Minecraft目标的完整build与regressionTest均已重跑通过；每个目标新增16,674条实际注册方块行为断言，总回归数量为18,148–18,229。三色孔明灯与木工台保留下方石面，6种装饰楼梯支持内外角；两种正脊楼梯保持原样。资源测试5项、22树JSON/引用检查、24目标主包和源码包归档检查全部通过。另对1.20.1、1.21.2、26.3各执行96例缺shape旧方块状态读取检查。
+
+本轮未启动客户端或世界，未重跑历史Fabric/世界记录。逐目标断言数量、放置测试边界、旧存档邻居更新说明、成品目录和日志见 [RENDERING_FIX_REPORT.md](RENDERING_FIX_REPORT.md)。
+
+## 2026-12-03 版本号统一为0.7.0.2fixed
+
+本次24个精确目标统一使用 `0.7.0.2fixed`，全部重新执行完整build与regressionTest并以退出码0完成，每目标方法断言为18,148–18,229条。28项Python资源与工具测试通过。全部主包内 `fabric.mod.json` 的实际版本为 `0.7.0.2fixed`，Minecraft依赖与精确目标一致。以上 `0.7.0.1fixed` 记录保留其历史执行范围；本轮未启动客户端或世界，未重跑历史Fabric/世界测试。
+
+`python scripts/validate-matrix.py --collect release/verified-0.7.0.2fixed` 退出码为0；24个主包、24个源码包均通过归档检查，共48个JAR及 `SHA256SUMS.txt` 已收集到该目录。机器可读大小与哈希索引见 `versions/release-artifacts.json`，构建日志位于 `build/version-0.7.0.2fixed-validation/`。此前的 `release/verified-0.7.0.1fixed/` 和 `build/rendering-fix-artifacts/` 保留为历史产物。

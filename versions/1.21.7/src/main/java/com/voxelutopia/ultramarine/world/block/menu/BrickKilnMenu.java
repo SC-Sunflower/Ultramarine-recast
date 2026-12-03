@@ -158,11 +158,11 @@ public class BrickKilnMenu extends AbstractContainerMenu {
    }
 
    public boolean stillValid(Player pPlayer) {
-      return this.blockEntity != null && this.blockEntity.getLevel() != null
-         ? stillValid(
-            ContainerLevelAccess.create(this.blockEntity.getLevel(), this.blockEntity.getBlockPos()), this.playerEntity, BlockRegistry.BRICK_KILN
-         )
-         : false;
+      return this.blockEntity instanceof BrickKilnBlockEntity kiln
+            && kiln.getLevel() != null
+            && kiln.getBlockState().is(BlockRegistry.BRICK_KILN)
+            && kiln.getLevel().getBlockEntity(kiln.getBlockPos()) == kiln
+         && stillValid(ContainerLevelAccess.create(kiln.getLevel(), kiln.getBlockPos()), pPlayer, BlockRegistry.BRICK_KILN);
    }
 
    public boolean isLit() {

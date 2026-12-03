@@ -12,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 
 public class MenuTypeRegistry {
    public static MenuType<ContainerDecorativeBlockMenu> CONTAINER_DECORATIVE_BLOCK_MENU_GENERIC_9X1;
@@ -20,7 +21,7 @@ public class MenuTypeRegistry {
    public static MenuType<ContainerDecorativeBlockMenu> CONTAINER_DECORATIVE_BLOCK_MENU_FOOD_9X3;
    public static MenuType<ContainerDecorativeBlockMenu> CONTAINER_DECORATIVE_BLOCK_MENU_FOOD_9X6;
    public static MenuType<WoodworkingWorkbenchMenu> WOODWORKING_WORKBENCH;
-   public static MenuType<BrickKilnMenu> BRICK_KILN;
+   public static ExtendedScreenHandlerType<BrickKilnMenu, BlockPos> BRICK_KILN;
    public static MenuType<ChiselTableMenu> CHISEL_TABLE;
 
    public static void registerModMenus() {
@@ -52,10 +53,11 @@ public class MenuTypeRegistry {
       WOODWORKING_WORKBENCH = (MenuType<WoodworkingWorkbenchMenu>)Registry.register(
          BuiltInRegistries.MENU, Identifier.fromNamespaceAndPath("ultramarine", "woodworking_workbench"), new MenuType<>(WoodworkingWorkbenchMenu::new, FeatureFlagSet.of())
       );
-      BRICK_KILN = (MenuType<BrickKilnMenu>)Registry.register(BuiltInRegistries.MENU, Identifier.fromNamespaceAndPath("ultramarine", "brick_kiln"), IMenuType.create((windowId, inv, data) -> {
-         BlockPos pos = data != null ? data.readBlockPos() : BlockPos.ZERO;
-         return new BrickKilnMenu(windowId, pos, inv);
-      }));
+      BRICK_KILN = (ExtendedScreenHandlerType<BrickKilnMenu, BlockPos>)Registry.register(
+         BuiltInRegistries.MENU,
+         Identifier.fromNamespaceAndPath("ultramarine", "brick_kiln"),
+         new ExtendedScreenHandlerType<>((windowId, inv, pos) -> new BrickKilnMenu(windowId, pos, inv), BlockPos.STREAM_CODEC)
+      );
       CHISEL_TABLE = (MenuType<ChiselTableMenu>)Registry.register(
          BuiltInRegistries.MENU,
          Identifier.fromNamespaceAndPath("ultramarine", "chisel_table"),

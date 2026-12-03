@@ -44,6 +44,14 @@ public interface SnowRoofRidge {
    );
    int MAX_SNOW_STAGES = 5;
 
+   static boolean canAddSnow(BlockState state) {
+      return state.getValue(SNOW_LAYERS) < 15;
+   }
+
+   static boolean canRemoveSnow(BlockState state) {
+      return state.getValue(SNOW_LAYERS) > 0;
+   }
+
    default void handleSnow(BlockState pState, Level pLevel, BlockPos pPos) {
       if (!pLevel.isClientSide()) {
          int snow = (Integer)pState.getValue(SNOW_LAYERS);

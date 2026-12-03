@@ -43,6 +43,7 @@ public final class RegressionChecks {
         Bootstrap.bootStrap();
         provider = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         allowTestBlocks();
+        checks += RenderingRegressionChecks.run();
         checkLongTableTransforms();
         checkDecorativeTransforms();
         checkHalfBlockCollision();

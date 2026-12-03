@@ -43,6 +43,7 @@ public final class RegressionChecks {
         Bootstrap.bootStrap();
         provider = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         allowTestBlocks();
+        checks += RenderingRegressionChecks.run();
         checkLongTableTransforms();
         checkDecorativeTransforms();
         checkHalfBlockCollision();
@@ -52,6 +53,8 @@ public final class RegressionChecks {
         checkPlacementAngles();
         checkRoofShapes();
         checkGourdPersistence();
+        checkWoodworkingPreviewCountValidation();
+        checkWoodworkingMenuSession();
         System.out.println("PASS: " + checks + " production behavior assertions (no game world started)");
     }
 
@@ -145,7 +148,7 @@ public final class RegressionChecks {
         LootTable original = LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                 .add(LootItem.lootTableItem(Items.EMERALD).setWeight(2))
                 .add(LootItem.lootTableItem(Items.BRICK).setWeight(1))).build();
-        
+
         for (String rarity : new String[]{"rare", "common"}) {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath("minecraft", "archaeology/trail_ruins_" + rarity);
             LootTable replacement = LootTableEvents.REPLACE.invoker().replaceLootTable(ResourceKey.create(Registries.LOOT_TABLE, id), original, LootTableSource.VANILLA);
@@ -250,8 +253,23 @@ public final class RegressionChecks {
         require(restored.getCharges() == BottleGourdBlockEntity.MAX_CHARGE, "charge count clamped to capacity");
     }
 
+    private static void checkWoodworkingPreviewCountValidation() {
+        net.minecraft.world.item.ItemStack one = new net.minecraft.world.item.ItemStack(Items.BRICK, 1);
+        net.minecraft.world.item.ItemStack two = new net.minecraft.world.item.ItemStack(Items.BRICK, 2);
+        require(com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession.matchesPreview(one, one.copy()), "woodworking preview accepts same output count");
+        require(!com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession.matchesPreview(one, two), "woodworking preview rejects stale output count");
+    }
+
     private static net.minecraft.world.level.storage.ValueInput input(CompoundTag tag) {
         return net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, provider, tag);
+    }
+
+    private static void checkWoodworkingMenuSession() {
+
+        long revision = new com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession().nextRevision();
+        require(com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession.accepts(7, 7, revision, 0), "current woodworking session accepts fresh recipe update");
+        require(!com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession.accepts(7, 8, revision, 0), "old menu recipe update cannot populate another session");
+        require(!com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession.accepts(7, 7, revision, revision), "out-of-order woodworking update is rejected");
     }
 
     private static void require(boolean condition, String message) {

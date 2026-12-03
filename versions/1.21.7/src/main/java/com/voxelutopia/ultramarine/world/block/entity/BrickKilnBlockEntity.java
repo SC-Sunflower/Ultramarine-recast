@@ -35,6 +35,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
@@ -56,7 +57,7 @@ import org.jetbrains.annotations.Nullable;
 
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
-public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, SlottedStackStorage {
+public class BrickKilnBlockEntity extends BlockEntity implements net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory<BlockPos>, SlottedStackStorage {
    public static final int SLOT_INPUT_PRIMARY = 0;
    public static final int SLOT_INPUT_SECONDARY = 1;
    public static final int SLOT_FUEL = 2;
@@ -328,6 +329,20 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
       return CONTAINER_TITLE;
    }
 
+   @Override
+   public BlockPos getScreenOpeningData(ServerPlayer player) {
+      return this.worldPosition;
+   }
+
+   @Override
+   public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+      super.preRemoveSideEffects(pos, state);
+      if (this.level instanceof ServerLevel serverLevel) {
+         Containers.dropContents(serverLevel, pos, new RecipeWrapper(this.wrapHandlers()));
+         this.getRecipesToAwardAndPopExperience(serverLevel, Vec3.atCenterOf(pos));
+      }
+   }
+
    @Nullable
    public AbstractContainerMenu createMenu(int pContainerId, Inventory pInventory, Player pPlayer) {
       return new BrickKilnMenu(pContainerId, this.worldPosition, pInventory, this, this.dataAccess);
@@ -369,7 +384,7 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
          i++;
       }
 
-      this.litDuration = this.getBurnTime(this.fuelHandler.getStackInSlot(0));
+      this.litDuration = input.getIntOr("BurnDuration", Math.max(this.litTime, this.getBurnTime(this.fuelHandler.getStackInSlot(0))));
       Map<String, Integer> recipesMap = new HashMap<>();
       input.read("RecipesUsed", Codec.unboundedMap(Codec.STRING, Codec.INT)).ifPresent(recipesMap::putAll);
 
@@ -383,6 +398,7 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
    protected void saveAdditional(ValueOutput output) {
       super.saveAdditional(output);
       output.putInt("BurnTime", this.litTime);
+      output.putInt("BurnDuration", this.litDuration);
       output.putInt("CookTime", this.cookingProgress);
       output.putInt("CookTimeTotal", this.cookingTotalTime);
       ValueOutput.TypedOutputList<ItemStack> itemList = output.list("Items", ItemStack.OPTIONAL_CODEC);

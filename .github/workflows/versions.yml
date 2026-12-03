@@ -52,7 +52,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: fabric-${{ matrix.minecraft }}-0.7.0.1fixed
+          name: fabric-${{ matrix.minecraft }}-0.7.0.2fixed
           path: release/ci/*
           retention-days: 14
           if-no-files-found: error

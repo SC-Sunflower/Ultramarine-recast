@@ -145,6 +145,9 @@ public class RoofTiles extends ShiftableBlock {
          if (pState.getValue(SNOW_LAYERS) >= 15) {
             return InteractionResult.sidedSuccess(pLevel.isClientSide);
          }
+         if (pLevel.isClientSide) {
+            return InteractionResult.SUCCESS;
+         }
          this.handleSnow(pState, pLevel, pPos);
          if (!pPlayer.isCreative()) {
             item.shrink(1);
@@ -154,6 +157,9 @@ public class RoofTiles extends ShiftableBlock {
       } else if (item.getItem() instanceof ShovelItem) {
          if (pState.getValue(SNOW_LAYERS) <= 0) {
             return InteractionResult.sidedSuccess(pLevel.isClientSide);
+         }
+         if (pLevel.isClientSide) {
+            return InteractionResult.SUCCESS;
          }
          this.removeSnow(pState, pLevel, pPos);
          if (!pPlayer.isCreative()) {

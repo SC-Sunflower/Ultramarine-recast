@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "modVersion": "0.7.0.1fixed",
+  "modVersion": "0.7.0.2fixed",
   "loader": "fabric",
   "targets": [
     {

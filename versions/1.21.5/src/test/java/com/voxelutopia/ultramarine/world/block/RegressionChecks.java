@@ -43,6 +43,7 @@ public final class RegressionChecks {
         Bootstrap.bootStrap();
         provider = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         allowTestBlocks();
+        checks += RenderingRegressionChecks.run();
         checkLongTableTransforms();
         checkDecorativeTransforms();
         checkHalfBlockCollision();
@@ -52,6 +53,8 @@ public final class RegressionChecks {
         checkPlacementAngles();
         checkRoofShapes();
         checkGourdPersistence();
+        checkSnowInteractionBounds();
+        checkTravellingMerchantDimensions();
         System.out.println("PASS: " + checks + " production behavior assertions (no game world started)");
     }
 
@@ -248,6 +251,31 @@ public final class RegressionChecks {
         corrupt.putString("Potion", "minecraft:swiftness");
         restored.loadWithComponents(corrupt, provider);
         require(restored.getCharges() == BottleGourdBlockEntity.MAX_CHARGE, "charge count clamped to capacity");
+    }
+
+    private static void checkSnowInteractionBounds() {
+        RoofRidge ridge = (RoofRidge)BlockConstruction.create("test_snow_ridge", () -> new RoofRidge(DyeColor.BLACK, SnowRoofRidge.RoofRidgeType.UPPER));
+        for (int layers = 0; layers <= 15; layers++) {
+            BlockState state = ridge.defaultBlockState().setValue(SnowRoofRidge.SNOW_LAYERS, layers);
+            require(SnowRoofRidge.canAddSnow(state) == (layers < 15), "snowball accepted only below maximum snow layers");
+            require(SnowRoofRidge.canRemoveSnow(state) == (layers > 0), "shovel accepted only above zero snow layers");
+        }
+    }
+
+    private static void checkTravellingMerchantDimensions() {
+        try {
+            var frozen = MappedRegistry.class.getDeclaredField("frozen");
+            frozen.setAccessible(true);
+            frozen.setBoolean(BuiltInRegistries.ENTITY_TYPE, false);
+            var holders = MappedRegistry.class.getDeclaredField("unregisteredIntrusiveHolders");
+            holders.setAccessible(true);
+            holders.set(BuiltInRegistries.ENTITY_TYPE, new java.util.IdentityHashMap<>());
+        } catch (ReflectiveOperationException exception) {
+            throw new IllegalStateException("Unable to initialize entity test fixtures", exception);
+        }
+        com.voxelutopia.ultramarine.data.registry.EntityTypeRegistry.registerModEntities();
+        var dimensions = com.voxelutopia.ultramarine.data.registry.EntityTypeRegistry.TRAVELLING_MERCHANT.getDimensions();
+        require(dimensions.width() == 0.6F && dimensions.height() == 2.0F, "travelling merchant has human-sized dimensions");
     }
 
     private static void require(boolean condition, String message) {

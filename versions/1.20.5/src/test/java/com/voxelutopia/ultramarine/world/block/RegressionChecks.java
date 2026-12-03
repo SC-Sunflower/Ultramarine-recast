@@ -24,6 +24,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,6 +44,7 @@ public final class RegressionChecks {
         Bootstrap.bootStrap();
         provider = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         allowTestBlocks();
+        checks += RenderingRegressionChecks.run();
         checkLongTableTransforms();
         checkDecorativeTransforms();
         checkHalfBlockCollision();
@@ -52,6 +54,9 @@ public final class RegressionChecks {
         checkPlacementAngles();
         checkRoofShapes();
         checkGourdPersistence();
+        checkCenserBurnTimeClamping();
+        checkFoodSaturationConversion();
+        checkShearsToolDetection();
         System.out.println("PASS: " + checks + " production behavior assertions (no game world started)");
     }
 
@@ -248,6 +253,26 @@ public final class RegressionChecks {
         corrupt.putString("Potion", "minecraft:swiftness");
         restored.loadWithComponents(corrupt, provider);
         require(restored.getCharges() == BottleGourdBlockEntity.MAX_CHARGE, "charge count clamped to capacity");
+    }
+
+    private static void checkCenserBurnTimeClamping() {
+        require(com.voxelutopia.ultramarine.world.block.entity.CenserBlockEntity.clampBurnTime(-1) == 0, "censer rejects negative burn time");
+        require(com.voxelutopia.ultramarine.world.block.entity.CenserBlockEntity.clampBurnTime(600) == 600, "censer preserves valid burn time");
+        require(com.voxelutopia.ultramarine.world.block.entity.CenserBlockEntity.clampBurnTime(1201) == 1200, "censer caps oversized burn time");
+    }
+
+    private static void checkFoodSaturationConversion() {
+        net.minecraft.world.food.FoodData foodData = new net.minecraft.world.food.FoodData();
+        foodData.setSaturation(0.0F);
+        net.minecraft.world.food.FoodProperties food = new net.minecraft.world.food.FoodProperties.Builder()
+                .nutrition(4).saturationModifier(0.5F).build();
+        ConsumableDecorativeBlock.applyFoodNutrition(foodData, food);
+        require(foodData.getSaturationLevel() == 4.0F, "FoodData applies the saturation modifier only once");
+    }
+
+    private static void checkShearsToolDetection() {
+        require(com.voxelutopia.ultramarine.event.PlayerEvents.isShearsItem(Items.SHEARS), "main-hand shears are recognized");
+        require(!com.voxelutopia.ultramarine.event.PlayerEvents.isShearsItem(Items.IRON_SHOVEL), "a non-shears main-hand item is not recognized");
     }
 
     private static void require(boolean condition, String message) {

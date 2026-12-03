@@ -30,6 +30,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
@@ -51,7 +52,7 @@ import org.jetbrains.annotations.Nullable;
 
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
-public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, SlottedStackStorage {
+public class BrickKilnBlockEntity extends BlockEntity implements net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory<BlockPos>, SlottedStackStorage {
    public static final int SLOT_INPUT_PRIMARY = 0;
    public static final int SLOT_INPUT_SECONDARY = 1;
    public static final int SLOT_FUEL = 2;
@@ -323,6 +324,20 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
       return CONTAINER_TITLE;
    }
 
+   @Override
+   public BlockPos getScreenOpeningData(ServerPlayer player) {
+      return this.worldPosition;
+   }
+
+   @Override
+   public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+      super.preRemoveSideEffects(pos, state);
+      if (this.level instanceof ServerLevel serverLevel) {
+         Containers.dropContents(serverLevel, pos, new RecipeWrapper(this.wrapHandlers()));
+         this.getRecipesToAwardAndPopExperience(serverLevel, Vec3.atCenterOf(pos));
+      }
+   }
+
    @Nullable
    public AbstractContainerMenu createMenu(int pContainerId, Inventory pInventory, Player pPlayer) {
       return new BrickKilnMenu(pContainerId, this.worldPosition, pInventory, this, this.dataAccess);
@@ -361,7 +376,7 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
          }
       }
 
-      this.litDuration = this.getBurnTime(this.fuelHandler.getStackInSlot(0));
+      this.litDuration = pTag.getIntOr("BurnDuration", Math.max(this.litTime, this.getBurnTime(this.fuelHandler.getStackInSlot(0))));
       CompoundTag recipesTag = pTag.getCompoundOrEmpty("RecipesUsed");
 
       this.recipesUsed.clear();
@@ -383,6 +398,7 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
    protected void saveAdditional(CompoundTag pTag, HolderLookup.Provider provider) {
       super.saveAdditional(pTag, provider);
       pTag.putInt("BurnTime", this.litTime);
+      pTag.putInt("BurnDuration", this.litDuration);
       pTag.putInt("CookTime", this.cookingProgress);
       pTag.putInt("CookTimeTotal", this.cookingTotalTime);
       ListTag itemListTag = new ListTag();

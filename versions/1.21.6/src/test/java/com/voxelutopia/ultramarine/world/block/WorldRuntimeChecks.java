@@ -27,6 +27,7 @@ public final class WorldRuntimeChecks {
          ServerLevel level = server.overworld();
          tradeLifetime();
          require(level.getServer().getRecipeManager().getRecipes().stream().anyMatch(holder -> holder.value().getType() == RecipeTypeRegistry.COMPOSITE_SMELTING), "kiln recipes loaded");
+         kilnRemovalDropsContentsAndExperience(level);
          require(level.getServer().getRecipeManager().getRecipes().stream().anyMatch(holder -> holder.value().getType() == RecipeTypeRegistry.WOODWORKING), "woodworking recipes loaded");
          require(level.getServer().getRecipeManager().getRecipes().stream().anyMatch(holder -> holder.value().getType() == RecipeTypeRegistry.CHISEL_TABLE), "chisel recipes loaded");
          require(new ItemStack(ItemRegistry.CARVED_WOOL_TEMPLATE).is(com.voxelutopia.ultramarine.data.ModItemTags.CHISEL_TEMPLATES), "carved wool template accepted by loaded chisel tag");
@@ -71,6 +72,33 @@ public final class WorldRuntimeChecks {
             server.halt(false);
          }
       });
+   }
+
+   private static void kilnRemovalDropsContentsAndExperience(ServerLevel level) {
+      BlockPos pos = new BlockPos(8, 100, 0);
+      level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+      level.setBlockAndUpdate(pos, BlockRegistry.BRICK_KILN.defaultBlockState());
+      BrickKilnBlockEntity kiln = (BrickKilnBlockEntity)level.getBlockEntity(pos);
+      require(kiln != null, "removal fixture kiln created");
+      kiln.setStackInSlot(0, new ItemStack(Items.CLAY_BALL, 2));
+      kiln.setStackInSlot(1, new ItemStack(Items.SAND, 3));
+      kiln.setStackInSlot(2, new ItemStack(Items.STICK, 4));
+      kiln.setStackInSlot(3, new ItemStack(Items.BRICK, 5));
+      var recipe = level.getServer().getRecipeManager().getRecipes().stream()
+            .filter(holder -> holder.value().getType() == RecipeTypeRegistry.COMPOSITE_SMELTING)
+            .findFirst().orElseThrow();
+      for (int i = 0; i < 100; i++) kiln.setRecipeUsed(recipe);
+      float experience = ((com.voxelutopia.ultramarine.data.recipe.CompositeSmeltingRecipe)recipe.value()).getExp() * 100.0F;
+
+      level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+      var bounds = new net.minecraft.world.phys.AABB(pos).inflate(2.0);
+      int droppedItems = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, bounds).stream()
+            .mapToInt(entity -> entity.getItem().getCount()).sum();
+      int droppedExperience = level.getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class, bounds).stream()
+            .mapToInt(net.minecraft.world.entity.ExperienceOrb::getValue).sum();
+      require(droppedItems == 14, "kiln removal drops each inventory item exactly once");
+      require(droppedExperience >= Math.floor(experience) && droppedExperience <= Math.ceil(experience),
+            "kiln removal drops accumulated recipe experience exactly once");
    }
 
    private static void tradeLifetime() {

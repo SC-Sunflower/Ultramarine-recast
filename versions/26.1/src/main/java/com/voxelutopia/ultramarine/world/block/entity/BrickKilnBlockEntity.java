@@ -33,6 +33,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -333,6 +334,15 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
 
    public Component getDisplayName() {
       return CONTAINER_TITLE;
+   }
+
+   @Override
+   public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+      super.preRemoveSideEffects(pos, state);
+      if (this.level instanceof ServerLevel serverLevel) {
+         Containers.dropContents(serverLevel, pos, new RecipeWrapper(this.wrapHandlers()));
+         this.getRecipesToAwardAndPopExperience(serverLevel, Vec3.atCenterOf(pos));
+      }
    }
 
    @Nullable

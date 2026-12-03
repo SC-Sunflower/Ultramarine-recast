@@ -18,12 +18,14 @@ import net.minecraft.world.item.ItemStack;
  * @param results    result stacks shown on the recipe buttons
  * @param recipeIds  matching recipe ids, used by REI to link displays
  */
-public record WoodworkingRecipesS2CPayload(List<ItemStack> results, List<Identifier> recipeIds)
+public record WoodworkingRecipesS2CPayload(int menuId, long revision, List<ItemStack> results, List<Identifier> recipeIds)
       implements CustomPacketPayload {
    public static final Type<WoodworkingRecipesS2CPayload> TYPE =
          new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(Ultramarine.MOD_ID, "woodworking_recipes"));
 
    public static final StreamCodec<RegistryFriendlyByteBuf, WoodworkingRecipesS2CPayload> STREAM_CODEC = StreamCodec.composite(
+         ByteBufCodecs.VAR_INT, WoodworkingRecipesS2CPayload::menuId,
+         ByteBufCodecs.VAR_LONG, WoodworkingRecipesS2CPayload::revision,
          ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), WoodworkingRecipesS2CPayload::results,
          Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()), WoodworkingRecipesS2CPayload::recipeIds,
          WoodworkingRecipesS2CPayload::new

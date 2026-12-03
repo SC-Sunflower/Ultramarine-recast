@@ -1,6 +1,5 @@
 package com.voxelutopia.ultramarine.world.block;
 
-import com.mojang.datafixers.util.Pair;
 import com.voxelutopia.ultramarine.world.block.state.ModBlockStateProperties;
 import com.voxelutopia.ultramarine.data.storage.ItemHandlerHelper;
 import java.util.function.Supplier;
@@ -44,11 +43,11 @@ public class ConsumableDecorativeBlock extends DecorativeBlock {
    public static ConsumableDecorativeBlock.ConsumeAction DEFAULT_EAT_ACTION = (pState, pLevel, pPos, pPlayer) -> {
       if (pState.getBlock() instanceof ConsumableDecorativeBlock consumable) {
          FoodProperties food = consumable.getFood();
-         pPlayer.getFoodData().eat(food.nutrition(), food.saturation());
+         pPlayer.getFoodData().eat(food);
 
          for (FoodProperties.PossibleEffect possibleEffect : food.effects()) {
-            if (!pLevel.isClientSide && possibleEffect.effect() != null && pLevel.random.nextFloat() < (Float)possibleEffect.probability()) {
-               pPlayer.addEffect(new MobEffectInstance((MobEffectInstance)possibleEffect.effect()));
+            if (!pLevel.isClientSide && possibleEffect.effect() != null && pLevel.random.nextFloat() < possibleEffect.probability()) {
+               pPlayer.addEffect(new MobEffectInstance(possibleEffect.effect()));
             }
          }
 

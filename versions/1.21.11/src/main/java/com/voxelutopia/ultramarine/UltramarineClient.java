@@ -13,7 +13,7 @@ public class UltramarineClient implements ClientModInitializer {
          context.client().execute(() -> {
             if (context.client().player != null
                   && context.client().player.containerMenu instanceof WoodworkingWorkbenchMenu menu) {
-               menu.receiveRecipes(payload.results(), payload.recipeIds());
+               menu.receiveRecipes(payload.menuId(), payload.revision(), payload.results(), payload.recipeIds());
             }
          });
       });

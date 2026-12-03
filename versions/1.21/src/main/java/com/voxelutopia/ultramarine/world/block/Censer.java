@@ -36,6 +36,9 @@ public class Censer extends DecorativeBlock implements EntityBlock {
    public ItemInteractionResult useItemOn(ItemStack stack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
       ItemStack item = pPlayer.getItemInHand(pHand);
       if (item.is(ItemRegistry.INCENSE)) {
+         if (pLevel.isClientSide) {
+            return ItemInteractionResult.SUCCESS;
+         }
          if (!pPlayer.getAbilities().instabuild) {
             item.shrink(1);
          }

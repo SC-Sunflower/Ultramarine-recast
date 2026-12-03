@@ -34,6 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.block.state.BlockState;
 
 /** Runs actual production classes with Fabric's item-variant mixins applied. */
 public final class ModernRuntimeChecks implements DedicatedServerModInitializer {
@@ -55,8 +56,12 @@ public final class ModernRuntimeChecks implements DedicatedServerModInitializer 
             check(BlockEntityRegistry.BRICK_KILN != null, "Production initialization must precede runtime checks");
             this.registries = server.registryAccess();
             this.world = server.overworld();
+            woodworkingPreviewCountValidation();
+            foodEffects();
+            censerPersistence();
             check(net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.getKey(com.voxelutopia.ultramarine.data.registry.SoundRegistry.WOODWORK).equals(Identifier.fromNamespaceAndPath("ultramarine", "woodwork")), "Sound event registry uses declared mod namespace");
             check(new ItemStack(com.voxelutopia.ultramarine.data.registry.ItemRegistry.CARVED_WOOL_TEMPLATE).is(com.voxelutopia.ultramarine.data.ModItemTags.CHISEL_TEMPLATES), "Carved wool template is accepted by chisel template tag");
+            check(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(com.voxelutopia.ultramarine.data.registry.MenuTypeRegistry.BRICK_KILN).equals(Identifier.fromNamespaceAndPath("ultramarine", "brick_kiln")), "Kiln menu is registered in the mod namespace");
             loadedCarpetRecipe();
             archaeology(server);
             transactions();
@@ -91,6 +96,13 @@ public final class ModernRuntimeChecks implements DedicatedServerModInitializer 
         check(recipe.assemble(input).is(com.voxelutopia.ultramarine.data.registry.ItemRegistry.BLUE_CARVED_CARPET), "Actual carpet recipe assembles expected output");
     }
 
+    private void woodworkingPreviewCountValidation() {
+        ItemStack one = new ItemStack(Items.BRICK, 1);
+        ItemStack two = new ItemStack(Items.BRICK, 2);
+        check(com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession.matchesPreview(one, one.copy()), "woodworking preview accepts same output count");
+        check(!com.voxelutopia.ultramarine.world.block.menu.WoodworkingMenuSession.matchesPreview(one, two), "woodworking preview rejects stale output count");
+    }
+
     private void archaeology(MinecraftServer server) {
         var ops = RegistryOps.create(JsonOps.INSTANCE, server.reloadableRegistries().lookup());
         for (String rarity : new String[] {"rare", "common"}) {
@@ -119,6 +131,24 @@ public final class ModernRuntimeChecks implements DedicatedServerModInitializer 
             var modKey = ResourceKey.create(Registries.LOOT_TABLE, Identifier.tryBuild("ultramarine", path));
             check(server.reloadableRegistries().getLootTable(modKey) != LootTable.EMPTY, "Referenced mod archaeology table loads " + rarity);
         }
+    }
+
+    private void foodEffects() {
+        var rawConsumable = com.voxelutopia.ultramarine.data.registry.ItemRegistry.RAW_MEAT.components()
+                .get(DataComponents.CONSUMABLE);
+        var platedFish = (com.voxelutopia.ultramarine.world.block.ConsumableDecorativeBlock)
+                BlockRegistry.PLATED_FISH;
+        check(rawConsumable != null && rawConsumable.onConsumeEffects().size() == 1,
+                "Raw meat item uses the configured food effect");
+        check(platedFish.getFood() == com.voxelutopia.ultramarine.data.ModFoods.FISH,
+                "Plated fish uses the configured food effect source");
+        var rawEffect = (net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect)
+                rawConsumable.onConsumeEffects().getFirst();
+        check(rawEffect.probability() == com.voxelutopia.ultramarine.data.ModFoods.RAW_MEAT_HUNGER_CHANCE,
+                "Raw meat item and plate share hunger probability");
+        check(com.voxelutopia.ultramarine.data.ModFoods.FISH_HUNGER_CHANCE == 0.6F
+                        && com.voxelutopia.ultramarine.data.ModFoods.FISH_POISON_CHANCE == 0.4F,
+                "Plated fish uses the established hunger and poison probabilities");
     }
 
     private void transactions() {
@@ -270,6 +300,22 @@ public final class ModernRuntimeChecks implements DedicatedServerModInitializer 
         check(restored.getStackInSlot(1).isEmpty(), "Kiln invalid middle entry remains empty");
         check(ItemStack.matches(kiln.getStackInSlot(2), restored.getStackInSlot(2)), "Kiln corrupted input cannot shift fuel");
         check(ItemStack.matches(kiln.getStackInSlot(3), restored.getStackInSlot(3)), "Kiln corrupted input cannot shift output");
+    }
+
+    private void censerPersistence() {
+        BlockState censerState = BlockRegistry.BRONZE_CENSER.defaultBlockState().setValue(com.voxelutopia.ultramarine.world.block.DecorativeBlock.LIT, false);
+        CenserBlockEntity censer = new CenserBlockEntity(BlockPos.ZERO, censerState);
+        CompoundTag saved = new CompoundTag();
+        saved.putInt("BurnTime", 1201);
+        censer.loadAdditional(input(saved));
+        check(censer.getRemainingTime() == 0, "Unlit censer discards stale saved burn time");
+        censerState = censerState.setValue(com.voxelutopia.ultramarine.world.block.DecorativeBlock.LIT, true);
+        CenserBlockEntity litCenser = new CenserBlockEntity(BlockPos.ZERO, censerState);
+        litCenser.loadAdditional(input(saved));
+        check(litCenser.getRemainingTime() == CenserBlockEntity.BURN_TIME, "Lit censer clamps oversized saved burn time");
+        saved.putInt("BurnTime", -10);
+        litCenser.loadAdditional(input(saved));
+        check(litCenser.getRemainingTime() == 0, "Lit censer clamps negative saved burn time");
     }
 
     private void kilnBurn() throws ReflectiveOperationException {

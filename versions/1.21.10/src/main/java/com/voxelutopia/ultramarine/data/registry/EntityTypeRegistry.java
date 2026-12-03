@@ -25,7 +25,7 @@ public class EntityTypeRegistry {
          BuiltInRegistries.ENTITY_TYPE,
          ResourceLocation.fromNamespaceAndPath("ultramarine", "travelling_merchant"),
          Builder.of(TravellingMerchant::new, MobCategory.MISC)
-            .sized(0.6F, 0.2F)
+            .sized(0.6F, 2.0F)
             .clientTrackingRange(64)
             .updateInterval(20)
             .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("ultramarine", "travelling_merchant")))

@@ -25,6 +25,7 @@ public final class ModernRegressionChecks {
         var holders = MappedRegistry.class.getDeclaredField("unregisteredIntrusiveHolders");
         holders.setAccessible(true);
         holders.set(BuiltInRegistries.BLOCK, new java.util.IdentityHashMap<>());
+        checks += RenderingRegressionChecks.run();
         checkLongTableTransforms();
         checkDecorativeTransforms();
         checkHalfBlockCollision();

@@ -58,6 +58,9 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
       }
    };
    final ResultContainer resultContainer = new ResultContainer();
+   private final WoodworkingMenuSession session = new WoodworkingMenuSession();
+   private RecipeManager lastRecipeManager;
+   private long clientRevision;
    private long lastSoundTime;
 
    public WoodworkingWorkbenchMenu(int pId, Inventory inventory) {
@@ -71,6 +74,10 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
       this.player = inventory.player;
       this.inputSlot = this.addSlot(new Slot(this.container, 0, 20, 33));
       this.resultSlot = this.addSlot(new Slot(this.resultContainer, 1, 143, 33) {
+         public boolean mayPickup(Player player) {
+            return WoodworkingWorkbenchMenu.this.isCurrentRecipeValid();
+         }
+
          public boolean mayPlace(ItemStack itemStack) {
             return false;
          }
@@ -111,6 +118,33 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
       }
 
       this.addDataSlot(this.selectedRecipeIndex);
+   }
+
+   @Override
+   public void broadcastChanges() {
+      this.refreshRecipesAfterReload();
+      super.broadcastChanges();
+   }
+
+   private void refreshRecipesAfterReload() {
+      if (this.level.isClientSide) {
+         return;
+      }
+      RecipeManager manager = RecipeManagerAccess.get(this.level);
+      if (manager == null || manager == this.lastRecipeManager) {
+         return;
+      }
+      ResourceLocation selectedId = this.isValidRecipeIndex(this.selectedRecipeIndex.get()) ? this.recipes.get(this.selectedRecipeIndex.get()).id() : null;
+      this.setupRecipeList(this.container, this.inputSlot.getItem());
+      if (selectedId != null) {
+         for (int index = 0; index < this.recipes.size(); index++) {
+            if (this.recipes.get(index).id().equals(selectedId)) {
+               this.selectedRecipeIndex.set(index);
+               break;
+            }
+         }
+      }
+      this.setupResultSlot();
    }
 
    public int getSelectedRecipeIndex() {
@@ -159,6 +193,7 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
 
    private void setupRecipeList(Container pInventory, ItemStack pStack) {
       this.recipes.clear();
+      this.lastRecipeManager = this.level.isClientSide ? null : RecipeManagerAccess.get(this.level);
       this.clientResults = List.of();
       this.clientRecipeIds = List.of();
       this.selectedRecipeIndex.set(-1);
@@ -182,17 +217,21 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
       if (this.player instanceof ServerPlayer serverPlayer) {
          List<ItemStack> results = this.recipes.stream().map(holder -> holder.value().getResultItem(this.level.registryAccess())).toList();
          List<ResourceLocation> ids = this.recipes.stream().map(RecipeHolder::id).toList();
-         ServerPlayNetworking.send(serverPlayer, new WoodworkingRecipesS2CPayload(results, ids));
+         ServerPlayNetworking.send(serverPlayer, new WoodworkingRecipesS2CPayload(this.containerId, this.session.nextRevision(), results, ids));
       }
    }
 
    /**
     * Called on the client when the server pushes the matching recipe list.
     */
-   public void receiveRecipes(List<ItemStack> results, List<ResourceLocation> ids) {
+   public void receiveRecipes(int menuId, long revision, List<ItemStack> results, List<ResourceLocation> ids) {
       if (!this.level.isClientSide) {
          return;
       }
+      if (!WoodworkingMenuSession.accepts(this.containerId, menuId, revision, this.clientRevision)) {
+         return;
+      }
+      this.clientRevision = revision;
       this.clientResults = results;
       this.clientRecipeIds = ids;
       if (this.isValidRecipeIndex(this.selectedRecipeIndex.get())) {
@@ -236,6 +275,9 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
          ItemStack slotItem = slot.getItem();
          itemstack = slotItem.copy();
          if (pIndex == 1) {
+            if (!this.isCurrentRecipeValid()) {
+               return ItemStack.EMPTY;
+            }
             if (!this.canFitResultInPlayerInventory(slotItem)) {
                return ItemStack.EMPTY;
             }
@@ -284,6 +326,27 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
       return recipeManager.getRecipeFor(RecipeTypeRegistry.WOODWORKING, new SingleRecipeInput(stack), this.level).isPresent();
    }
 
+   private boolean isCurrentRecipeValid() {
+      if (this.level.isClientSide) {
+         return true;
+      }
+      if (!this.isValidRecipeIndex(this.selectedRecipeIndex.get())) {
+         return false;
+      }
+      RecipeManager recipeManager = RecipeManagerAccess.get(this.level);
+      if (recipeManager == null) {
+         return false;
+      }
+      RecipeHolder<WoodworkingRecipe> selected = this.recipes.get(this.selectedRecipeIndex.get());
+      SingleRecipeInput currentInput = new SingleRecipeInput(this.inputSlot.getItem());
+      ItemStack preview = this.resultSlot.getItem();
+      return recipeManager.getRecipes().stream()
+            .filter(holder -> holder.id().equals(selected.id()))
+            .filter(holder -> holder.value() instanceof WoodworkingRecipe)
+            .map(holder -> (RecipeHolder<WoodworkingRecipe>)holder)
+            .anyMatch(holder -> holder.value().matches(currentInput, this.level)
+                  && WoodworkingMenuSession.matchesPreview(holder.value().assemble(currentInput, this.level.registryAccess()), preview));
+   }
    private boolean canFitResultInPlayerInventory(ItemStack stack) {
       int remaining = stack.getCount();
       for (int i = INV_SLOT_START; i < 38 && remaining > 0; i++) {

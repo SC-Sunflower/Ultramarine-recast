@@ -21,6 +21,7 @@ public final class RuntimeChecks implements ModInitializer {
    public void onInitialize() {
       if (Boolean.getBoolean("ultramarine.worldChecks")) WorldRuntimeChecks.register();
       persistence();
+      legacyBurnDurationFallback();
       transactions();
       burnConservation();
       nestedTransactions();
@@ -56,6 +57,22 @@ public final class RuntimeChecks implements ModInitializer {
          require(restored.getStackInSlot(slot).isEmpty(), "reload clears missing slot " + slot);
       }
       require(restored.saveWithoutMetadata(provider).getCompound("RecipesUsed").isEmpty(), "reload clears old recipes");
+   }
+
+   private void legacyBurnDurationFallback() {
+      CompoundTag saved = new CompoundTag();
+      saved.putInt("BurnTime", 40);
+      BrickKilnBlockEntity restored = kiln();
+      restored.loadWithComponents(saved, provider);
+      try {
+         var dataField = BrickKilnBlockEntity.class.getDeclaredField("dataAccess");
+         dataField.setAccessible(true);
+         var data = (net.minecraft.world.inventory.ContainerData)dataField.get(restored);
+         require(data.get(0) == 40 && data.get(1) >= data.get(0),
+               "legacy burning kiln without fuel retains a valid total burn duration");
+      } catch (ReflectiveOperationException exception) {
+         throw new IllegalStateException("Unable to inspect legacy kiln burn data", exception);
+      }
    }
 
    private void transactions() {

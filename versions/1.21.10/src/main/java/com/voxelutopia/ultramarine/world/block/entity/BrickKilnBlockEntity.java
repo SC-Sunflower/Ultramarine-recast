@@ -33,6 +33,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -55,7 +56,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 @ParametersAreNonnullByDefault
-public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, SlottedStackStorage {
+public class BrickKilnBlockEntity extends BlockEntity implements net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory<BlockPos>, SlottedStackStorage {
    public static final int SLOT_INPUT_PRIMARY = 0;
    public static final int SLOT_INPUT_SECONDARY = 1;
    public static final int SLOT_FUEL = 2;
@@ -332,6 +333,20 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
 
    public Component getDisplayName() {
       return CONTAINER_TITLE;
+   }
+
+   @Override
+   public BlockPos getScreenOpeningData(ServerPlayer player) {
+      return this.worldPosition;
+   }
+
+   @Override
+   public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+      super.preRemoveSideEffects(pos, state);
+      if (this.level instanceof ServerLevel serverLevel) {
+         Containers.dropContents(serverLevel, pos, new RecipeWrapper(this.wrapHandlers()));
+         this.getRecipesToAwardAndPopExperience(serverLevel, Vec3.atCenterOf(pos));
+      }
    }
 
    @Nullable

@@ -44,11 +44,11 @@ public class ConsumableDecorativeBlock extends DecorativeBlock {
    public static ConsumableDecorativeBlock.ConsumeAction DEFAULT_EAT_ACTION = (pState, pLevel, pPos, pPlayer) -> {
       if (pState.getBlock() instanceof ConsumableDecorativeBlock consumable) {
          FoodProperties food = consumable.getFood();
-         pPlayer.getFoodData().eat(food.nutrition(), food.saturation());
+         applyFoodNutrition(pPlayer.getFoodData(), food);
 
          for (FoodProperties.PossibleEffect possibleEffect : food.effects()) {
-            if (!pLevel.isClientSide && possibleEffect.effect() != null && pLevel.random.nextFloat() < (Float)possibleEffect.probability()) {
-               pPlayer.addEffect(new MobEffectInstance((MobEffectInstance)possibleEffect.effect()));
+            if (!pLevel.isClientSide && possibleEffect.effect() != null && pLevel.random.nextFloat() < possibleEffect.probability()) {
+               pPlayer.addEffect(new net.minecraft.world.effect.MobEffectInstance(possibleEffect.effect()));
             }
          }
 
@@ -104,6 +104,10 @@ public class ConsumableDecorativeBlock extends DecorativeBlock {
 
    public ItemStack getPlate() {
       return this.plate.get();
+   }
+
+   static void applyFoodNutrition(net.minecraft.world.food.FoodData foodData, FoodProperties food) {
+      foodData.eat(food.nutrition(), food.nutrition() == 0 ? 0.0F : food.saturation() / (2.0F * food.nutrition()));
    }
 
    public FoodProperties getFood() {

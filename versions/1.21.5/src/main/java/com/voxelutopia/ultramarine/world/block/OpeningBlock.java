@@ -3,6 +3,7 @@ package com.voxelutopia.ultramarine.world.block;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -54,7 +55,8 @@ public class OpeningBlock extends DecorativeBlock {
       return (Boolean)pState.getValue(OPEN);
    }
 
-   public void neighborChanged(BlockState pState, Level pLevel, BlockPos pPos, Block pBlock, BlockPos pFromPos, boolean pIsMoving) {
+   @Override
+   public void neighborChanged(BlockState pState, Level pLevel, BlockPos pPos, Block pBlock, Orientation pOrientation, boolean pIsMoving) {
       boolean signal = pLevel.hasNeighborSignal(pPos);
       if (!this.defaultBlockState().is(pBlock) && signal != (Boolean)pState.getValue(POWERED)) {
          if (signal != (Boolean)pState.getValue(OPEN)) {

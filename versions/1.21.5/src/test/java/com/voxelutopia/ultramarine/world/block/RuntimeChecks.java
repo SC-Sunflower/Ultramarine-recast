@@ -22,6 +22,8 @@ public final class RuntimeChecks implements ModInitializer {
       if (Boolean.getBoolean("ultramarine.worldChecks")) WorldRuntimeChecks.register();
       net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> {
          persistence();
+         sparseSlotPersistence();
+         burnDurationPersistence();
          transactions();
          burnConservation();
          nestedTransactions();
@@ -60,6 +62,51 @@ public final class RuntimeChecks implements ModInitializer {
       require(restored.saveWithoutMetadata(provider).getCompoundOrEmpty("RecipesUsed").isEmpty(), "reload clears old recipes");
    }
 
+   private void sparseSlotPersistence() {
+      CompoundTag saved = new CompoundTag();
+      net.minecraft.nbt.ListTag oldItems = new net.minecraft.nbt.ListTag();
+      CompoundTag output = (CompoundTag)new ItemStack(Items.BRICK, 7).save(provider);
+      output.putByte("Slot", (byte)3);
+      oldItems.add(output);
+      saved.put("Items", oldItems);
+
+      BrickKilnBlockEntity restored = kiln();
+      restored.loadWithComponents(saved, provider);
+      require(restored.getStackInSlot(0).isEmpty() && restored.getStackInSlot(1).isEmpty()
+            && restored.getStackInSlot(2).isEmpty(), "legacy sparse kiln slots remain empty");
+      require(restored.getStackInSlot(3).is(Items.BRICK) && restored.getStackInSlot(3).getCount() == 7,
+            "legacy sparse result slot migrates from slot-indexed item list");
+   }
+   private void burnDurationPersistence() {
+      CompoundTag legacySaved = new CompoundTag();
+      legacySaved.putInt("BurnTime", 40);
+      BrickKilnBlockEntity legacyRestored = kiln();
+      legacyRestored.loadWithComponents(legacySaved, provider);
+      try {
+         var dataField = BrickKilnBlockEntity.class.getDeclaredField("dataAccess");
+         dataField.setAccessible(true);
+         var data = (net.minecraft.world.inventory.ContainerData)dataField.get(legacyRestored);
+         require(data.get(0) == 40 && data.get(1) >= data.get(0),
+               "legacy burning kiln without fuel retains a valid total burn duration");
+      } catch (ReflectiveOperationException exception) {
+         throw new IllegalStateException("Unable to inspect legacy kiln burn data", exception);
+      }
+
+      CompoundTag saved = new CompoundTag();
+      saved.putInt("BurnTime", 40);
+      saved.putInt("BurnDuration", 200);
+      BrickKilnBlockEntity restored = kiln();
+      restored.loadWithComponents(saved, provider);
+      try {
+         var dataField = BrickKilnBlockEntity.class.getDeclaredField("dataAccess");
+         dataField.setAccessible(true);
+         var data = (net.minecraft.world.inventory.ContainerData)dataField.get(restored);
+         require(data.get(0) == 40 && data.get(1) == 200,
+               "remaining and total burn time survive persistence without fuel");
+      } catch (ReflectiveOperationException exception) {
+         throw new IllegalStateException("Unable to inspect kiln burn data", exception);
+      }
+   }
    private void transactions() {
       BrickKilnBlockEntity kiln = kiln();
       ItemVariant bricks = ItemVariant.of(Items.BRICK);

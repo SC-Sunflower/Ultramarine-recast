@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "modVersion": "0.7.0.1fixed",
+  "modVersion": "0.7.0.2fixed",
   "loader": "fabric",
   "validation": "python scripts/validate-matrix.py",
-  "collectedDirectory": "release/verified-0.7.0.1fixed",
-  "checksumsFile": "release/verified-0.7.0.1fixed/SHA256SUMS.txt",
+  "collectedDirectory": "release/verified-0.7.0.2fixed",
+  "checksumsFile": "release/verified-0.7.0.2fixed/SHA256SUMS.txt",
   "targets": [
     {
       "minecraft": "1.20",
@@ -13,17 +13,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.20/build/libs/ultramarine-recast-fabric-1.20-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.20-0.7.0.1fixed.jar",
-          "bytes": 4905199,
-          "sha256": "ccb4fef65506e50ec6faebc9000f212c01ff171b37918622de81e6db198c094d"
+          "path": "versions/1.20/build/libs/ultramarine-recast-fabric-1.20-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20-0.7.0.2fixed.jar",
+          "bytes": 4913950,
+          "sha256": "7a00aa39d6e6d82c317ec7192d42328a6be08cdf958243073d9fae7b78ddbbac"
         },
         {
           "kind": "sources",
-          "path": "versions/1.20/build/libs/ultramarine-recast-fabric-1.20-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.20-0.7.0.1fixed-sources.jar",
-          "bytes": 4674382,
-          "sha256": "3cc9a5e8f74f45d6fbda992303ea622159e6d5a46e440cbfa295a75caef1d700"
+          "path": "versions/1.20/build/libs/ultramarine-recast-fabric-1.20-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20-0.7.0.2fixed-sources.jar",
+          "bytes": 4682638,
+          "sha256": "42618815d746a2caf09fec85c53c012d4a2bbf47d69b853bbfe968c7bc55de90"
         }
       ]
     },
@@ -34,17 +34,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "build/libs/ultramarine-recast-fabric-1.20.1-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.20.1-0.7.0.1fixed.jar",
-          "bytes": 8395132,
-          "sha256": "307edda64a78990e25dc69fd88bd10559d386bd42293bccbdfd6f036bfcd562a"
+          "path": "build/libs/ultramarine-recast-fabric-1.20.1-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.1-0.7.0.2fixed.jar",
+          "bytes": 8403886,
+          "sha256": "0c0e4098dfc54be0c614c1a9d31c1b791b9cb6e97fb10c2d007ef0772fced81f"
         },
         {
           "kind": "sources",
-          "path": "build/libs/ultramarine-recast-fabric-1.20.1-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.20.1-0.7.0.1fixed-sources.jar",
-          "bytes": 4666819,
-          "sha256": "e74ec36a36150bc2503efa0ed6cce8d5f8994f8eeb09bba448a5d892769c0d8d"
+          "path": "build/libs/ultramarine-recast-fabric-1.20.1-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.1-0.7.0.2fixed-sources.jar",
+          "bytes": 4675105,
+          "sha256": "55fd2fb21a88059e38c23864a9ebaa346c8659936d0d478f455ee0f3d289089f"
         }
       ]
     },
@@ -55,17 +55,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.20.2/build/libs/ultramarine-recast-fabric-1.20.2-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.20.2-0.7.0.1fixed.jar",
-          "bytes": 4905265,
-          "sha256": "4cae13f5077639b770c4566f0be4ec0a4121617d10745f473697de999c43ce05"
+          "path": "versions/1.20.2/build/libs/ultramarine-recast-fabric-1.20.2-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.2-0.7.0.2fixed.jar",
+          "bytes": 4914005,
+          "sha256": "d22eec79e81191fa9d35306b79512d522b43cb90fc3bcc2f7f8c9459ab0bed8b"
         },
         {
           "kind": "sources",
-          "path": "versions/1.20.2/build/libs/ultramarine-recast-fabric-1.20.2-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.20.2-0.7.0.1fixed-sources.jar",
-          "bytes": 4672412,
-          "sha256": "383ee539b94dd01e23e3a2f63f3676c2ea570452c8aff69e2d3e359bad6e7b1f"
+          "path": "versions/1.20.2/build/libs/ultramarine-recast-fabric-1.20.2-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.2-0.7.0.2fixed-sources.jar",
+          "bytes": 4680704,
+          "sha256": "828b4787834f9672c6fb4a607b2403910e0f1d3450e443bd6281f603ccb416d0"
         }
       ]
     },
@@ -76,17 +76,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.20.3/build/libs/ultramarine-recast-fabric-1.20.3-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.20.3-0.7.0.1fixed.jar",
-          "bytes": 4906544,
-          "sha256": "80773a694138d06c5f22fe4451f724b8f77754953ea5cbccc3b282de323c680e"
+          "path": "versions/1.20.3/build/libs/ultramarine-recast-fabric-1.20.3-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.3-0.7.0.2fixed.jar",
+          "bytes": 4915284,
+          "sha256": "917181471192ef32f54d2da183fc2a8b22732bd04968009545ebdb952eeb70d5"
         },
         {
           "kind": "sources",
-          "path": "versions/1.20.3/build/libs/ultramarine-recast-fabric-1.20.3-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.20.3-0.7.0.1fixed-sources.jar",
-          "bytes": 4672732,
-          "sha256": "4bad74617c38b65c6d57992e29f6dc60b44b3edc5995f5ddfa5a276147776856"
+          "path": "versions/1.20.3/build/libs/ultramarine-recast-fabric-1.20.3-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.3-0.7.0.2fixed-sources.jar",
+          "bytes": 4681024,
+          "sha256": "784c571c19bb70dd7baf41dd427de6bc155465d769e53faf5a9bcf43156a3fdd"
         }
       ]
     },
@@ -97,17 +97,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.20.4/build/libs/ultramarine-recast-fabric-1.20.4-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.20.4-0.7.0.1fixed.jar",
-          "bytes": 4906544,
-          "sha256": "1a2dce057f32a4b345689d3477312dc6f6cc05042f9910fbfd41be14be936a46"
+          "path": "versions/1.20.4/build/libs/ultramarine-recast-fabric-1.20.4-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.4-0.7.0.2fixed.jar",
+          "bytes": 4915284,
+          "sha256": "1f96febd237ec9d9b31807ca4d33aae90f700e0e1adee4fe73525a267c890af2"
         },
         {
           "kind": "sources",
-          "path": "versions/1.20.4/build/libs/ultramarine-recast-fabric-1.20.4-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.20.4-0.7.0.1fixed-sources.jar",
-          "bytes": 4672733,
-          "sha256": "085c6874a1532fb3b4054379a606d1eee8111d94969da3b137fd239789b13b5b"
+          "path": "versions/1.20.4/build/libs/ultramarine-recast-fabric-1.20.4-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.4-0.7.0.2fixed-sources.jar",
+          "bytes": 4681025,
+          "sha256": "28bca1f755aea6951c5ec651b1f3d15d175338fdb2d8bf1821f6a3fd87c04206"
         }
       ]
     },
@@ -118,17 +118,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.20.5/build/libs/ultramarine-recast-fabric-1.20.5-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.20.5-0.7.0.1fixed.jar",
-          "bytes": 4909315,
-          "sha256": "0b95a2467c5c21cdd730774be5c2637b5008f568252b2722156cb2286233e313"
+          "path": "versions/1.20.5/build/libs/ultramarine-recast-fabric-1.20.5-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.5-0.7.0.2fixed.jar",
+          "bytes": 4918056,
+          "sha256": "e95ee3aa79b4f19943ce2aa16b3d9b3820b51c56fb1f655be31041164277e186"
         },
         {
           "kind": "sources",
-          "path": "versions/1.20.5/build/libs/ultramarine-recast-fabric-1.20.5-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.20.5-0.7.0.1fixed-sources.jar",
-          "bytes": 4675974,
-          "sha256": "eb3cfbfd754834e8af3c2171ca6c68c53dfaa17f2224a15c81841bad59df84ce"
+          "path": "versions/1.20.5/build/libs/ultramarine-recast-fabric-1.20.5-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.5-0.7.0.2fixed-sources.jar",
+          "bytes": 4684291,
+          "sha256": "8c93f3850f119c1160dd60f0fbae65ed48265c38f6328aabf786dca9886028ee"
         }
       ]
     },
@@ -139,17 +139,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.20.6/build/libs/ultramarine-recast-fabric-1.20.6-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.20.6-0.7.0.1fixed.jar",
-          "bytes": 4909316,
-          "sha256": "3aa12dd4eb5306862a40870f4d4fd369e63ddc40cc97e5ed5cd5f5aec28448b9"
+          "path": "versions/1.20.6/build/libs/ultramarine-recast-fabric-1.20.6-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.20.6-0.7.0.2fixed.jar",
+          "bytes": 4918080,
+          "sha256": "995264f44e58a5bfbede601a6f2764519f8ee882627de4a60ebc6b7342f69943"
         },
         {
           "kind": "sources",
-          "path": "versions/1.20.6/build/libs/ultramarine-recast-fabric-1.20.6-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.20.6-0.7.0.1fixed-sources.jar",
-          "bytes": 4675974,
-          "sha256": "3fab4f2e57748153029a9689e0bf89fe3adbd8a1da6b02d7ba51ad91401a171d"
+          "path": "versions/1.20.6/build/libs/ultramarine-recast-fabric-1.20.6-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.20.6-0.7.0.2fixed-sources.jar",
+          "bytes": 4684292,
+          "sha256": "9c553c2d1bc956ebc70b509dfcc5bb8974b82a320f6a22b9950467815295f1aa"
         }
       ]
     },
@@ -160,17 +160,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21/build/libs/ultramarine-recast-fabric-1.21-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21-0.7.0.1fixed.jar",
-          "bytes": 4901461,
-          "sha256": "b62ecb6d6ac80a60e38f96795d184cd86fd60b437ddaba75d5a2f2a00a985a4b"
+          "path": "versions/1.21/build/libs/ultramarine-recast-fabric-1.21-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21-0.7.0.2fixed.jar",
+          "bytes": 4912503,
+          "sha256": "81bfcf5df64a13894b30c2076627594b4c2dfb1d451ad715ef02893847532233"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21/build/libs/ultramarine-recast-fabric-1.21-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21-0.7.0.1fixed-sources.jar",
-          "bytes": 4664968,
-          "sha256": "2226e94ec6591ff3b4333d1a5c48d640c0c99da9f70f51df2c54e09ed27e8923"
+          "path": "versions/1.21/build/libs/ultramarine-recast-fabric-1.21-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21-0.7.0.2fixed-sources.jar",
+          "bytes": 4674322,
+          "sha256": "656eb2599e9f3e4e01e16fbe80f5424948ca94f272cba227e8b8cb5b420c7875"
         }
       ]
     },
@@ -181,17 +181,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.1/build/libs/ultramarine-recast-fabric-1.21.1-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.1-0.7.0.1fixed.jar",
-          "bytes": 4901464,
-          "sha256": "881b649622f9ab2fd466b129353481d3bc74c39de53918c3226f8a7a5992a89d"
+          "path": "versions/1.21.1/build/libs/ultramarine-recast-fabric-1.21.1-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.1-0.7.0.2fixed.jar",
+          "bytes": 4912506,
+          "sha256": "40efaa90893a60d8b0e641512813707423b231a7b50decb76d4670176716bd90"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.1/build/libs/ultramarine-recast-fabric-1.21.1-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.1-0.7.0.1fixed-sources.jar",
-          "bytes": 4664969,
-          "sha256": "e061dd3ea98a6062f5a8fc23d766940d7b62166d9e1026b3430b4bd650e4e379"
+          "path": "versions/1.21.1/build/libs/ultramarine-recast-fabric-1.21.1-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.1-0.7.0.2fixed-sources.jar",
+          "bytes": 4674323,
+          "sha256": "c1625b160c1c6c7c81a79e1989de53e34706fe1044d794f007ee52095519d42b"
         }
       ]
     },
@@ -202,17 +202,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.2/build/libs/ultramarine-recast-fabric-1.21.2-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.2-0.7.0.1fixed.jar",
-          "bytes": 4925226,
-          "sha256": "53e9a12dbddcff2caefbc45ead9222d7c91340f92bbb3b00c3d72a3e9c8e8cc2"
+          "path": "versions/1.21.2/build/libs/ultramarine-recast-fabric-1.21.2-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.2-0.7.0.2fixed.jar",
+          "bytes": 4937061,
+          "sha256": "2a832bef67330388fef7dcc2ee65074a2c091e5454a5a6eb9710f6050adf6296"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.2/build/libs/ultramarine-recast-fabric-1.21.2-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.2-0.7.0.1fixed-sources.jar",
-          "bytes": 4674095,
-          "sha256": "6cf5162e25d9fc0c1458a1141e00fafccba0cda0aef28ce1767a60cadb5271fd"
+          "path": "versions/1.21.2/build/libs/ultramarine-recast-fabric-1.21.2-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.2-0.7.0.2fixed-sources.jar",
+          "bytes": 4683851,
+          "sha256": "3cac3d4b3900e51a8496b4835e0625a5af90d8efa155a9372f9f0969b4bc8375"
         }
       ]
     },
@@ -223,17 +223,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.3/build/libs/ultramarine-recast-fabric-1.21.3-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.3-0.7.0.1fixed.jar",
-          "bytes": 4925227,
-          "sha256": "cbd1e88c6f85fe3a20033c41bafa35ee17b59bd9661bc615105289f28600636e"
+          "path": "versions/1.21.3/build/libs/ultramarine-recast-fabric-1.21.3-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.3-0.7.0.2fixed.jar",
+          "bytes": 4937062,
+          "sha256": "18084734275e79048b9d67ed4feb7276c2c96d91afeb46d92690878e44b7328d"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.3/build/libs/ultramarine-recast-fabric-1.21.3-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.3-0.7.0.1fixed-sources.jar",
-          "bytes": 4674095,
-          "sha256": "8cff86faaa9f07d8297a68db3675df6458a801924f26b5ee25c29b1ad1aeceb2"
+          "path": "versions/1.21.3/build/libs/ultramarine-recast-fabric-1.21.3-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.3-0.7.0.2fixed-sources.jar",
+          "bytes": 4683851,
+          "sha256": "469d4fc6503c66e576b94ac14a7642017c4e9891d3ef97d595f92a68e72d2448"
         }
       ]
     },
@@ -244,17 +244,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.4/build/libs/ultramarine-recast-fabric-1.21.4-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.4-0.7.0.1fixed.jar",
-          "bytes": 5099215,
-          "sha256": "783ad8878f5acce64788988f4cf577bba719ef68f05cad9387e5b1557f35f287"
+          "path": "versions/1.21.4/build/libs/ultramarine-recast-fabric-1.21.4-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.4-0.7.0.2fixed.jar",
+          "bytes": 5111043,
+          "sha256": "a00e9313c39060ec1b9eea843856fa5e10a19723af5c2db8f3ab370ae06f216a"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.4/build/libs/ultramarine-recast-fabric-1.21.4-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.4-0.7.0.1fixed-sources.jar",
-          "bytes": 4847842,
-          "sha256": "9a9646d54f8969c05fcd38c1cdf5ae1f67c66f572f079df908c22e0150c1848e"
+          "path": "versions/1.21.4/build/libs/ultramarine-recast-fabric-1.21.4-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.4-0.7.0.2fixed-sources.jar",
+          "bytes": 4857600,
+          "sha256": "24e8ce20ed9e95dfc571f1a44b784661abaf03fa918126b3a1154d83ca88f6ab"
         }
       ]
     },
@@ -265,17 +265,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.5/build/libs/ultramarine-recast-fabric-1.21.5-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.5-0.7.0.1fixed.jar",
-          "bytes": 5098539,
-          "sha256": "e6dded2d9ed97e7840cff5c54bfcc3064af19634b3e6e18d2d0312b453f6f793"
+          "path": "versions/1.21.5/build/libs/ultramarine-recast-fabric-1.21.5-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.5-0.7.0.2fixed.jar",
+          "bytes": 5110660,
+          "sha256": "f927797011be2e475b122dee5a5d07a0cd3a1b8f0aa6d4521372adfb9f1111bb"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.5/build/libs/ultramarine-recast-fabric-1.21.5-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.5-0.7.0.1fixed-sources.jar",
-          "bytes": 4847646,
-          "sha256": "417f2578f6aee5b2d3c340cc0c279c7e57385182b37546bbe5f9284a3182f606"
+          "path": "versions/1.21.5/build/libs/ultramarine-recast-fabric-1.21.5-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.5-0.7.0.2fixed-sources.jar",
+          "bytes": 4857482,
+          "sha256": "fce75ec03c6b30f5b05021fd68c39a1ace8411b0e0cd83aca9a235f9966d612b"
         }
       ]
     },
@@ -286,17 +286,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.6/build/libs/ultramarine-recast-fabric-1.21.6-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.6-0.7.0.1fixed.jar",
-          "bytes": 5098628,
-          "sha256": "dc93918ef47c910bfcdc4b9b38da83e9250ec4017e3a83a4fab3765980a00bae"
+          "path": "versions/1.21.6/build/libs/ultramarine-recast-fabric-1.21.6-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.6-0.7.0.2fixed.jar",
+          "bytes": 5112941,
+          "sha256": "70f26a88ecc160c9b318b496f03345deae0ae2fe1249bc8b387b00ae1616e4af"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.6/build/libs/ultramarine-recast-fabric-1.21.6-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.6-0.7.0.1fixed-sources.jar",
-          "bytes": 4847480,
-          "sha256": "48451298b1ab763f6fe69aaeae0b4ca4f0d431ff9da9f3f06ba38bf25638f64c"
+          "path": "versions/1.21.6/build/libs/ultramarine-recast-fabric-1.21.6-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.6-0.7.0.2fixed-sources.jar",
+          "bytes": 4857578,
+          "sha256": "9f73463eec4dab576a6c47197ec948b5ed427fe5e6545ea1d988632d99f4a3c8"
         }
       ]
     },
@@ -307,17 +307,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.7/build/libs/ultramarine-recast-fabric-1.21.7-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.7-0.7.0.1fixed.jar",
-          "bytes": 5098402,
-          "sha256": "24c306fa2e994b0862cce3d0ff720ae5e1f6a0e627b8e1acd04342c0b3c1fc87"
+          "path": "versions/1.21.7/build/libs/ultramarine-recast-fabric-1.21.7-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.7-0.7.0.2fixed.jar",
+          "bytes": 5110504,
+          "sha256": "bcf2033af2a6f90ab3d973ae30fdc9de0972199e6528ad7a166220c921ee80cb"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.7/build/libs/ultramarine-recast-fabric-1.21.7-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.7-0.7.0.1fixed-sources.jar",
-          "bytes": 4847429,
-          "sha256": "67a84398194b79c024c6fc4dafcf52cde184f8139c6a1cd8cd6ac67af20d2270"
+          "path": "versions/1.21.7/build/libs/ultramarine-recast-fabric-1.21.7-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.7-0.7.0.2fixed-sources.jar",
+          "bytes": 4857263,
+          "sha256": "f0dd721dc6e08e6ba8478d584e918e71319935ffacf7de02272099fbd7949cc9"
         }
       ]
     },
@@ -328,17 +328,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.8/build/libs/ultramarine-recast-fabric-1.21.8-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.8-0.7.0.1fixed.jar",
-          "bytes": 5098402,
-          "sha256": "0d8ee2884768bdf9ec497da9217d102971a25e85827f5e4bce526a53cb64b50a"
+          "path": "versions/1.21.8/build/libs/ultramarine-recast-fabric-1.21.8-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.8-0.7.0.2fixed.jar",
+          "bytes": 5110505,
+          "sha256": "279f81f21349fb41a33ea9bec8eec6e2f60f42d79348ea2374b6c3789c0d2ca1"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.8/build/libs/ultramarine-recast-fabric-1.21.8-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.8-0.7.0.1fixed-sources.jar",
-          "bytes": 4847429,
-          "sha256": "8bfd9c5ee9c20d157b473fcc15b24d4bcfddc8f18c62c15dfad079dde32fc51e"
+          "path": "versions/1.21.8/build/libs/ultramarine-recast-fabric-1.21.8-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.8-0.7.0.2fixed-sources.jar",
+          "bytes": 4857268,
+          "sha256": "6daf99f21cd44a1e14ce1405e7de7713a300a6ae00d86a4408ea7ef8e20dbd7b"
         }
       ]
     },
@@ -349,17 +349,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.9/build/libs/ultramarine-recast-fabric-1.21.9-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.9-0.7.0.1fixed.jar",
-          "bytes": 5099607,
-          "sha256": "f36491063eabb56e01d7f59cf83a82f4154a2ce8c9f18730e80adb9f411d1078"
+          "path": "versions/1.21.9/build/libs/ultramarine-recast-fabric-1.21.9-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.9-0.7.0.2fixed.jar",
+          "bytes": 5111691,
+          "sha256": "52c51c5570187e4897416c8b8176631f56c7d9e74d5b1d4718d74436b1d4b8fd"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.9/build/libs/ultramarine-recast-fabric-1.21.9-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.9-0.7.0.1fixed-sources.jar",
-          "bytes": 4847686,
-          "sha256": "7fab70744547612a360c5b12c6b00663b99cd09f4654d8bd178c36480843a264"
+          "path": "versions/1.21.9/build/libs/ultramarine-recast-fabric-1.21.9-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.9-0.7.0.2fixed-sources.jar",
+          "bytes": 4857494,
+          "sha256": "e1f62d9bc89db55373955c304b941987c394977da007c8236839902eaef9b887"
         }
       ]
     },
@@ -370,17 +370,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.10/build/libs/ultramarine-recast-fabric-1.21.10-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.10-0.7.0.1fixed.jar",
-          "bytes": 5099606,
-          "sha256": "73692a30c399e15c41f0a6d121f3237f10a33ef9d1131483ce8b4cab2d061613"
+          "path": "versions/1.21.10/build/libs/ultramarine-recast-fabric-1.21.10-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.10-0.7.0.2fixed.jar",
+          "bytes": 5111691,
+          "sha256": "dda7235c519f90c28c58f35bca9064a83215d7882ee1ad0764503d7bffb2e80c"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.10/build/libs/ultramarine-recast-fabric-1.21.10-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.10-0.7.0.1fixed-sources.jar",
-          "bytes": 4847685,
-          "sha256": "c00461b1bfa45fc8adfc2a0f6b5cc5b82f40604702e3cf396e3dc324af575c19"
+          "path": "versions/1.21.10/build/libs/ultramarine-recast-fabric-1.21.10-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.10-0.7.0.2fixed-sources.jar",
+          "bytes": 4857493,
+          "sha256": "75e723aab9f09015ebff88dc280397b7eefd6c315ef11da245e7f0aef68cea80"
         }
       ]
     },
@@ -391,17 +391,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/1.21.11/build/libs/ultramarine-recast-fabric-1.21.11-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-1.21.11-0.7.0.1fixed.jar",
-          "bytes": 5099776,
-          "sha256": "4b936be06a49daf8c6183a87f75c31c94230b8c9f8474501e5a5f78562886863"
+          "path": "versions/1.21.11/build/libs/ultramarine-recast-fabric-1.21.11-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-1.21.11-0.7.0.2fixed.jar",
+          "bytes": 5111884,
+          "sha256": "b0f567d0e6490d1b0923c75bb78fe63b09845f5d58d05dc40ddce0ce392d8267"
         },
         {
           "kind": "sources",
-          "path": "versions/1.21.11/build/libs/ultramarine-recast-fabric-1.21.11-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-1.21.11-0.7.0.1fixed-sources.jar",
-          "bytes": 4847424,
-          "sha256": "49678e91c6999d8cf604f1541f0e94c1f1fa0ff6aa7d5edebea0092cf16442f8"
+          "path": "versions/1.21.11/build/libs/ultramarine-recast-fabric-1.21.11-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-1.21.11-0.7.0.2fixed-sources.jar",
+          "bytes": 4857278,
+          "sha256": "6ea711e54fb4aa6a69ae70dd6db2b3a0563e80d17bcbedbf736df664e167f37f"
         }
       ]
     },
@@ -412,17 +412,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-26.1-0.7.0.1fixed.jar",
-          "bytes": 5111145,
-          "sha256": "87936bb409fc2400fa65dd3bee40b614b064e3347471c5562096108e4ddaa604"
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-26.1-0.7.0.2fixed.jar",
+          "bytes": 5123107,
+          "sha256": "993283ec4fbdaca0bce502f1d86cebf213bd541ef0068eb298e5a23fd43910e9"
         },
         {
           "kind": "sources",
-          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-26.1-0.7.0.1fixed-sources.jar",
-          "bytes": 4740326,
-          "sha256": "688ee568cf5a573ed6475743c4d5867e10390f06f350ef2705c583607c6e47d8"
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-26.1-0.7.0.2fixed-sources.jar",
+          "bytes": 4750078,
+          "sha256": "fb5428870b444f889a9d8190994761c4753b8e5b837f8a4fbe549433268219d5"
         }
       ]
     },
@@ -433,17 +433,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.1-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-26.1.1-0.7.0.1fixed.jar",
-          "bytes": 5111151,
-          "sha256": "40a3743908ded5596460b4c06c0e2cf46261a1eda495f4ce1ddcfeec31adac79"
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.1-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-26.1.1-0.7.0.2fixed.jar",
+          "bytes": 5123112,
+          "sha256": "e3920a4e01277e3537cd8e64a167c24ee475340c136a20d442737cb2c0c62776"
         },
         {
           "kind": "sources",
-          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.1-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-26.1.1-0.7.0.1fixed-sources.jar",
-          "bytes": 4740326,
-          "sha256": "688ee568cf5a573ed6475743c4d5867e10390f06f350ef2705c583607c6e47d8"
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.1-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-26.1.1-0.7.0.2fixed-sources.jar",
+          "bytes": 4750078,
+          "sha256": "fb5428870b444f889a9d8190994761c4753b8e5b837f8a4fbe549433268219d5"
         }
       ]
     },
@@ -454,17 +454,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.2-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-26.1.2-0.7.0.1fixed.jar",
-          "bytes": 5111152,
-          "sha256": "000a9a469e9927d5c0643ccd26c67f91d5282f71519ec7d9fe7aa6a7427848be"
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.2-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-26.1.2-0.7.0.2fixed.jar",
+          "bytes": 5123114,
+          "sha256": "9dba23f65be21549825462172dd92fd84778b81c1cb8972a8eb227f9b6a5e219"
         },
         {
           "kind": "sources",
-          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.2-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-26.1.2-0.7.0.1fixed-sources.jar",
-          "bytes": 4740326,
-          "sha256": "688ee568cf5a573ed6475743c4d5867e10390f06f350ef2705c583607c6e47d8"
+          "path": "versions/26.1/build/libs/ultramarine-recast-fabric-26.1.2-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-26.1.2-0.7.0.2fixed-sources.jar",
+          "bytes": 4750078,
+          "sha256": "fb5428870b444f889a9d8190994761c4753b8e5b837f8a4fbe549433268219d5"
         }
       ]
     },
@@ -475,17 +475,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/26.2/build/libs/ultramarine-recast-fabric-26.2-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-26.2-0.7.0.1fixed.jar",
-          "bytes": 5116255,
-          "sha256": "a777030d91ee14429264a973e58b8c095524ba77f1975e32f372b648e2aa8f2c"
+          "path": "versions/26.2/build/libs/ultramarine-recast-fabric-26.2-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-26.2-0.7.0.2fixed.jar",
+          "bytes": 5128218,
+          "sha256": "e3476809839d45a0c4d1696f1fd4287f3e4a0f5da817f4f82bdd553ba5005e24"
         },
         {
           "kind": "sources",
-          "path": "versions/26.2/build/libs/ultramarine-recast-fabric-26.2-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-26.2-0.7.0.1fixed-sources.jar",
-          "bytes": 4745339,
-          "sha256": "5e9cb9316e220ab0b216b86079a3b7beece4e3bd39bb8d4f68245e55a267b609"
+          "path": "versions/26.2/build/libs/ultramarine-recast-fabric-26.2-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-26.2-0.7.0.2fixed-sources.jar",
+          "bytes": 4755090,
+          "sha256": "28138e18284e229d5d9b7aa4bee9aed94a7e8daa55e86f2246ad32baaa4c4527"
         }
       ]
     },
@@ -496,17 +496,17 @@
       "artifacts": [
         {
           "kind": "main",
-          "path": "versions/26.3/build/libs/ultramarine-recast-fabric-26.3-0.7.0.1fixed.jar",
-          "file": "ultramarine-recast-fabric-26.3-0.7.0.1fixed.jar",
-          "bytes": 5108370,
-          "sha256": "7badc130e7c948e92901162bac96913a7e97a1316254e551e18366b34f51f6cf"
+          "path": "versions/26.3/build/libs/ultramarine-recast-fabric-26.3-0.7.0.2fixed.jar",
+          "file": "ultramarine-recast-fabric-26.3-0.7.0.2fixed.jar",
+          "bytes": 5120447,
+          "sha256": "5dd64891ea424a3d6f346b387a1d8248dd89e913e89a86017915ee01b0ae90f6"
         },
         {
           "kind": "sources",
-          "path": "versions/26.3/build/libs/ultramarine-recast-fabric-26.3-0.7.0.1fixed-sources.jar",
-          "file": "ultramarine-recast-fabric-26.3-0.7.0.1fixed-sources.jar",
-          "bytes": 4738029,
-          "sha256": "106bef1e960b7ccfff473334cfdb9ebb998d3f8982574963086be99c9961e3d1"
+          "path": "versions/26.3/build/libs/ultramarine-recast-fabric-26.3-0.7.0.2fixed-sources.jar",
+          "file": "ultramarine-recast-fabric-26.3-0.7.0.2fixed-sources.jar",
+          "bytes": 4747858,
+          "sha256": "81b585759a0ab7da581ae1710cd6b18cbe527e755f1f169d942e32f85e1688a8"
         }
       ]
     }

@@ -1,5 +1,7 @@
 package com.voxelutopia.ultramarine.world.block;
 
+import com.voxelutopia.ultramarine.data.ModFoods;
+
 import com.mojang.datafixers.util.Pair;
 import com.voxelutopia.ultramarine.world.block.state.ModBlockStateProperties;
 import com.voxelutopia.ultramarine.data.storage.ItemHandlerHelper;
@@ -42,8 +44,10 @@ public class ConsumableDecorativeBlock extends DecorativeBlock {
    public static ConsumableDecorativeBlock.ConsumeAction DEFAULT_EAT_ACTION = (pState, pLevel, pPos, pPlayer) -> {
       if (pState.getBlock() instanceof ConsumableDecorativeBlock consumable) {
          FoodProperties food = consumable.getFood();
-         pPlayer.getFoodData().eat(food.nutrition(), food.saturation());
-
+         applyFoodNutrition(pPlayer.getFoodData(), food);
+         if (!pLevel.isClientSide()) {
+            ModFoods.applyFoodEffects(food, pPlayer);
+         }
 
          pLevel.playSound(pPlayer, pPos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 1.0F, 0.75F);
          pLevel.gameEvent(pPlayer, GameEvent.EAT, pPos);
@@ -101,6 +105,10 @@ public class ConsumableDecorativeBlock extends DecorativeBlock {
 
    public FoodProperties getFood() {
       return this.food;
+   }
+
+   static void applyFoodNutrition(net.minecraft.world.food.FoodData foodData, FoodProperties food) {
+      foodData.eat(food);
    }
 
    @Override

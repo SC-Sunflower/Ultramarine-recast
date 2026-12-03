@@ -28,6 +28,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import java.util.Map;
 import java.util.HashMap;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -39,6 +41,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.Containers;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
@@ -56,7 +59,12 @@ import org.jetbrains.annotations.Nullable;
 
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
-public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, SlottedStackStorage {
+public class BrickKilnBlockEntity extends BlockEntity implements net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory<BlockPos>, SlottedStackStorage {
+   private record SavedSlotItem(int slot, ItemStack stack) {}
+   private static final MapCodec<SavedSlotItem> SAVED_SLOT_ITEM_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+         Codec.INT.optionalFieldOf("Slot", -1).forGetter(SavedSlotItem::slot),
+         ItemStack.MAP_CODEC.forGetter(SavedSlotItem::stack)
+   ).apply(instance, SavedSlotItem::new));
    public static final int SLOT_INPUT_PRIMARY = 0;
    public static final int SLOT_INPUT_SECONDARY = 1;
    public static final int SLOT_FUEL = 2;
@@ -328,6 +336,20 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
       return CONTAINER_TITLE;
    }
 
+   @Override
+   public BlockPos getScreenOpeningData(ServerPlayer player) {
+      return this.worldPosition;
+   }
+
+   @Override
+   public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+      super.preRemoveSideEffects(pos, state);
+      if (this.level instanceof ServerLevel serverLevel) {
+         Containers.dropContents(serverLevel, pos, new RecipeWrapper(this.wrapHandlers()));
+         this.getRecipesToAwardAndPopExperience(serverLevel, Vec3.atCenterOf(pos));
+      }
+   }
+
    @Nullable
    public AbstractContainerMenu createMenu(int pContainerId, Inventory pInventory, Player pPlayer) {
       return new BrickKilnMenu(pContainerId, this.worldPosition, pInventory, this, this.dataAccess);
@@ -344,32 +366,24 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
       this.litTime = input.getIntOr("BurnTime", 0);
       this.cookingProgress = input.getIntOr("CookTime", 0);
       this.cookingTotalTime = input.getIntOr("CookTimeTotal", 0);
-      ValueInput.TypedInputList<ItemStack> itemList = input.listOrEmpty("Items", ItemStack.OPTIONAL_CODEC.orElse(ItemStack.EMPTY));
-
-      int i = 0;
-      for (ItemStack item : itemList) {
-         if (i >= 4) {
-            break;
+      List<ValueInput> itemInputs = input.childrenListOrEmpty("Items").stream().toList();
+      boolean hasSavedSlotIndices = itemInputs.stream().anyMatch(item -> item.getByteOr("Slot", (byte)-1) >= 0);
+      if (hasSavedSlotIndices) {
+         for (ValueInput itemInput : itemInputs) {
+            itemInput.read(SAVED_SLOT_ITEM_CODEC).ifPresent(item -> {
+               if (item.slot() >= 0 && item.slot() < NUM_SLOTS) this.setStackInSlot(item.slot(), item.stack());
+            });
          }
-
-         switch (i) {
-            case 0:
-               this.ingredientsHandler.setStackInSlot(0, item);
-               break;
-            case 1:
-               this.ingredientsHandler.setStackInSlot(1, item);
-               break;
-            case 2:
-               this.fuelHandler.setStackInSlot(0, item);
-               break;
-            case 3:
-               this.resultHandler.setStackInSlot(0, item);
+      } else {
+         ValueInput.TypedInputList<ItemStack> itemList = input.listOrEmpty("Items", ItemStack.OPTIONAL_CODEC.orElse(ItemStack.EMPTY));
+         int slot = 0;
+         for (ItemStack item : itemList) {
+            if (slot >= NUM_SLOTS) break;
+            this.setStackInSlot(slot++, item);
          }
-
-         i++;
       }
 
-      this.litDuration = this.getBurnTime(this.fuelHandler.getStackInSlot(0));
+      this.litDuration = input.getIntOr("BurnDuration", Math.max(this.litTime, this.getBurnTime(this.fuelHandler.getStackInSlot(0))));
       Map<String, Integer> recipesMap = new HashMap<>();
       input.read("RecipesUsed", Codec.unboundedMap(Codec.STRING, Codec.INT)).ifPresent(recipesMap::putAll);
 
@@ -383,6 +397,7 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
    protected void saveAdditional(ValueOutput output) {
       super.saveAdditional(output);
       output.putInt("BurnTime", this.litTime);
+      output.putInt("BurnDuration", this.litDuration);
       output.putInt("CookTime", this.cookingProgress);
       output.putInt("CookTimeTotal", this.cookingTotalTime);
       ValueOutput.TypedOutputList<ItemStack> itemList = output.list("Items", ItemStack.OPTIONAL_CODEC);

@@ -357,7 +357,9 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
          }
       }
 
-      this.litDuration = this.getBurnTime(this.fuelHandler.getStackInSlot(0));
+      this.litDuration = pTag.contains("BurnDuration")
+         ? pTag.getInt("BurnDuration")
+         : Math.max(this.litTime, this.getBurnTime(this.fuelHandler.getStackInSlot(0)));
       CompoundTag recipesTag = pTag.getCompound("RecipesUsed");
 
       this.recipesUsed.clear();
@@ -379,6 +381,7 @@ public class BrickKilnBlockEntity extends BlockEntity implements MenuProvider, S
    protected void saveAdditional(CompoundTag pTag) {
       super.saveAdditional(pTag);
       pTag.putInt("BurnTime", this.litTime);
+      pTag.putInt("BurnDuration", this.litDuration);
       pTag.putInt("CookTime", this.cookingProgress);
       pTag.putInt("CookTimeTotal", this.cookingTotalTime);
       ListTag itemListTag = new ListTag();

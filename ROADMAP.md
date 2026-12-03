@@ -1,6 +1,6 @@
 # Version implementation scope
 
-0.7.0.1fixed targets Fabric on Minecraft 1.20 through 1.20.6, 1.21 through
+0.7.0.2fixed targets Fabric on Minecraft 1.20 through 1.20.6, 1.21 through
 1.21.11, 26.1/26.1.1/26.1.2, 26.2 and 26.3. This is 24 exact releases as
 listed by Mojang's version manifest. There is no Forge/NeoForge work in this
 request. Older unrelated version plans have been removed from the active scope.
