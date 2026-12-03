@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "ultramarine:red_wooden_railing_edge"
+    }
+  },
+  "pattern": [
+    "CC"
+  ],
+  "result": {
+    "item": "ultramarine:red_wooden_railing",
+    "count": 2
+  }
+}
