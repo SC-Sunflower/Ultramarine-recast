@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dyes/blue"
+    }
+  ],
+  "result": {
+    "item": "ultramarine:blue_dye_powder",
+    "count": 4
+  }
+}

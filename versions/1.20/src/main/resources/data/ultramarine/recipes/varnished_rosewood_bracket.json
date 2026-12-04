@@ -1,0 +1,7 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": {
+    "item": "ultramarine:varnished_rosewood"
+  },
+  "result": "ultramarine:varnished_rosewood_bracket"
+}

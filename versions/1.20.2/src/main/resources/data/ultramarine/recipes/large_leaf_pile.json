@@ -1,0 +1,10 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": {
+    "tag": "minecraft:leaves"
+  },
+  "result": {
+    "item": "ultramarine:large_leaf_pile",
+    "count": 3
+  }
+}

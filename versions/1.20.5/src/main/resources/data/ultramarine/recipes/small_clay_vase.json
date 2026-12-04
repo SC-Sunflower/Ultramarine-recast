@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "o": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "pattern": [
+    "o",
+    "o"
+  ],
+  "result": {
+    "id": "ultramarine:small_clay_vase"
+  }
+}

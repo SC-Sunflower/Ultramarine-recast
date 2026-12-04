@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "ultramarine:red_dye_powder"
+    },
+    "S": {
+      "tag": "ultramarine:silk"
+    },
+    "W": {
+      "item": "minecraft:wheat"
+    }
+  },
+  "pattern": [
+    "RSR",
+    "WWW"
+  ],
+  "result": {
+    "id": "ultramarine:straw_hat"
+  }
+}

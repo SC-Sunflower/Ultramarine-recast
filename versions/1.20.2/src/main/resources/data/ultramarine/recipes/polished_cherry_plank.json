@@ -1,0 +1,10 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": {
+    "item": "minecraft:cherry_planks"
+  },
+  "result": {
+    "item": "ultramarine:polished_cherry_plank",
+    "count": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/bronze"
+    },
+    "P": {
+      "item": "ultramarine:bronze_parts"
+    }
+  },
+  "pattern": [
+    "IP"
+  ],
+  "result": {
+    "item": "ultramarine:knocker"
+  }
+}

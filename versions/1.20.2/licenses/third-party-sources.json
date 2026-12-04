@@ -1,0 +1,29 @@
+{
+  "description": "Corresponding upstream source download records; binary libraries are unchanged.",
+  "sources": [
+    {
+      "file": "porting-lib-2.3.8+1.20.1-source.zip",
+      "url": "https://codeload.github.com/Fabricators-of-Create/Porting-Lib/zip/2625fdeeb87c18ac1d24f9280688136c8e7b6924",
+      "sha256": "8ac918c8d4fdacc3ff8a07cebf670ff9daa7eb75cfff312ac9c995c0681f43b2",
+      "size": 1589605
+    },
+    {
+      "file": "night-config-3.6.6-source.zip",
+      "url": "https://codeload.github.com/TheElectronWill/night-config/zip/refs/tags/v3.6.6",
+      "sha256": "04e5a140ddbfb37d6f12977e62d55bccfacb75cab085070dd91d0e30e78f353d",
+      "size": 327619
+    },
+    {
+      "file": "reach-entity-attributes-2.4.0-source.zip",
+      "url": "https://codeload.github.com/JamiesWhiteShirt/reach-entity-attributes/zip/refs/tags/2.4.0",
+      "sha256": "4147bca7beaf60beb7d94e7f3f7ec5567f3a6a49a15f3864fb8effbe18d7320a",
+      "size": 82089
+    },
+    {
+      "file": "mixinextras-0.4.0-beta.2-source.zip",
+      "url": "https://codeload.github.com/LlamaLad7/MixinExtras/zip/refs/tags/0.4.0-beta.2",
+      "sha256": "d13664c111ec568a33a5c89b9eabc7001655581529aaef1298f100186bd5cf71",
+      "size": 199491
+    }
+  ]
+}

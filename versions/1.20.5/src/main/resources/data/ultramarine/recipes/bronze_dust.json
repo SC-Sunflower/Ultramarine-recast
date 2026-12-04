@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "c:ingots/bronze"
+  },
+  "result": {
+    "id": "ultramarine:bronze_dust"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dyes/white"
+    }
+  ],
+  "result": {
+    "item": "ultramarine:white_dye_powder",
+    "count": 4
+  }
+}

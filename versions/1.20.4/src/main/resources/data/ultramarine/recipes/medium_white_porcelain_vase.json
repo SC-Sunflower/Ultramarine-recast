@@ -1,0 +1,11 @@
+{
+  "type": "ultramarine:composite_smelting",
+  "experience": 0.1,
+  "primary_ingredient": {
+    "item": "ultramarine:medium_clay_vase"
+  },
+  "result": "ultramarine:medium_white_porcelain_vase",
+  "secondary_ingredient": {
+    "item": "minecraft:white_dye"
+  }
+}
