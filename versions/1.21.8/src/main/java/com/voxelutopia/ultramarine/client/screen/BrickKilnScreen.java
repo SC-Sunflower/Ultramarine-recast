@@ -1,0 +1,37 @@
+package com.voxelutopia.ultramarine.client.screen;
+
+import com.voxelutopia.ultramarine.Ultramarine;
+import com.voxelutopia.ultramarine.world.block.menu.BrickKilnMenu;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import org.jetbrains.annotations.NotNull;
+
+public class BrickKilnScreen extends AbstractContainerScreen<BrickKilnMenu> {
+
+    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(Ultramarine.MOD_ID, "textures/gui/brick_kiln.png");
+
+    public BrickKilnScreen(BrickKilnMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
+        super(pMenu, pPlayerInventory, pTitle);
+    }
+
+    @Override
+    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+        super.render(guiGraphics, mouseX, mouseY, partialTicks);
+        this.renderTooltip(guiGraphics, mouseX, mouseY);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics guiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
+        GuiRenderHelper.blitTexture(guiGraphics, BACKGROUND, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+        if (this.menu.isLit()) {
+            int k = this.menu.getLitProgress();
+            GuiRenderHelper.blitTexture(guiGraphics, BACKGROUND, this.leftPos + 56, this.topPos + 36 + 12 - k, 176, 12 - k, 14, k + 1);
+        }
+
+        int l = this.menu.getBurnProgress();
+        GuiRenderHelper.blitTexture(guiGraphics, BACKGROUND, this.leftPos + 79, this.topPos + 34, 176, 14, l + 1, 16);
+    }
+}

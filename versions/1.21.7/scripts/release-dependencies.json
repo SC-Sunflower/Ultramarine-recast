@@ -1,0 +1,45 @@
+{
+  "minecraft": {
+    "version": "1.21.7",
+    "releaseTime": "2025-06-30T17:32:16+08:00",
+    "javaMajorVersion": 21,
+    "versionManifest": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+    "versionMetadata": "https://piston-meta.mojang.com/v1/packages/acabd0ce56c2ee92524640c7e6c251e40808018d/1.21.7.json",
+    "releaseNotes": "https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-7",
+    "resourcePackFormat": 64,
+    "dataPackFormat": 81
+  },
+  "fabricLoader": {
+    "version": "0.20.1",
+    "metadata": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/maven-metadata.xml"
+  },
+  "fabricApi": {
+    "version": "0.129.0+1.21.7",
+    "coordinate": "net.fabricmc.fabric-api:fabric-api:0.129.0+1.21.7",
+    "metadata": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml"
+  },
+  "loom": {
+    "version": "1.10.5",
+    "pluginId": "fabric-loom",
+    "metadata": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml"
+  },
+  "gradle": {
+    "version": "8.14.3",
+    "distributionSha256": "bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531",
+    "metadata": "https://services.gradle.org/distributions/gradle-8.14.3-bin.zip.sha256"
+  },
+  "rei": {
+    "version": "20.0.811+fabric",
+    "mavenArtifactVersion": "20.0.811",
+    "mavenCoordinate": "me.shedaniel:RoughlyEnoughItems-api-fabric:20.0.811",
+    "type": "stable optional compile-only API",
+    "modrinthProject": "rei",
+    "modrinthVersion": "https://modrinth.com/mod/rei/version/20.0.811+fabric"
+  },
+  "jade": {
+    "version": "19.1.1+fabric",
+    "type": "stable optional compile-only API",
+    "modrinthProject": "jade",
+    "modrinthVersion": "https://modrinth.com/mod/jade/version/19.1.1+fabric"
+  }
+}

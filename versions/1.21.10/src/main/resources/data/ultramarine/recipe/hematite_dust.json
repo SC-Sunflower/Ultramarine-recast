@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "ultramarine:raw_hematite",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:hematite_dust"
+  }
+}

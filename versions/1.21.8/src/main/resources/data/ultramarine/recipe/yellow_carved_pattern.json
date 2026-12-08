@@ -1,0 +1,13 @@
+{
+  "type": "ultramarine:chisel_table",
+  "colors": [
+    "#c:dyes/yellow",
+    "#c:dyes/yellow"
+  ],
+  "material": "#ultramarine:polished_planks",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:yellow_carved_pattern"
+  },
+  "template": "ultramarine:caihua_template"
+}

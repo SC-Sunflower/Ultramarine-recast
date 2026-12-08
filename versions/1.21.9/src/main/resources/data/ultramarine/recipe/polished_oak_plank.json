@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "minecraft:oak_planks",
+  "result": {
+    "count": 2,
+    "id": "ultramarine:polished_oak_plank"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "ultramarine:chisel_table",
+  "colors": [
+    "#c:dyes/blue",
+    "#c:dyes/green",
+    "#c:dyes/yellow"
+  ],
+  "material": "#minecraft:logs",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:blue_green_yellow_gutou"
+  },
+  "template": "ultramarine:gutou_template"
+}

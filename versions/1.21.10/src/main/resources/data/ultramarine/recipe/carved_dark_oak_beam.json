@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "minecraft:stripped_dark_oak_log",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:carved_dark_oak_beam"
+  }
+}

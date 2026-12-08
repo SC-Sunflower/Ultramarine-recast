@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "com.voxelutopia.ultramarine.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "ultramarine.refmap.json",
+  "mixins": [
+    "BlockPropertiesIdMixin",
+    "ItemPropertiesIdMixin",
+    "ItemEntityMixin",
+    "SnowLayerBlockMixin",
+    "PlayerMixin",
+    "ServerGamePacketListenerImplMixin",
+    "BlockGetterMixin",
+    "ClipContextAccessor",
+    "BlockPlaceContextMixin"
+  ],
+  "client": [],
+  "minVersion": "0.8.5"
+}

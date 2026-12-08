@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "ultramarine:magnesite",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:magnesite_dust"
+  }
+}
