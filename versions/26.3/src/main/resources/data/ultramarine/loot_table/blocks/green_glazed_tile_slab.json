@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:green_glazed_tile_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "top"
+            }
+          },
+          "name": "ultramarine:green_glazed_tile_slab"
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:green_glazed_tile_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "bottom"
+            }
+          },
+          "name": "ultramarine:green_glazed_tile_slab"
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:green_glazed_tile_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "double"
+            }
+          },
+          "modifier": [
+            {
+              "add": false,
+              "count": 2.0,
+              "type": "minecraft:set_count"
+            }
+          ],
+          "name": "ultramarine:green_glazed_tile_slab"
+        }
+      ],
+      "name": "green_glazed_tile_slab",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/green_glazed_tile_slab"
+}

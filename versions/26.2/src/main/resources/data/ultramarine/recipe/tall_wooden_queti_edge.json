@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "#minecraft:planks",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:tall_wooden_queti_edge"
+  }
+}

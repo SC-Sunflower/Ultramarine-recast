@@ -1,0 +1,14 @@
+{
+  "type": "ultramarine:chisel_table",
+  "colors": [
+    "#c:dyes/green",
+    "ultramarine:red_dye_powder",
+    "#c:dyes/blue"
+  ],
+  "material": "#minecraft:logs",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:blue_zhaotou_edge"
+  },
+  "template": "ultramarine:zhaotou_template"
+}

@@ -1,0 +1,8 @@
+{
+  "render_type": "cutout",
+  "parent": "ultramarine:block/straight_stairs",
+  "textures": {
+    "2": "ultramarine:block/gilded_dark_oak_stairs",
+    "particle": "ultramarine:block/gilded_dark_oak"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "ultramarine:chisel_table",
+  "colors": [
+    "#c:dyes/green",
+    "ultramarine:blue_dye_powder",
+    "#c:dyes/yellow"
+  ],
+  "material": "#minecraft:logs",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:green_and_yellow_zhaotou"
+  },
+  "template": "ultramarine:zhaotou_template"
+}

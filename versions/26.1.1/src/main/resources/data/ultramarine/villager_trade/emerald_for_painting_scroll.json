@@ -1,0 +1,12 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 12
+  },
+  "gives": {
+    "id": "ultramarine:painting_scroll"
+  },
+  "max_uses": 1,
+  "reputation_discount": 0.05,
+  "xp": 30
+}

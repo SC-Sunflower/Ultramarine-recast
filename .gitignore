@@ -120,3 +120,17 @@ runs/
 
 # Datagen
 .cache
+
+# Multi-version workspace outputs
+**/.gradle/
+**/build/
+**/run/
+**/runs/
+**/logs/
+**/libs/porting-lib/
+**/__pycache__/
+*.py[cod]
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# Local validation logs
+/logs/

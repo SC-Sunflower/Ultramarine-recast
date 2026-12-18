@@ -1,0 +1,14 @@
+{
+  "type": "ultramarine:chisel_table",
+  "colors": [
+    "ultramarine:green_dye_powder",
+    "ultramarine:red_dye_powder",
+    "#c:dyes/light_blue"
+  ],
+  "material": "#ultramarine:polished_planks",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:light_blue_su_style_caihua"
+  },
+  "template": "ultramarine:caihua_template"
+}

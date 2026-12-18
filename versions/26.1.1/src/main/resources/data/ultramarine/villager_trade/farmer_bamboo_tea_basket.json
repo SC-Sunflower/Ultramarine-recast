@@ -1,0 +1,15 @@
+{
+  "wants": {
+    "id": "ultramarine:empty_bamboo_tea_basket"
+  },
+  "additional_wants": {
+    "id": "minecraft:emerald",
+    "count": 20
+  },
+  "gives": {
+    "id": "ultramarine:bamboo_tea_basket"
+  },
+  "max_uses": 4,
+  "reputation_discount": 0.05,
+  "xp": 10
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "ultramarine:porcelain_piece",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:porcelain_parts"
+  }
+}

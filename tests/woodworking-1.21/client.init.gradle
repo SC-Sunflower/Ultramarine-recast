@@ -1,0 +1,46 @@
+import java.nio.file.Files
+
+// Run from a 1.21.2–1.21.11 version directory with -I ../../tests/woodworking-1.21/client.init.gradle woodworkingClientTest.
+allprojects {
+    afterEvaluate {
+        def testDir = project.file('../../tests/woodworking-1.21')
+        def classesDir = project.file('build/woodworking-client/classes')
+        tasks.register('compileWoodworkingClientTest', JavaCompile) {
+            dependsOn tasks.named('classes')
+            source fileTree(testDir) { include '*.java' }
+            destinationDirectory = classesDir
+            classpath = sourceSets.main.compileClasspath + sourceSets.main.output
+            options.release = 21
+            options.encoding = 'UTF-8'
+        }
+        tasks.register('woodworkingClientTest', JavaExec) {
+            def distribution = tasks.named('remapJar', AbstractArchiveTask)
+            dependsOn tasks.named('compileWoodworkingClientTest'), tasks.named('configureLaunch'), distribution
+            def mainOutputs = sourceSets.main.output.files
+            classpath = tasks.named('runClient').get().classpath.filter { !mainOutputs.contains(it) }
+            classpath += project.files(classesDir, new File(testDir, 'resources'))
+            def runDir = project.file("build/woodworking-client/run-${UUID.randomUUID()}")
+            workingDir = runDir
+            mainClass = 'net.fabricmc.loader.impl.launch.knot.KnotClient'
+            systemProperty 'fabric.development', 'true'
+            systemProperty 'fabric.remapClasspathFile', project.file('.gradle/loom-cache/remapClasspath.txt').absolutePath
+            args '--username', 'RegressionTest', '--uuid', 'f5a126b72aa74d98a160191333fb7191', '--width', '854', '--height', '480'
+            args '--accessToken', '0', '--version', project.minecraft_version
+            doFirst {
+                def mods = new File(runDir, 'mods')
+                mods.mkdirs()
+                def jar = distribution.get().archiveFile.get().asFile
+                Files.copy(jar.toPath(), new File(mods, jar.name).toPath())
+                logger.lifecycle("Woodworking test loading ${jar.name} from the isolated mods directory")
+                def launch = project.file('.gradle/loom-cache/launch.cfg').readLines('UTF-8')*.trim()
+                args '--assetIndex', launch[launch.indexOf('--assetIndex') + 1], '--assetsDir', launch[launch.indexOf('--assetsDir') + 1]
+                new File(runDir, 'options.txt').text = 'lang:zh_cn\nonboardAccessibility:false\npauseOnLostFocus:false\n'
+            }
+            doLast {
+                if (!new File(runDir, 'woodworking-passed.txt').isFile()) {
+                    throw new GradleException('Woodworking client test did not finish')
+                }
+            }
+        }
+    }
+}
