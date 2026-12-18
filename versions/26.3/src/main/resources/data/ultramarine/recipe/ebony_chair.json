@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "ultramarine:wooden_frame",
+    "S": "minecraft:stick",
+    "W": "ultramarine:polished_ebony_plank"
+  },
+  "pattern": [
+    "FW ",
+    "SFS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ultramarine:ebony_chair"
+  }
+}

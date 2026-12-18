@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:vine",
+    "#c:dyes/red"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ultramarine:small_red_ivy"
+  }
+}

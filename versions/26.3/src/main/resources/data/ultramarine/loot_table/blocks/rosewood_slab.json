@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:rosewood_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "top"
+            }
+          },
+          "name": "ultramarine:rosewood_slab"
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:rosewood_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "bottom"
+            }
+          },
+          "name": "ultramarine:rosewood_slab"
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:rosewood_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "double"
+            }
+          },
+          "modifier": [
+            {
+              "add": false,
+              "count": 2.0,
+              "type": "minecraft:set_count"
+            }
+          ],
+          "name": "ultramarine:rosewood_slab"
+        }
+      ],
+      "name": "rosewood_slab",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/rosewood_slab"
+}

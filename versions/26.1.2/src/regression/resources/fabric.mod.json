@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ultramarine_regression",
+  "version": "1.0.0",
+  "name": "Ultramarine Regression Checks",
+  "environment": "server",
+  "entrypoints": {
+    "server": [
+      "com.voxelutopia.ultramarine.RegressionTestInitializer"
+    ],
+    "fabric-gametest": [
+      "com.voxelutopia.ultramarine.world.block.menu.WoodworkingGameplayTests",
+      "com.voxelutopia.ultramarine.world.block.entity.KilnGameplayTests",
+      "com.voxelutopia.ultramarine.world.block.menu.ChiselTableGameplayTests"
+    ]
+  },
+  "depends": {
+    "ultramarine": "*"
+  }
+}

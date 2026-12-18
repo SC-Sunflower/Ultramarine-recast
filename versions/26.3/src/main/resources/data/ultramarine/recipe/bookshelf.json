@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "minecraft:bookshelf",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:bookshelf"
+  }
+}

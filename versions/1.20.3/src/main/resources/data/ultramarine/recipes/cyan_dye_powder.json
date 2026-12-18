@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dyes/cyan"
+    }
+  ],
+  "result": {
+    "item": "ultramarine:cyan_dye_powder",
+    "count": 4
+  }
+}

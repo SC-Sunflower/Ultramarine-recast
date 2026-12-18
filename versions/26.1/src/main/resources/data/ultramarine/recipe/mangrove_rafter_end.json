@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "#minecraft:mangrove_logs",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:mangrove_rafter_end"
+  }
+}

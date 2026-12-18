@@ -1,0 +1,29 @@
+{
+  "parent": "ultramarine:block/blue_carved_wooden_stairs",
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 8, 16],
+      "faces": {
+        "north": {"uv": [4.25, 0, 8.25, 2], "texture": "#1"},
+        "east": {"uv": [4.25, 2.25, 8.25, 4.25], "texture": "#1"},
+        "south": {"uv": [4.25, 4.5, 8.25, 6.5], "texture": "#1"},
+        "west": {"uv": [4.25, 6.75, 8.25, 8.75], "texture": "#1"},
+        "up": {"uv": [4, 4, 0, 0], "texture": "#1"},
+        "down": {"uv": [4, 4.25, 0, 8.25], "texture": "#1"}
+      }
+    },
+    {
+      "from": [8, 8, 8],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"uv": [0, 8.5, 2, 10.5], "texture": "#1"},
+        "east": {"uv": [8.5, 6.75, 10.5, 8.75], "texture": "#1"},
+        "south": {"uv": [10.5, 0, 12.5, 2], "texture": "#1"},
+        "west": {"uv": [4.25, 9, 6.25, 11], "texture": "#1"},
+        "up": {"uv": [10.5, 4.25, 8.5, 2.25], "texture": "#1"},
+        "down": {"uv": [10.5, 4.5, 8.5, 6.5], "texture": "#1"}
+      }
+    }
+  ]
+}

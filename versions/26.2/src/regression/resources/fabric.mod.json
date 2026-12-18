@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "ultramarine_regression",
+  "version": "1.0.0",
+  "name": "Ultramarine Regression Checks",
+  "environment": "server",
+  "entrypoints": {
+    "server": [
+      "com.voxelutopia.ultramarine.RegressionTestInitializer"
+    ]
+  },
+  "depends": {
+    "ultramarine": "*"
+  }
+}

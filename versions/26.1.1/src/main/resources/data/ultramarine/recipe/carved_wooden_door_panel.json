@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "#minecraft:planks",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:carved_wooden_door_panel"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "ultramarine:chisel_table",
+  "colors": [
+    "#c:dyes/red",
+    "#c:dyes/blue",
+    "#c:dyes/red"
+  ],
+  "material": "#minecraft:logs",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:red_blue_red_fangxin"
+  },
+  "template": "ultramarine:fangxin_template"
+}

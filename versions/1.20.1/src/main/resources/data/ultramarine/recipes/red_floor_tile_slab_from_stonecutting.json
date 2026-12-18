@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "ultramarine:red_floor_tile"
+  },
+  "result": "ultramarine:red_floor_tile_slab",
+  "count": 2
+}

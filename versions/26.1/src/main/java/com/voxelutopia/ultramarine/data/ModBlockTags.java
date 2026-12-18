@@ -1,0 +1,16 @@
+package com.voxelutopia.ultramarine.data;
+
+import com.voxelutopia.ultramarine.Ultramarine;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+
+public class ModBlockTags {
+
+    public static final TagKey<Block> MINEABLE_WITH_SHEARS = modTag("mineable_with_shears");
+
+    private static TagKey<Block> modTag(String path) {
+        return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Ultramarine.MOD_ID, path));
+    }
+}

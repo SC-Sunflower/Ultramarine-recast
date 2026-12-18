@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "ultramarine:bamboo_mat",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:bamboo_mat_stairs"
+  }
+}

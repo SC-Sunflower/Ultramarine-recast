@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:smooth_stone",
+    "#c:dyes/cyan"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ultramarine:cyan_floor_tile"
+  }
+}

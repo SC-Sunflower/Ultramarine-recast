@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "ultramarine:weathered_stone",
+    "#c:dyes/green"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ultramarine:green_weathered_stone"
+  }
+}

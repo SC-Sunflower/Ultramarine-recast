@@ -1,0 +1,13 @@
+{
+  "type": "ultramarine:composite_smelting",
+  "experience": 0.1,
+  "primary_ingredient": {
+    "item": "minecraft:flower_pot"
+  },
+  "result": {
+    "id": "ultramarine:blue_porcelain_flowerpot"
+  },
+  "secondary_ingredient": {
+    "item": "minecraft:blue_dye"
+  }
+}

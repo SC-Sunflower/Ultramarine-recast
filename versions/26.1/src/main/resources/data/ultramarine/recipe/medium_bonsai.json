@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:brick",
+    "D": "minecraft:cyan_dye",
+    "P": "minecraft:flower_pot",
+    "S": "#minecraft:saplings"
+  },
+  "pattern": [
+    " S ",
+    "DPD",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ultramarine:medium_bonsai"
+  }
+}

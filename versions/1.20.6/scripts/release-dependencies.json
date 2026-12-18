@@ -1,0 +1,54 @@
+{
+  "minecraft": {
+    "version": "1.20.6",
+    "java_major": 21,
+    "resource_pack_format": 32,
+    "data_pack_format": 41,
+    "official_release_notes": "https://www.minecraft.net/en-us/article/minecraft-java-edition-1-20-6",
+    "official_java_and_pack_release_notes": "https://www.minecraft.net/en-us/article/minecraft-java-edition-1-20-5"
+  },
+  "java": {
+    "toolchain": 21,
+    "release": 21
+  },
+  "fabric_loader": {
+    "version": "0.20.1",
+    "stable": true,
+    "minecraft_version": "1.20.6",
+    "metadata_url": "https://meta.fabricmc.net/v2/versions/loader/1.20.6/0.20.1"
+  },
+  "fabric_api": {
+    "version": "0.100.8+1.20.6",
+    "maven_coordinate": "net.fabricmc.fabric-api:fabric-api:0.100.8+1.20.6",
+    "maven_url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.100.8+1.20.6/"
+  },
+  "loom": {
+    "plugin_id": "dev.architectury.loom",
+    "version": "1.14.473"
+  },
+  "gradle": {
+    "version": "9.4.1",
+    "distribution_sha256": "2ab2958f2a1e51120c326cad6f385153bb11ee93b3c216c5fccebfdfbb7ec6cb"
+  },
+  "optional_compile_only_integrations": {
+    "rei_api": {
+      "version": "15.0.787",
+      "gradle_coordinate": "me.shedaniel:RoughlyEnoughItems-api-fabric:15.0.787",
+      "minecraft_versions": ["1.20.5", "1.20.6"],
+      "modrinth_version_url": "https://api.modrinth.com/v2/version/l2ItDLQ9"
+    },
+    "jade": {
+      "version": "14.2.4+fabric",
+      "gradle_coordinate": "maven.modrinth:jade:14.2.4+fabric",
+      "minecraft_versions": ["1.20.6"],
+      "loaders": ["fabric", "quilt"],
+      "modrinth_version_url": "https://api.modrinth.com/v2/version/H9wg0p1c"
+    }
+  },
+  "included_runtime_libraries": {
+    "mixinextras_fabric": {
+      "version": "0.4.1",
+      "license_file": "licenses/MIXINEXTRAS-LICENSE.txt"
+    }
+  }
+}

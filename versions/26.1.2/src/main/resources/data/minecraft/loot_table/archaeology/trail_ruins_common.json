@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        { "type": "minecraft:loot_table", "value": "ultramarine:archaeology/vanilla_trail_ruins_common", "weight": 80 },
+        { "type": "minecraft:loot_table", "value": "ultramarine:archaeology/trail_ruins_common", "weight": 20 }
+      ]
+    }
+  ],
+  "random_sequence": "minecraft:archaeology/trail_ruins_common"
+}

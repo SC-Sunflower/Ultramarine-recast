@@ -1,0 +1,67 @@
+package com.voxelutopia.ultramarine.world.block.entity;
+
+import com.voxelutopia.ultramarine.data.registry.BlockRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.pathfinder.PathComputationType;
+import static com.voxelutopia.ultramarine.Assertions.require;
+
+public final class BottleGourdRegressionChecks {
+    private BottleGourdRegressionChecks() {
+    }
+
+    public static int run() {
+        int pathChecks = 0;
+        for (var gourdState : BlockRegistry.BOTTLE_GOURD.get().getStateDefinition().getPossibleStates()) {
+            for (var pathType : PathComputationType.values()) {
+                require(!gourdState.isPathfindable(pathType), "gourd collision must be avoided by pathfinding");
+                pathChecks++;
+            }
+        }
+        var state = BlockRegistry.BOTTLE_GOURD.get().defaultBlockState();
+        BottleGourdBlockEntity missingPotion = new BottleGourdBlockEntity(BlockPos.ZERO, state);
+        missingPotion.addCharge();
+        missingPotion.setPotion(null);
+        require(!missingPotion.hasCharges(), "missing potion data is treated as an empty gourd");
+
+        BottleGourdBlockEntity gourd = new BottleGourdBlockEntity(BlockPos.ZERO, state);
+        gourd.setPotion(Potions.WATER.value());
+        for (int i = 0; i < 5; i++) gourd.addCharge();
+        require(gourd.canAddCharge(Potions.LEAPING.value()), "water does not prevent adding a potion");
+        gourd.setPotion(Potions.LEAPING.value());
+        gourd.addCharge();
+        require(gourd.getCharges() == 1, "water charges do not become extra potion doses");
+
+        BottleGourdBlockEntity fullWaterGourd = new BottleGourdBlockEntity(BlockPos.ZERO, state);
+        fullWaterGourd.setPotion(Potions.WATER.value());
+        for (int i = 0; i < BottleGourdBlockEntity.MAX_CHARGE; i++) fullWaterGourd.addCharge();
+        require(fullWaterGourd.getCharges() == BottleGourdBlockEntity.MAX_CHARGE,
+                "a water-filled gourd reaches its maximum charge");
+        require(!fullWaterGourd.canAddCharge(Potions.WATER.value()),
+                "a full water-filled gourd rejects another water potion");
+        require(!fullWaterGourd.canAddCharge(Potions.LEAPING.value()),
+                "a full water-filled gourd rejects switching to another potion");
+
+        require(fullWaterGourd.hasCharges(), "a full water gourd can be drunk");
+        fullWaterGourd.shrinkCharge();
+        require(fullWaterGourd.getCharges() == BottleGourdBlockEntity.MAX_CHARGE - 1
+                && fullWaterGourd.canAddCharge(Potions.LEAPING.value()), "drinking water opens space for a potion");
+        require(!gourd.canAddCharge(Potions.WATER.value()), "water cannot replace a stored potion");
+
+        BottleGourdBlockEntity fullPotionGourd = new BottleGourdBlockEntity(BlockPos.ZERO, state);
+        fullPotionGourd.setPotion(Potions.LEAPING.value());
+        for (int i = 0; i < BottleGourdBlockEntity.MAX_CHARGE; i++) fullPotionGourd.addCharge();
+        require(!fullPotionGourd.canAddCharge(Potions.LEAPING.value()),
+                "a full gourd rejects another dose of the same potion");
+        fullPotionGourd.addCharge();
+        require(fullPotionGourd.getCharges() == BottleGourdBlockEntity.MAX_CHARGE,
+                "adding beyond the maximum does not increase stored charges");
+        BottleGourdBlockEntity clientGourd = new BottleGourdBlockEntity(BlockPos.ZERO, state);
+        clientGourd.loadAdditional(fullWaterGourd.getUpdateTag(RegistryAccess.EMPTY), RegistryAccess.EMPTY);
+        require(clientGourd.getCharges() == fullWaterGourd.getCharges() && clientGourd.hasCharges()
+                && clientGourd.getPotion().equals(Potions.WATER.value()), "clients see drinkable water after a charge is used");
+        return 12 + pathChecks;
+    }
+
+}

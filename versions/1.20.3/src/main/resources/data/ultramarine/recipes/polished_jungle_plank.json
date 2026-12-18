@@ -1,0 +1,10 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": {
+    "item": "minecraft:jungle_planks"
+  },
+  "result": {
+    "item": "ultramarine:polished_jungle_plank",
+    "count": 2
+  }
+}

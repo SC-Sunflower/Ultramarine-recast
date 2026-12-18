@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "#minecraft:birch_logs",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:birch_rafter_end"
+  }
+}

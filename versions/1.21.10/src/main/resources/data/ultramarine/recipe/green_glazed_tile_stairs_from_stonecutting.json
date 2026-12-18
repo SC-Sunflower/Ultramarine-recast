@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "ultramarine:green_glazed_tiles",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:green_glazed_tile_stairs"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ultramarine:wooden_railing",
+    "#c:dyes/red"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ultramarine:red_wooden_railing_edge"
+  }
+}

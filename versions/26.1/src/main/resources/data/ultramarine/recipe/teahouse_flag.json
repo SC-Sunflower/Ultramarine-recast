@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "#minecraft:banners",
+    "F": "#minecraft:wooden_fences",
+    "P": "ultramarine:wooden_parts"
+  },
+  "pattern": [
+    "PFP",
+    " B ",
+    " F "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ultramarine:teahouse_flag"
+  }
+}

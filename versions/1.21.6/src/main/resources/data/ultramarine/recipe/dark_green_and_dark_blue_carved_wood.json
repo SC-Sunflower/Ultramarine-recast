@@ -1,0 +1,14 @@
+{
+  "type": "ultramarine:chisel_table",
+  "colors": [
+    "#c:dyes/green",
+    "ultramarine:lime_dye_powder",
+    "#c:dyes/blue"
+  ],
+  "material": "#minecraft:logs",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:dark_green_and_dark_blue_carved_wood"
+  },
+  "template": "ultramarine:carved_wood_template"
+}

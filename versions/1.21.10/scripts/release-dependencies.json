@@ -1,0 +1,48 @@
+{
+  "minecraft": {
+    "version": "1.21.10",
+    "releaseTime": "2025-10-07T17:17:23+08:00",
+    "javaMajorVersion": 21,
+    "versionManifest": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+    "versionMetadata": "https://piston-meta.mojang.com/v1/packages/e64d5f0e02f5b6d6a7a5eefc11419d33ca120ad9/1.21.10.json",
+    "releaseNotes": "https://www.minecraft.net/ja-jp/article/minecraft-java-edition-1-21-10",
+    "clientArtifact": "https://piston-data.mojang.com/v1/objects/d3bdf582a7fa723ce199f3665588dcfe6bf9aca8/client.jar",
+    "clientSha1": "d3bdf582a7fa723ce199f3665588dcfe6bf9aca8",
+    "serverMappingsSha1": "c5440743411a6fd7490fa18a4b6c5d8edf36d88b",
+    "resourcePackFormat": 69,
+    "dataPackFormat": 88
+  },
+  "fabricLoader": {
+    "version": "0.20.1",
+    "metadata": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/maven-metadata.xml"
+  },
+  "fabricApi": {
+    "version": "0.138.4+1.21.10",
+    "coordinate": "net.fabricmc.fabric-api:fabric-api:0.138.4+1.21.10",
+    "metadata": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml"
+  },
+  "loom": {
+    "version": "1.14.10",
+    "pluginId": "fabric-loom",
+    "metadata": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml"
+  },
+  "gradle": {
+    "version": "9.4.1",
+    "distributionSha256": "2ab2958f2a1e51120c326cad6f385153bb11ee93b3c216c5fccebfdfbb7ec6cb",
+    "metadata": "https://services.gradle.org/distributions/gradle-9.4.1-bin.zip.sha256"
+  },
+  "rei": {
+    "version": "21.9.813+fabric",
+    "mavenArtifactVersion": "21.9.813",
+    "mavenCoordinate": "me.shedaniel:RoughlyEnoughItems-api-fabric:21.9.813",
+    "type": "stable optional compile-only API",
+    "modrinthProject": "rei",
+    "modrinthVersion": "https://modrinth.com/mod/rei/version/21.9.813+fabric"
+  },
+  "jade": {
+    "version": "20.0.5+fabric",
+    "type": "stable optional compile-only API",
+    "modrinthProject": "jade",
+    "modrinthVersion": "https://modrinth.com/mod/jade/version/20.0.5+fabric"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "#minecraft:planks",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:large_wooden_gualuo"
+  }
+}

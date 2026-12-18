@@ -1,0 +1,12 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 10
+  },
+  "gives": {
+    "id": "ultramarine:jade"
+  },
+  "max_uses": 6,
+  "reputation_discount": 0.05,
+  "xp": 20
+}

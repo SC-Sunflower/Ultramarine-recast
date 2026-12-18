@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "condition": {
+        "chance": 0.8,
+        "type": "minecraft:random_chance"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:fur"
+        }
+      ],
+      "modifier": [
+        {
+          "add": false,
+          "count": 1.0,
+          "type": "minecraft:set_count"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "ultramarine:entities/rabbit"
+}
