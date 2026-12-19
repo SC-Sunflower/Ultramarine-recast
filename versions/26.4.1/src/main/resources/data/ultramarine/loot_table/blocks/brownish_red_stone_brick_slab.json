@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:brownish_red_stone_brick_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "top"
+            }
+          },
+          "name": "ultramarine:brownish_red_stone_brick_slab"
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:brownish_red_stone_brick_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "bottom"
+            }
+          },
+          "name": "ultramarine:brownish_red_stone_brick_slab"
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:brownish_red_stone_brick_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "double"
+            }
+          },
+          "modifier": [
+            {
+              "add": false,
+              "count": 2.0,
+              "type": "minecraft:set_count"
+            }
+          ],
+          "name": "ultramarine:brownish_red_stone_brick_slab"
+        }
+      ],
+      "name": "brownish_red_stone_brick_slab",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/brownish_red_stone_brick_slab"
+}

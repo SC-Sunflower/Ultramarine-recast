@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:yellow_roof_ridge_upper_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "top"
+            }
+          },
+          "name": "ultramarine:yellow_roof_ridge_upper_slab"
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:yellow_roof_ridge_upper_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "bottom"
+            }
+          },
+          "name": "ultramarine:yellow_roof_ridge_upper_slab"
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:yellow_roof_ridge_upper_slab",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "double"
+            }
+          },
+          "modifier": [
+            {
+              "add": false,
+              "count": 2.0,
+              "type": "minecraft:set_count"
+            }
+          ],
+          "name": "ultramarine:yellow_roof_ridge_upper_slab"
+        }
+      ],
+      "name": "yellow_roof_ridge_upper_slab",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/yellow_roof_ridge_upper_slab"
+}

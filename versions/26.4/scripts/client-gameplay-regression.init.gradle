@@ -1,0 +1,47 @@
+allprojects {
+    afterEvaluate {
+        def fixtureResources = file('build/client-gameplay-regression-resources')
+        def fixtureClasses = file('build/client-gameplay-regression-classes')
+        tasks.register('compileClientGameplayRegression', JavaCompile) {
+            dependsOn tasks.named('classes')
+            source fileTree('src/clientRegression/java') { include '**/*.java' }
+            destinationDirectory = fixtureClasses
+            classpath = sourceSets.main.compileClasspath + sourceSets.main.output
+            options.release = 25
+            options.encoding = 'UTF-8'
+        }
+        tasks.register('clientGameplayRegressionTest', JavaExec) {
+            dependsOn tasks.named('compileClientGameplayRegression'), tasks.named('configureLaunch'), tasks.named('downloadAssets'), tasks.named('jar')
+            def launch = tasks.named('runClient').get()
+            def mainOutputs = sourceSets.main.output.files
+            classpath = launch.classpath.filter { !mainOutputs.contains(it) }
+            classpath += files(fixtureResources, fixtureClasses, tasks.named('jar').get().archiveFile)
+            def extraMods = providers.gradleProperty('regressionExtraMods').orNull
+            if (extraMods != null) {
+                classpath += files(extraMods.split(java.io.File.pathSeparator))
+            }
+            mainClass = 'net.fabricmc.loader.impl.launch.knot.KnotClient'
+            workingDir = file('build/client-gameplay-regression-run')
+            systemProperty 'fabric.development', 'true'
+            systemProperty 'fabric.client.gametest', 'true'
+            systemProperty 'fabric.client.gametest.modid', 'ultramarine_client_regression'
+            args '--assetIndex', '26.4-36', '--assetsDir', new File(gradle.gradleUserHomeDir, 'caches/fabric-loom/assets').absolutePath,
+                    '--username', 'RegressionTest', '--uuid', 'f5a126b72aa74d98a160191333fb7191',
+                    '--accessToken', '0', '--version', '26.4', '--width', '854', '--height', '480'
+            doFirst {
+                workingDir.mkdirs()
+                new File(workingDir, 'client-gameplay-regression-success.txt').delete()
+                fixtureResources.mkdirs()
+                new File(fixtureResources, 'fabric.mod.json').text = groovy.json.JsonOutput.toJson([
+                        schemaVersion: 1, id: 'ultramarine_client_regression', version: '1.0.0', environment: 'client',
+                        entrypoints: ['fabric-client-gametest': ['com.voxelutopia.ultramarine.regression.ClientGameplayRegressionTest']],
+                        depends: [ultramarine: '*']])
+            }
+            doLast {
+                if (!new File(workingDir, 'client-gameplay-regression-success.txt').isFile()) {
+                    throw new GradleException('Client gameplay regression did not complete')
+                }
+            }
+        }
+    }
+}

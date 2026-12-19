@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "#minecraft:jungle_logs",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:jungle_rafter_end"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "#minecraft:warped_stems",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:warped_bracket"
+  }
+}

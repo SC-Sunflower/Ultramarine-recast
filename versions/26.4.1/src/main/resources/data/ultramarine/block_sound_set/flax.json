@@ -1,0 +1,9 @@
+{
+  "break_sound": "ultramarine:sack_break",
+  "fall_sound": "minecraft:block.wool.fall",
+  "hit_sound": "minecraft:block.wool.hit",
+  "pitch": 1.2,
+  "place_sound": "ultramarine:sack_place",
+  "step_sound": "minecraft:block.wool.step",
+  "volume": 0.35
+}

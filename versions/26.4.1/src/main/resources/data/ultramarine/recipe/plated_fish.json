@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ultramarine:polished_oak_plank",
+    "#minecraft:fishes",
+    "#minecraft:fishes",
+    "#minecraft:fishes"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ultramarine:plated_fish"
+  }
+}

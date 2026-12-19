@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:red_carved_architrave",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "top"
+            }
+          },
+          "name": "ultramarine:red_carved_architrave"
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:red_carved_architrave",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "bottom"
+            }
+          },
+          "name": "ultramarine:red_carved_architrave"
+        },
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "blocks": "ultramarine:red_carved_architrave",
+            "type": "minecraft:match_block",
+            "state": {
+              "type": "double"
+            }
+          },
+          "modifier": [
+            {
+              "add": false,
+              "count": 2.0,
+              "type": "minecraft:set_count"
+            }
+          ],
+          "name": "ultramarine:red_carved_architrave"
+        }
+      ],
+      "name": "red_carved_architrave",
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "ultramarine:blocks/red_carved_architrave"
+}

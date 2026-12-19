@@ -1,0 +1,8 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": "#minecraft:acacia_logs",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:acacia_rafter"
+  }
+}

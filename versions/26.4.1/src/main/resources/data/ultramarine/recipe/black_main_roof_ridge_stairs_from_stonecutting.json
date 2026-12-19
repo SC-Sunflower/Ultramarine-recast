@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "ultramarine:black_main_roof_ridge_connection",
+  "result": {
+    "count": 1,
+    "id": "ultramarine:black_main_roof_ridge_stairs"
+  }
+}
