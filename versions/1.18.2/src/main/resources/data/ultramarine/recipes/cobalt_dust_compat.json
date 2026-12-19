@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:stonecutting",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:item_tags_populated",
+      "values": [
+        "c:ingots/cobalt"
+      ]
+    }
+  ],
+  "ingredient": {
+    "tag": "c:ingots/cobalt"
+  },
+  "result": "ultramarine:cobalt_dust",
+  "count": 1
+}

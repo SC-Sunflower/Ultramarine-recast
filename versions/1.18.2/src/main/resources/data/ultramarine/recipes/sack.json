@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "ultramarine:silk"
+    },
+    "T": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    " T ",
+    "SSS"
+  ],
+  "result": {
+    "item": "ultramarine:sack"
+  }
+}

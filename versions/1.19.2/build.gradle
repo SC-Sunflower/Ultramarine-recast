@@ -1,0 +1,124 @@
+plugins {
+    id 'dev.architectury.loom' version '1.14.473'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = "${project.archives_base_name}-fabric-${project.minecraft_version}"
+}
+
+repositories {
+    mavenCentral()
+    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+    maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me/' }
+}
+
+sourceSets {
+    // Vanilla owns the dyed candle and its unlock. Grease makes an undyed candle.
+    main.resources.exclude 'data/minecraft/recipes/white_candle.json',
+            'data/minecraft/advancements/recipes/decorations/white_candle.json'
+
+    regression {
+        compileClasspath += sourceSets.main.output + configurations.compileClasspath
+        runtimeClasspath += sourceSets.main.output + configurations.runtimeClasspath
+    }
+}
+
+loom {
+    silentMojangMappingsLicense()
+    accessWidenerPath = file('src/main/resources/ultramarine.accesswidener')
+    mixin {
+        useLegacyMixinAp = true
+        defaultRefmapName = 'ultramarine.refmap.json'
+    }
+    runs {
+        regression {
+            server()
+            source sourceSets.regression
+            runDir 'build/regression-run'
+            ideConfigGenerated false
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+
+    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    modImplementation 'io.github.llamalad7:mixinextras-fabric:0.4.1'
+    include 'io.github.llamalad7:mixinextras-fabric:0.4.1'
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}"
+    modCompileOnly "maven.modrinth:jade:${project.jade_version}"
+
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    def replaceProperties = [
+        minecraft_version: project.minecraft_version,
+        mod_id: project.mod_id,
+        mod_name: project.mod_name,
+        mod_license: project.mod_license,
+        mod_version: project.mod_version,
+        mod_authors: project.mod_authors,
+        mod_description: project.mod_description,
+        mod_display_url: project.mod_display_url,
+        mod_issue_tracker: project.mod_issue_tracker,
+        fabric_api_version: project.fabric_api_version
+    ]
+    inputs.properties replaceProperties
+    filesMatching('fabric.mod.json') {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = project.java_version.toInteger()
+    options.compilerArgs += ['-Xlint:unchecked']
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(project.java_toolchain.toInteger())
+    withSourcesJar()
+}
+
+tasks.named('sourcesJar', Jar) {
+    exclude 'fabric.mod.json'
+}
+
+tasks.withType(Jar).matching { it.name in ['jar', 'sourcesJar'] }.configureEach {
+    from(project.files('LICENSE', 'LICENSE-UPSTREAM', 'NOTICE.md', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md'))
+    from('licenses/MIXINEXTRAS-LICENSE.txt') { into 'licenses' }
+}
+
+tasks.register('regressionTest') {
+    group = 'verification'
+    description = 'Runs production-method regression checks for the Fabric port.'
+    dependsOn tasks.named('runRegression')
+}
+
+tasks.named('runRegression') {
+    dependsOn regressionClasses
+    def successMarker = layout.buildDirectory.file('regression-run/regression-success.txt')
+    doFirst {
+        successMarker.get().asFile.delete()
+    }
+    doLast {
+        if (!successMarker.get().asFile.isFile()) {
+            throw new GradleException('Regression checks did not finish; inspect the Minecraft startup log.')
+        }
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "ultramarine:dark_cyan_floor_tile"
+    },
+    "D": {
+      "tag": "c:dyes/blue"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BDB",
+    "BBB"
+  ],
+  "result": {
+    "item": "ultramarine:blue_and_black_tile",
+    "count": 8
+  }
+}

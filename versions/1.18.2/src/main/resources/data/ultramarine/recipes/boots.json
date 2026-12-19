@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:leather_boots"
+    },
+    "D": {
+      "item": "ultramarine:black_dye_powder"
+    },
+    "S": {
+      "tag": "ultramarine:silk"
+    }
+  },
+  "pattern": [
+    "D D",
+    "SBS",
+    "SSS"
+  ],
+  "result": {
+    "item": "ultramarine:boots"
+  }
+}

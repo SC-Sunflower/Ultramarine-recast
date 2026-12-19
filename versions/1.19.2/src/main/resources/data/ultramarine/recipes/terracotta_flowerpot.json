@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "P": {
+      "item": "minecraft:flower_pot"
+    },
+    "T": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "pattern": [
+    "T T",
+    "TPT"
+  ],
+  "result": {
+    "item": "ultramarine:terracotta_flowerpot"
+  }
+}

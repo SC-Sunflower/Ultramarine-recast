@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": {
+      "tag": "minecraft:wooden_fences"
+    }
+  },
+  "pattern": [
+    "F F",
+    "F F",
+    "F F"
+  ],
+  "result": {
+    "item": "ultramarine:wooden_poles"
+  }
+}

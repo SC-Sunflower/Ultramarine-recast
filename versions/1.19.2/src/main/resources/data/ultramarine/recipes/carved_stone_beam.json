@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "item": "ultramarine:carved_stone_panel"
+    }
+  },
+  "pattern": [
+    "CCC"
+  ],
+  "result": {
+    "item": "ultramarine:carved_stone_beam"
+  }
+}

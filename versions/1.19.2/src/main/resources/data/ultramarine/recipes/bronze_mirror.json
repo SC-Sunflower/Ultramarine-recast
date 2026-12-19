@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "I": {
+      "tag": "c:ingots/bronze"
+    },
+    "P": {
+      "item": "ultramarine:bronze_parts"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "CIC"
+  ],
+  "result": {
+    "item": "ultramarine:bronze_mirror"
+  }
+}

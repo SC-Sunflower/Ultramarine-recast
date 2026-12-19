@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "R": {
+      "item": "ultramarine:yellow_roof_ridge_connection"
+    },
+    "T": {
+      "item": "ultramarine:yellow_roof_tile"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "RRR"
+  ],
+  "result": {
+    "item": "ultramarine:yellow_main_roof_ridge_connection",
+    "count": 3
+  }
+}

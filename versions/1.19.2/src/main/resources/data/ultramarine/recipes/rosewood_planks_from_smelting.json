@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "minecraft:mangrove_planks"
+  },
+  "result": "ultramarine:rosewood_planks"
+}

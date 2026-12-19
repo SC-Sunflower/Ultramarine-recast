@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:bamboo"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "R": {
+      "item": "minecraft:red_dye"
+    },
+    "X": {
+      "tag": "ultramarine:xuan_paper"
+    }
+  },
+  "pattern": [
+    "BRB",
+    "PXP",
+    "BPB"
+  ],
+  "result": {
+    "item": "ultramarine:empty_bamboo_tea_basket"
+  }
+}

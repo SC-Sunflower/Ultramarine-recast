@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "tag": "minecraft:candles"
+    },
+    "D": {
+      "item": "minecraft:white_dye"
+    },
+    "F": {
+      "item": "ultramarine:wooden_frame"
+    },
+    "X": {
+      "tag": "ultramarine:xuan_paper"
+    }
+  },
+  "pattern": [
+    "XDX",
+    "XCX",
+    " F "
+  ],
+  "result": {
+    "item": "ultramarine:white_sky_lantern"
+  }
+}

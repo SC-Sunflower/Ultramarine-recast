@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    },
+    "D": {
+      "item": "ultramarine:blue_dye_powder"
+    }
+  },
+  "pattern": [
+    "BD",
+    "BD",
+    "BD"
+  ],
+  "result": {
+    "item": "ultramarine:book_stack"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": {
+      "tag": "c:ingots/bronze"
+    },
+    "P": {
+      "item": "ultramarine:bronze_parts"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "III"
+  ],
+  "result": {
+    "item": "ultramarine:bronze_censer"
+  }
+}

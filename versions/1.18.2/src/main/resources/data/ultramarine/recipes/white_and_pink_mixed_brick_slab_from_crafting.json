@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "ultramarine:white_and_pink_mixed_bricks"
+    }
+  },
+  "pattern": [
+    "BBB"
+  ],
+  "result": {
+    "item": "ultramarine:white_and_pink_mixed_brick_slab",
+    "count": 6
+  }
+}

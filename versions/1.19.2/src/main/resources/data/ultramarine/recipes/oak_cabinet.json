@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "F": {
+      "item": "ultramarine:wooden_frame"
+    },
+    "W": {
+      "item": "ultramarine:polished_oak_plank"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "WCW",
+    "WFW"
+  ],
+  "result": {
+    "item": "ultramarine:oak_cabinet"
+  }
+}

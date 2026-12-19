@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": {
+      "tag": "ultramarine:silk"
+    },
+    "W": {
+      "item": "minecraft:yellow_wool"
+    }
+  },
+  "pattern": [
+    "WS",
+    "WS"
+  ],
+  "result": {
+    "item": "ultramarine:back_cushion"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "item": "ultramarine:blue_fangxin_pattern"
+    },
+    "E": {
+      "item": "ultramarine:blue_fangxin_pattern_edge"
+    },
+    "G": {
+      "item": "ultramarine:gold_dye_powder"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "ECE"
+  ],
+  "result": {
+    "item": "ultramarine:golden_dragon_fangxin_pattern"
+  }
+}

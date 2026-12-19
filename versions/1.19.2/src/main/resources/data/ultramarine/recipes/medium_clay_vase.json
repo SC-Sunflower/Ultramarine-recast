@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "O": {
+      "item": "minecraft:clay"
+    },
+    "o": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "pattern": [
+    "o",
+    "O"
+  ],
+  "result": {
+    "item": "ultramarine:medium_clay_vase"
+  }
+}

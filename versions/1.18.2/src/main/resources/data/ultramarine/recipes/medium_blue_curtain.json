@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "item": "ultramarine:small_blue_curtain"
+    }
+  },
+  "pattern": [
+    "CC"
+  ],
+  "result": {
+    "item": "ultramarine:medium_blue_curtain"
+  }
+}

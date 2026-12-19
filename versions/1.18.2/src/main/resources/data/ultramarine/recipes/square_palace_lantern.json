@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "tag": "minecraft:candles"
+    },
+    "F": {
+      "item": "ultramarine:wooden_frame"
+    }
+  },
+  "pattern": [
+    " F ",
+    "FCF",
+    " F "
+  ],
+  "result": {
+    "item": "ultramarine:square_palace_lantern"
+  }
+}

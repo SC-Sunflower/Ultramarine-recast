@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "item": "minecraft:white_candle"
+    },
+    "P": {
+      "item": "ultramarine:jade_parts"
+    }
+  },
+  "pattern": [
+    "C",
+    "P"
+  ],
+  "result": {
+    "item": "ultramarine:jade_candlestick"
+  }
+}

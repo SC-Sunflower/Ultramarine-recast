@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:red_carved_carpet"
+        }
+      ],
+      "name": "red_carved_carpet",
+      "rolls": 1.0
+    }
+  ]
+}

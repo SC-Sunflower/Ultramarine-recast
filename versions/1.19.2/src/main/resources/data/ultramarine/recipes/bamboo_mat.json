@@ -1,0 +1,7 @@
+{
+  "type": "ultramarine:woodworking",
+  "ingredient": {
+    "item": "minecraft:bamboo"
+  },
+  "result": "ultramarine:bamboo_mat"
+}

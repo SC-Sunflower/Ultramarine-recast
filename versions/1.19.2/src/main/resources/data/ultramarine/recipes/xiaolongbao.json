@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "ultramarine:bamboo_mat_slab"
+    },
+    {
+      "tag": "ultramarine:baozi"
+    },
+    {
+      "tag": "ultramarine:baozi"
+    },
+    {
+      "tag": "ultramarine:baozi"
+    },
+    {
+      "tag": "ultramarine:baozi"
+    },
+    {
+      "tag": "ultramarine:baozi"
+    },
+    {
+      "tag": "ultramarine:baozi"
+    },
+    {
+      "tag": "ultramarine:baozi"
+    },
+    {
+      "tag": "ultramarine:baozi"
+    }
+  ],
+  "result": {
+    "item": "ultramarine:xiaolongbao"
+  }
+}

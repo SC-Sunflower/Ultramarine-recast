@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:knife_rest"
+        }
+      ],
+      "name": "knife_rest",
+      "rolls": 1.0
+    }
+  ]
+}

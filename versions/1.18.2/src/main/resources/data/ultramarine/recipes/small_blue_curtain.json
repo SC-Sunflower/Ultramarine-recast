@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": {
+      "item": "ultramarine:blue_dye_powder"
+    },
+    "S": {
+      "tag": "ultramarine:silk"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "DDD"
+  ],
+  "result": {
+    "item": "ultramarine:small_blue_curtain",
+    "count": 2
+  }
+}

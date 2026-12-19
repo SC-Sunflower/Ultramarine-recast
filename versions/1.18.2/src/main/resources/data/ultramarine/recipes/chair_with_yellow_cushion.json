@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "item": "ultramarine:yellow_cushion"
+    },
+    "F": {
+      "item": "ultramarine:wooden_frame"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "FC ",
+    "SFS"
+  ],
+  "result": {
+    "item": "ultramarine:chair_with_yellow_cushion"
+  }
+}

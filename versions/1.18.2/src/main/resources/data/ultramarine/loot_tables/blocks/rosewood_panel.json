@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultramarine:rosewood_panel"
+        }
+      ],
+      "name": "rosewood_panel",
+      "rolls": 1.0
+    }
+  ]
+}
