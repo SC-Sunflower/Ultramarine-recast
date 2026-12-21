@@ -94,6 +94,10 @@ java {
     withSourcesJar()
 }
 
+tasks.named('sourcesJar', Jar) {
+    exclude 'fabric.mod.json'
+}
+
 tasks.withType(Jar).matching { it.name in ['jar', 'sourcesJar'] }.configureEach {
     from(project.files('LICENSE', 'LICENSE-UPSTREAM', 'NOTICE.md', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md'))
     from('licenses/MIXINEXTRAS-LICENSE.txt') { into 'licenses' }

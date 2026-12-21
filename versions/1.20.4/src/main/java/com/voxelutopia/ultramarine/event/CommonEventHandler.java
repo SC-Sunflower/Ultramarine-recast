@@ -10,8 +10,12 @@ import com.voxelutopia.ultramarine.world.block.DecorativeBlock;
 import com.voxelutopia.ultramarine.world.entity.TravellingMerchant;
 import com.voxelutopia.ultramarine.world.saveddata.TravellingMerchantSpawnData;
 import com.voxelutopia.ultramarine.world.worldgen.ModBiomeModifiers;
+import com.voxelutopia.ultramarine.world.block.menu.ChiselTableMenu;
+import com.voxelutopia.ultramarine.world.block.menu.WoodworkingWorkbenchMenu;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
@@ -32,6 +36,13 @@ public final class CommonEventHandler {
     }
 
     public static void init() {
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
+            if (success) {
+                for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                    refreshMenuRecipes(player.containerMenu);
+                }
+            }
+        });
         ModCommonEventHandler.init();
         VillagerTradingsRegister.register();
         ModLootModifiers.register();
@@ -42,6 +53,16 @@ public final class CommonEventHandler {
                         ? speed * 4.0F : speed);
         registerTravellingMerchantSpawn();
     }
+
+    public static void refreshMenuRecipes(AbstractContainerMenu menu) {
+        if (menu instanceof ChiselTableMenu chisel) {
+            chisel.createResult();
+            chisel.broadcastChanges();
+        } else if (menu instanceof WoodworkingWorkbenchMenu woodworking) {
+            woodworking.refreshRecipesAfterReload();
+        }
+    }
+
     public static BlockState assembledChiselTableState(BlockState placedState, BlockState supportState) {
         if (!placedState.is(BlockRegistry.BRUSH_AND_INKSTONE.get()) || !supportState.is(BlockRegistry.PORCELAIN_INLAID_TABLE.get())) return null;
         return BlockRegistry.CHISEL_TABLE.get().defaultBlockState().setValue(DecorativeBlock.FACING, placedState.getValue(DecorativeBlock.FACING));

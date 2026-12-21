@@ -11,7 +11,7 @@ from typing import Any
 
 
 EXPECTED_MOD_ID = "ultramarine"
-EXPECTED_MOD_VERSION = "0.7.0.2fixed"
+EXPECTED_MOD_VERSION = "0.7.0.3"
 EXPECTED_MINECRAFT_VERSION = "1.20.1"
 EXPECTED_PACK_FORMAT = 15
 OPTIONAL_INTEGRATIONS = {"jade", "jei", "rei", "roughlyenoughitems"}

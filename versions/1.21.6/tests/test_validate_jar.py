@@ -16,7 +16,7 @@ SPEC.loader.exec_module(validator)
 class ValidateJarTests(unittest.TestCase):
     def create_jar(self, path, metadata=None, extra_entries=None):
         metadata = metadata or {
-            "id": "ultramarine", "version": "0.7.0.2fixed", "license": "BSD-3-Clause AND CC-BY-NC-4.0",
+            "id": "ultramarine", "version": "0.7.0.3", "license": "BSD-3-Clause AND CC-BY-NC-4.0",
             "depends": {"minecraft": "1.21.6", "java": ">=21", "fabricloader": ">=0.20.1"},
             "suggests": {"roughlyenoughitems": "*", "jade": "*"},
             "mixins": ["ultramarine.mixins.json"]
@@ -42,7 +42,7 @@ class ValidateJarTests(unittest.TestCase):
     def test_rejects_required_or_bundled_optional_integrations(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "mod.jar"
-            metadata = {"id": "ultramarine", "version": "0.7.0.2fixed", "license": "BSD-3-Clause AND CC-BY-NC-4.0",
+            metadata = {"id": "ultramarine", "version": "0.7.0.3", "license": "BSD-3-Clause AND CC-BY-NC-4.0",
                         "depends": {"minecraft": "1.21.6", "java": ">=21", "roughlyenoughitems": "*"},
                         "suggests": {"jade": "*"}}
             self.create_jar(path, metadata, {"me/shedaniel/rei/api/RecipeDisplay.class": b"class"})
@@ -63,7 +63,7 @@ class ValidateJarTests(unittest.TestCase):
                         target.writestr(item, source.read(item.filename))
             issues = validator.validate(path2)
             self.assertTrue(any("1.21.6" in issue for issue in issues))
-            self.assertTrue(any("0.7.0.2fixed" in issue for issue in issues))
+            self.assertTrue(any("0.7.0.3" in issue for issue in issues))
             self.assertTrue(any("NOTICE.md" in issue for issue in issues))
 
     def test_rejects_optional_integration_nested_in_jar_in_jar(self):
@@ -72,7 +72,7 @@ class ValidateJarTests(unittest.TestCase):
             with zipfile.ZipFile(nested, "w") as embedded:
                 embedded.writestr("fabric.mod.json", json.dumps({"id": "jade"}))
             metadata = {
-                "id": "ultramarine", "version": "0.7.0.2fixed", "license": "BSD-3-Clause AND CC-BY-NC-4.0",
+                "id": "ultramarine", "version": "0.7.0.3", "license": "BSD-3-Clause AND CC-BY-NC-4.0",
                 "depends": {"minecraft": "1.21.6", "java": ">=21"},
                 "suggests": {"roughlyenoughitems": "*", "jade": "*"},
                 "jars": [{"file": "META-INF/jars/jade-99.jar"}],
@@ -86,7 +86,7 @@ class ValidateJarTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "wrong-minecraft.jar"
             metadata = {
-                "id": "ultramarine", "version": "0.7.0.2fixed", "license": "BSD-3-Clause AND CC-BY-NC-4.0",
+                "id": "ultramarine", "version": "0.7.0.3", "license": "BSD-3-Clause AND CC-BY-NC-4.0",
                 "depends": {"minecraft": "1.21.60", "java": ">=21"},
                 "suggests": {"roughlyenoughitems": "*", "jade": "*"},
             }

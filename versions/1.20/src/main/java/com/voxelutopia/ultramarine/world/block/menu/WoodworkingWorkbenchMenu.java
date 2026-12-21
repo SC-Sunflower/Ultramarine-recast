@@ -143,6 +143,31 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
         }
     }
 
+    public void refreshRecipesAfterReload() {
+        int selected = this.selectedRecipeIndex.get();
+        var selectedId = this.isValidRecipeIndex(selected) ? this.recipes.get(selected).getId() : null;
+        this.setupRecipeList(this.container, this.inputSlot.getItem());
+        if (selectedId != null) {
+            for (int i = 0; i < this.recipes.size(); i++) {
+                if (this.recipes.get(i).getId().equals(selectedId)) {
+                    this.selectedRecipeIndex.set(i);
+                    break;
+                }
+            }
+        }
+        this.setupResultSlot();
+        // The client rebuilds its own candidate list after vanilla sends the new recipes.
+        this.broadcastFullState();
+    }
+
+    @Override
+    public void initializeContents(int stateId, List<ItemStack> items, ItemStack carried) {
+        if (!items.get(INPUT_SLOT).isEmpty()) {
+            this.input = ItemStack.EMPTY;
+        }
+        super.initializeContents(stateId, items, carried);
+    }
+
     private void setupRecipeList(Container pInventory, ItemStack pStack) {
         this.recipes.clear();
         this.selectedRecipeIndex.set(-1);

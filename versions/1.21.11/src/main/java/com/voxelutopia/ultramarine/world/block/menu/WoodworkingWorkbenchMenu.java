@@ -172,6 +172,11 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
                 || !WoodworkingMenuSession.matchesInput(this.pendingInput, this.inputSlot.getItem())) {
             return;
         }
+        // A reload can move the selected recipe without changing its result stack.
+        int selected = this.selectedRecipeIndex.get();
+        if (this.isValidRecipeIndex(selected)) {
+            this.selectedRecipeIndex.set(this.pendingRecipeIds.indexOf(this.clientRecipeIds.get(selected)));
+        }
         this.clientRevision = this.pendingRevision;
         this.clientResults = this.pendingResults;
         this.clientRecipeIds = this.pendingRecipeIds;
@@ -179,7 +184,7 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
         this.pendingResults = List.of();
         this.pendingRecipeIds = List.of();
         this.pendingRevision = 0;
-        if (this.isValidRecipeIndex(this.selectedRecipeIndex.get())) {
+        if (selected >= 0) {
             this.setupResultSlot();
         }
         this.slotUpdateListener.run();
@@ -215,6 +220,21 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
             this.setupRecipeList(pInventory, itemstack);
         }
         this.applyPendingRecipes();
+    }
+
+    public void refreshRecipesAfterReload() {
+        int selected = this.selectedRecipeIndex.get();
+        var selectedId = this.isValidRecipeIndex(selected) ? this.recipes.get(selected).id() : null;
+        this.setupRecipeList(this.container, this.inputSlot.getItem());
+        if (selectedId != null) {
+            for (int i = 0; i < this.recipes.size(); i++) {
+                if (this.recipes.get(i).id().equals(selectedId)) {
+                    this.selectedRecipeIndex.set(i);
+                    break;
+                }
+            }
+        }
+        this.setupResultSlot();
     }
 
     private void setupRecipeList(Container pInventory, ItemStack pStack) {

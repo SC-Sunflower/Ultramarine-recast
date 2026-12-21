@@ -206,6 +206,7 @@ public class BrickKilnBlockEntity extends BlockEntity implements ExtendedMenuPro
 
     public static void serverTick(ServerLevel pLevel, BlockPos pPos, BlockState pState, BrickKilnBlockEntity pBlockEntity) {
         boolean lit = pBlockEntity.isLit();
+        int previousProgress = pBlockEntity.cookingProgress;
         boolean changed = false;
         ItemStack fuelItem = pBlockEntity.fuelHandler.getStackInSlot(0);
         ItemStack primaryItem = pBlockEntity.ingredientsHandler.getStackInSlot(0);
@@ -247,6 +248,7 @@ public class BrickKilnBlockEntity extends BlockEntity implements ExtendedMenuPro
         pBlockEntity.hasProgressRecipeSnapshot = true;
         if (pBlockEntity.isLit()) {
             pBlockEntity.litTime--;
+            changed = true;
         }
 
         if (recipe != null) {
@@ -289,7 +291,7 @@ public class BrickKilnBlockEntity extends BlockEntity implements ExtendedMenuPro
             pLevel.setBlock(pPos, pState, 3);
         }
 
-        if (changed) {
+        if (changed || previousProgress != pBlockEntity.cookingProgress) {
             setChanged(pLevel, pPos, pState);
         }
     }

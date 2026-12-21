@@ -25,7 +25,7 @@ class ValidateJarTests(unittest.TestCase):
 
     def create_jar(self, path, metadata=None, extra_entries=None, class_bytes=None):
         metadata = metadata or {
-            "id": "ultramarine", "version": "0.7.0.2fixed", "license": "BSD-3-Clause AND CC-BY-NC-4.0",
+            "id": "ultramarine", "version": "0.7.0.3", "license": "BSD-3-Clause AND CC-BY-NC-4.0",
             "depends": {"minecraft": "26.2", "java": ">=25", "fabricloader": ">=0.20.1", "fabric-api": ">=0.161.0+26.2"},
             "suggests": {"roughlyenoughitems": "*", "jade": "*"},
         }
@@ -65,7 +65,7 @@ class ValidateJarTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "mod.jar"
             metadata = {
-                "id": "ultramarine", "version": "0.7.0.2fixed", "license": "BSD-3-Clause",
+                "id": "ultramarine", "version": "0.7.0.3", "license": "BSD-3-Clause",
                 "depends": {"minecraft": "26.3", "java": ">=21", "roughlyenoughitems": "*"},
                 "suggests": {"jade": "*"},
             }
@@ -88,7 +88,7 @@ class ValidateJarTests(unittest.TestCase):
         with zipfile.ZipFile(nested, "w") as embedded:
             embedded.writestr("fabric.mod.json", json.dumps({"id": "jade"}))
         metadata = {
-            "id": "ultramarine", "version": "0.7.0.2fixed", "license": "BSD-3-Clause",
+            "id": "ultramarine", "version": "0.7.0.3", "license": "BSD-3-Clause",
             "depends": {"minecraft": "26.2", "java": ">=25", "fabric-api": ">=0.161.0+26.2"},
             "suggests": {"roughlyenoughitems": "*", "jade": "*"},
             "jars": [{"file": "META-INF/jars/jade-99.jar"}],

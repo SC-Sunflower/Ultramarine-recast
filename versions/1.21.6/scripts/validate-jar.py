@@ -9,7 +9,7 @@ import zipfile
 
 
 EXPECTED_MC = "1.21.6"
-EXPECTED_MOD_VERSION = "0.7.0.2fixed"
+EXPECTED_MOD_VERSION = "0.7.0.3"
 REQUIRED_NOTICES = {"LICENSE", "LICENSE-UPSTREAM", "NOTICE.md", "CREDITS.md", "THIRD_PARTY_NOTICES.md"}
 OPTIONAL_MODS = {"roughlyenoughitems", "jade"}
 

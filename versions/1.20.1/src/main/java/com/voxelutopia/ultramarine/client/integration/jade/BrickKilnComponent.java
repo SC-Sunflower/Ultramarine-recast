@@ -36,7 +36,7 @@ public enum BrickKilnComponent implements IBlockComponentProvider, IServerDataPr
             tooltip.add(helper.item((ItemStack)inventory.get(0)));
             tooltip.append(helper.item((ItemStack)inventory.get(1)));
             tooltip.append(helper.item((ItemStack)inventory.get(2)));
-            tooltip.append(new ProgressArrowElement((float)progress / total));
+            tooltip.append(new ProgressArrowElement(total > 0 ? (float) progress / total : 0.0F));
             tooltip.append(helper.item((ItemStack)inventory.get(3)));
         }
     }

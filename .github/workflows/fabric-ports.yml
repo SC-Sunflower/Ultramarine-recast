@@ -3,10 +3,14 @@ name: Fabric ports
 on:
   push:
     paths:
+      - 'tests/**'
+      - 'src/generated/resources/data/ultramarine/recipe/**'
       - 'versions/**'
       - '.github/workflows/fabric-ports.yml'
   pull_request:
     paths:
+      - 'tests/**'
+      - 'src/generated/resources/data/ultramarine/recipe/**'
       - 'versions/**'
       - '.github/workflows/fabric-ports.yml'
 
@@ -14,12 +18,35 @@ permissions:
   contents: read
 
 jobs:
+  cross-version-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.x'
+
+      - name: Check recipes across Fabric versions
+        run: python -m unittest discover -s tests -v
+
   build:
+    needs: cross-version-tests
     runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
         include:
+          - minecraft-version: '1.18.2'
+            java-version: '21'
+            fetch-porting-lib: false
+            jar-validator-flag: --jar
+          - minecraft-version: '1.19.2'
+            java-version: '21'
+            fetch-porting-lib: false
+            jar-validator-flag: --jar
           - minecraft-version: '1.20'
             java-version: '21'
             fetch-porting-lib: false
@@ -116,6 +143,14 @@ jobs:
             java-version: '25'
             fetch-porting-lib: false
             jar-validator-flag: ''
+          - minecraft-version: '26.4'
+            java-version: '25'
+            fetch-porting-lib: false
+            jar-validator-flag: ''
+          - minecraft-version: '26.4.1'
+            java-version: '25'
+            fetch-porting-lib: false
+            jar-validator-flag: ''
     steps:
       - name: Check out repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -149,9 +184,15 @@ jobs:
         shell: pwsh
         run: ./gradlew.bat clean build regressionTest --no-daemon --console=plain
 
+      - name: Run 26.4 gameplay tests
+        if: matrix.minecraft-version == '26.4' || matrix.minecraft-version == '26.4.1'
+        working-directory: versions/${{ matrix.minecraft-version }}
+        shell: pwsh
+        run: ./gradlew.bat gameplayRegressionTest --no-daemon --console=plain
+
       - name: Validate release JAR
         working-directory: versions/${{ matrix.minecraft-version }}
-        run: python scripts/validate-jar.py ${{ matrix.jar-validator-flag }} build/libs/ultramarine-recast-fabric-${{ matrix.minecraft-version }}-0.7.0.2fixed.jar
+        run: python scripts/validate-jar.py ${{ matrix.jar-validator-flag }} build/libs/ultramarine-recast-fabric-${{ matrix.minecraft-version }}-0.7.0.3.jar
 
       - name: Run project tooling tests
         working-directory: versions/${{ matrix.minecraft-version }}

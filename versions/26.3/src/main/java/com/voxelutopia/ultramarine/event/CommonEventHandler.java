@@ -7,9 +7,12 @@ import com.voxelutopia.ultramarine.data.registry.PoiTypeRegistry;
 import com.voxelutopia.ultramarine.world.block.DecorativeBlock;
 import com.voxelutopia.ultramarine.world.entity.TravellingMerchant;
 import com.voxelutopia.ultramarine.world.saveddata.TravellingMerchantSpawnData;
+import com.voxelutopia.ultramarine.world.block.menu.ChiselTableMenu;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -26,9 +29,22 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 public class CommonEventHandler {
     public static void init() {
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
+            if (success) {
+                for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                    refreshMenuRecipes(player.containerMenu);
+                }
+            }
+        });
         breakSpeed();
         travellingMerchantSpawnAttempt();
         registerEntityAttributes();
+    }
+
+    public static void refreshMenuRecipes(AbstractContainerMenu menu) {
+        if (menu instanceof ChiselTableMenu chisel) {
+            chisel.createResult();
+        }
     }
 
     private static void breakSpeed() {

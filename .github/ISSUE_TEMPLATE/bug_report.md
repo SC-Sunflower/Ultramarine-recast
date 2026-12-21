@@ -19,10 +19,13 @@ A clear and concise description of what you expected to happen.
 **Screenshots**
 If applicable, add screenshots to help explain your problem.
 
-**Enviroment (please complete the following information):**
- - Minecraft Version:
- - Forge Version:
- - Mod Version:
+**Environment**
+ - Minecraft version
+ - Fabric Loader version
+ - Fabric API version
+ - Ultramarine: Recast version
+ - Singleplayer or multiplayer
+ - Other mods needed to reproduce the issue
 
 **Additional context**
 Add any other context about the problem here.

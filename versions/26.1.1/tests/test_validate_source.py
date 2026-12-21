@@ -54,7 +54,7 @@ class ValidateSourceTests(unittest.TestCase):
         }
         (resources / "fabric.mod.json").write_text(json.dumps(metadata), encoding="utf-8")
         (root / "gradle.properties").write_text(
-            "minecraft_version=26.1.1\nmod_version=0.7.0.2fixed\nfabric_api_version=0.145.4+26.1.1\njava_version=25\njava_toolchain=25\n",
+            "minecraft_version=26.1.1\nmod_version=0.7.0.3\nfabric_api_version=0.145.4+26.1.1\njava_version=25\njava_toolchain=25\n",
             encoding="utf-8",
         )
         trades = resources / "data" / "ultramarine" / "villager_trade"

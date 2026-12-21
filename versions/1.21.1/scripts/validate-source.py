@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 EXPECTED_MC = "1.21.1"
-EXPECTED_MOD_VERSION = "0.7.0.2fixed"
+EXPECTED_MOD_VERSION = "0.7.0.3"
 EXPECTED_PACK_FORMAT = 34
 RESOURCE_ROOTS = (Path("src/main/resources"),)
 PLURAL_DATA_DIRS = {"recipes", "loot_tables", "advancements", "functions"}

@@ -37,7 +37,11 @@ public class ItemStackHandlerSlot extends SnapshotParticipant<ItemStack> impleme
     @Override public boolean isResourceBlank() { return this.stack.isEmpty(); }
     @Override public ItemVariant getResource() { return ItemVariant.of(this.stack); }
     @Override public long getAmount() { return this.stack.getCount(); }
-    @Override public long getCapacity() { return this.handler.getSlotLimit(this.index); }
+    @Override public long getCapacity() {
+        return this.stack.isEmpty()
+                ? this.handler.getSlotLimit(this.index)
+                : this.handler.getStackLimit(this.index, ItemVariant.of(this.stack));
+    }
     @Override protected ItemStack createSnapshot() { return this.stack.copy(); }
     @Override protected void readSnapshot(ItemStack snapshot) { this.stack = snapshot; }
     @Override protected void onFinalCommit() { this.handler.onStackChanged(this); }
@@ -48,7 +52,7 @@ public class ItemStackHandlerSlot extends SnapshotParticipant<ItemStack> impleme
         if (maxAmount < 0) throw new IllegalArgumentException("maxAmount must be nonnegative");
         if (resource.isBlank() || maxAmount == 0 || !this.handler.isItemValid(this.index, resource, (int)Math.min(maxAmount, Integer.MAX_VALUE))) return 0;
         if (!this.stack.isEmpty() && !ItemVariant.of(this.stack).equals(resource)) return 0;
-        long available = Math.min(this.handler.getSlotLimit(this.index), resource.toStack().getMaxStackSize()) - this.stack.getCount();
+        long available = this.handler.getStackLimit(this.index, resource) - this.stack.getCount();
         long inserted = Math.min(maxAmount, available);
         if (inserted <= 0) return 0;
         this.updateSnapshots(transaction);

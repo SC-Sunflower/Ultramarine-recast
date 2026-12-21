@@ -125,30 +125,25 @@ public class BrickKilnMenu extends AbstractContainerMenu {
                         && recipe.partialMatch(CraftingInput.of(2, 1, java.util.List.of(item, ItemStack.EMPTY))));
     }
 
-        private boolean tryInsertIngredient(ItemStack item) {
+    private boolean tryInsertIngredient(ItemStack item) {
+        boolean primary = false;
+        boolean secondary = false;
         RecipeManager recipeManager = RecipeManagerAccess.get(this.playerEntity.level());
-        if (recipeManager != null) {
-            for (RecipeHolder<?> holder : recipeManager.getRecipes()) {
-                if (!(holder.value() instanceof CompositeSmeltingRecipe recipe)) {
-                    continue;
-                }
-                boolean asPrimary = recipe.getPrimaryIngredient().test(item);
-                boolean asSecondary = recipe.getSecondaryIngredient().test(item);
-                if (asPrimary && !asSecondary) {
-                    if (this.moveItemStackTo(item, 0, 1, false)) {
-                        return true;
-                    }
-                    return this.moveItemStackTo(item, 1, 2, false);
-                }
-                if (asSecondary && !asPrimary) {
-                    if (this.moveItemStackTo(item, 1, 2, false)) {
-                        return true;
-                    }
-                    return this.moveItemStackTo(item, 0, 1, false);
-                }
+        if (recipeManager == null) {
+            return false;
+        }
+        for (RecipeHolder<?> holder : recipeManager.getRecipes()) {
+            if (!(holder.value() instanceof CompositeSmeltingRecipe recipe)) {
+                continue;
+            }
+            primary |= recipe.getPrimaryIngredient().test(item);
+            secondary |= recipe.getSecondaryIngredient().test(item);
+            if (primary && secondary) {
+                break;
             }
         }
-        return this.moveItemStackTo(item, 0, 2, false);
+        return (primary && this.moveItemStackTo(item, SLOT_INPUT_PRIMARY, SLOT_INPUT_PRIMARY + 1, false))
+                || (secondary && this.moveItemStackTo(item, SLOT_INPUT_SECONDARY, SLOT_INPUT_SECONDARY + 1, false));
     }
 
     @Override

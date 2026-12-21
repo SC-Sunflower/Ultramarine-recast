@@ -29,7 +29,7 @@ class ValidateJarTests(unittest.TestCase):
         self.metadata = {
             "schemaVersion": 1,
             "id": "ultramarine",
-            "version": "0.7.0.2fixed",
+            "version": "0.7.0.3",
             "depends": {
                 "minecraft": "1.20.1",
                 "java": ">=17",

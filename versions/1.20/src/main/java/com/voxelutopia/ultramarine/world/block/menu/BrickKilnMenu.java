@@ -19,7 +19,6 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.SimpleContainer;
@@ -125,28 +124,28 @@ public class BrickKilnMenu extends AbstractContainerMenu {
             .anyMatch(recipe -> recipe.partialMatch(new SimpleContainer(new ItemStack[]{item}), level));
     }
 
-        private boolean tryInsertIngredient(ItemStack item) {
+    private boolean tryInsertIngredient(ItemStack item) {
+        boolean primary = false;
+        boolean secondary = false;
+        ItemStack left = this.slots.get(SLOT_INPUT_PRIMARY).getItem();
+        ItemStack right = this.slots.get(SLOT_INPUT_SECONDARY).getItem();
         var level = this.playerEntity.getCommandSenderWorld();
-        for (Recipe<?> raw : level.getRecipeManager().getAllRecipesFor(RecipeTypeRegistry.COMPOSITE_SMELTING.get())) {
-                if (!(raw instanceof CompositeSmeltingRecipe recipe)) {
-                    continue;
-                }
-                boolean asPrimary = recipe.getPrimaryIngredient().test(item);
-                boolean asSecondary = recipe.getSecondaryIngredient().test(item);
-                if (asPrimary && !asSecondary) {
-                    if (this.moveItemStackTo(item, 0, 1, false)) {
-                        return true;
-                    }
-                    return this.moveItemStackTo(item, 1, 2, false);
-                }
-                if (asSecondary && !asPrimary) {
-                    if (this.moveItemStackTo(item, 1, 2, false)) {
-                        return true;
-                    }
-                    return this.moveItemStackTo(item, 0, 1, false);
-                }
+        for (CompositeSmeltingRecipe recipe : level.getRecipeManager().getAllRecipesFor(RecipeTypeRegistry.COMPOSITE_SMELTING.get())) {
+            // These versions also allow a reversed pair when the other ingredient is already present.
+            if (recipe.getPrimaryIngredient().test(item)) {
+                primary = true;
+                secondary |= !left.isEmpty() && recipe.getSecondaryIngredient().test(left);
+            }
+            if (recipe.getSecondaryIngredient().test(item)) {
+                secondary = true;
+                primary |= !right.isEmpty() && recipe.getPrimaryIngredient().test(right);
+            }
+            if (primary && secondary) {
+                break;
+            }
         }
-        return this.moveItemStackTo(item, 0, 2, false);
+        return (primary && this.moveItemStackTo(item, SLOT_INPUT_PRIMARY, SLOT_INPUT_PRIMARY + 1, false))
+                || (secondary && this.moveItemStackTo(item, SLOT_INPUT_SECONDARY, SLOT_INPUT_SECONDARY + 1, false));
     }
 
     @Override

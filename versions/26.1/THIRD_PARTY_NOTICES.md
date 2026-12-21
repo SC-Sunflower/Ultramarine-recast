@@ -4,4 +4,6 @@ The published mod JAR does not bundle Fabric Loader, Fabric API, REI, Jade, or o
 
 Fabric Loader 0.20.1 and Fabric API 0.145.1+26.1 are required external runtime dependencies. REI 26.1.819+fabric and Jade 26.1.11+fabric are optional compile-only client integrations and are not embedded in the release JAR. Minecraft game files and Mojang mappings are not distributed by this repository.
 
+MixinExtras Fabric 0.5.5 is embedded in the release JAR under its MIT license.
+
 Before distributing any binary, review the current license terms for every external dependency and include any required source materials. The upstream code and creative assets keep separate licenses as described in `LICENSE-UPSTREAM`.

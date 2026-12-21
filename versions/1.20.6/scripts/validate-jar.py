@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 EXPECTED_MOD_ID = "ultramarine"
-EXPECTED_MOD_VERSION = "0.7.0.2fixed"
+EXPECTED_MOD_VERSION = "0.7.0.3"
 EXPECTED_MINECRAFT_VERSION = "1.20.6"
 OPTIONAL_INTEGRATION_IDS = {"jade", "jei", "rei", "roughlyenoughitems", "roughly_enough_items"}
 OPTIONAL_JAR_PARTS = ("jade", "jei", "rei", "roughlyenoughitems", "roughly_enough_items")

@@ -5,6 +5,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.NotNull;
 
 public class SlotItemHandler extends Slot {
@@ -82,6 +83,12 @@ public class SlotItemHandler extends Slot {
 
     @Override
     public void setChanged() {
+        // Vanilla merges stacks in place and can notify the slot without calling set().
+        if (this.storage instanceof BlockEntity blockEntity) {
+            blockEntity.setChanged();
+        } else if (this.storage instanceof ItemStackHandler handler) {
+            handler.onContentsChanged(this.index);
+        }
     }
 
     @Override

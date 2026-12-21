@@ -134,3 +134,6 @@ runs/
 
 # Local validation logs
 /logs/
+
+# Local release bundles and historical artifacts
+/release/

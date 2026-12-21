@@ -9,7 +9,7 @@ from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 VALIDATOR_PATH = REPOSITORY_ROOT / "scripts" / "validate-jar.py"
-SOURCES_JAR_PATH = REPOSITORY_ROOT / "build" / "libs" / "ultramarine-recast-fabric-1.20-0.7.0.2fixed-sources.jar"
+SOURCES_JAR_PATH = REPOSITORY_ROOT / "build" / "libs" / "ultramarine-recast-fabric-1.20-0.7.0.3-sources.jar"
 SPEC = importlib.util.spec_from_file_location("validate_jar", VALIDATOR_PATH)
 VALIDATOR = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(VALIDATOR)
@@ -30,7 +30,7 @@ class ValidateJarTests(unittest.TestCase):
         self.metadata = {
             "schemaVersion": 1,
             "id": "ultramarine",
-            "version": "0.7.0.2fixed",
+            "version": "0.7.0.3",
             "depends": {
                 "minecraft": "1.20",
                 "java": ">=17",

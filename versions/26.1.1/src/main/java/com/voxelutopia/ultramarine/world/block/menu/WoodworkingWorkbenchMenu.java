@@ -236,13 +236,19 @@ public class WoodworkingWorkbenchMenu extends AbstractContainerMenu {
         if (!this.level.isClientSide()) {
             return;
         }
-        if (!WoodworkingMenuSession.accepts(this.containerId, menuId, revision, this.clientRevision)) {
+        if (!WoodworkingMenuSession.accepts(this.containerId, menuId, revision, this.clientRevision)
+                || results.size() != ids.size()) {
             return;
+        }
+        // A reload can move the selected recipe without changing its result stack.
+        int selected = this.selectedRecipeIndex.get();
+        if (this.isValidRecipeIndex(selected)) {
+            this.selectedRecipeIndex.set(ids.indexOf(this.clientRecipeIds.get(selected)));
         }
         this.clientRevision = revision;
         this.clientResults = results;
         this.clientRecipeIds = ids;
-        if (this.isValidRecipeIndex(this.selectedRecipeIndex.get())) {
+        if (selected >= 0) {
             this.setupResultSlot();
         }
         this.slotUpdateListener.run();
