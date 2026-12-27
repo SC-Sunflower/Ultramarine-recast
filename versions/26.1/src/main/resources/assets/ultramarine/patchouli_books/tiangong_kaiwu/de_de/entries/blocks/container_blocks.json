@@ -1,0 +1,17 @@
+{
+    "name": "Aufbewahrungsblöcke",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Einige Blöcke dienen zur Aufbewahrung von Gegenständen. Das Fassungsvermögen unterscheidet sich je nach Block."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Behälter für Lebensmittel und Gegenstände",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "In manchen Aufbewahrungsblöcken lassen sich nur Lebensmittel lagern, andere nehmen alle Gegenstände auf."
+        }
+    ]
+}

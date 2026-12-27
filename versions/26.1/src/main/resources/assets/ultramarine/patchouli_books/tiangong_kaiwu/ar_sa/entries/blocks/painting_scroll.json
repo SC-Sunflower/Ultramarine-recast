@@ -1,0 +1,23 @@
+{
+    "name": "لفافة الرسم",
+    "icon": "ultramarine:painting_scroll",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "تُعد $(item)لفافة الرسم$() مصدرًا لمختلف كتل $(thing)اللوحات المعلقة$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:painting_scroll",
+            "text": "من $(thing)التاجر المتجول$() يمكنك شراء $(item)لفافة الرسم$(). استخدم $(item)مقصًا$() لفتح $(item)لفافة الرسم$() والحصول على كتلة لوحة معلقة عشوائية."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "اللوحات المعلقة",
+            "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+            "text": "يمكن الحصول على معظم كتل اللوحات المعلقة من $(item)لفافة الرسم$().",
+            "link_recipe": true
+        }
+    ]
+}

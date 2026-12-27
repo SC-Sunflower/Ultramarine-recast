@@ -1,0 +1,17 @@
+{
+    "name": "Snöiga takpannor",
+    "icon": "ultramarine:yellow_roof_tile_edge",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Under $(thing)snöfall$() kan snö samlas på oskyddade block med $(thing)takpannor$(). Blockens utseende varierar med snömängden. När snön samlas tenderar mer snö att hamna längre ned på taket."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Hantera snö",
+            "item": "minecraft:iron_shovel,minecraft:snowball",
+            "text": "$(item)Spadar$() kan ta bort snö från $(thing)takpannor$(), medan $(item)snöbollar$() lägger på snö."
+        }
+    ]
+}

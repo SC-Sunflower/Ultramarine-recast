@@ -1,0 +1,33 @@
+{
+    "name": "تاجر متجول",
+    "icon": "ultramarine:copper_cash_coin",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "يظهر $(thing)التاجر المتجول$() من وقت لآخر لشراء العناصر أو بيعها. وهي الطريقة الوحيدة حاليًا للحصول على بعض الكتل والعناصر."
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "ultramarine:travelling_merchant",
+            "text": "يشبه مظهر التاجر المتجول حاليًا مظهر $(thing)التاجر الجوال$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:teahouse_flag",
+            "text": "عند شروق الشمس، إذا وُجد لاعبون بالقرب من $(item)راية بيت الشاي$()، فقد يظهر $(thing)التاجر المتجول$() في المنطقة. يشبه معدل ظهوره وآليته ظهور $(thing)التاجر الجوال$()."
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/teahouse_flag"
+            ],
+            "text": "اصنع $(item)راية بيت الشاي$() وضعها ليظهر $(thing)التاجر المتجول$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:copper_cash_coin",
+            "text": "عملة $(thing)التاجر المتجول$() هي $(item)العملة النحاسية$(). بِع له العناصر لتحصل على العملات، ثم استخدمها لشراء عناصر أخرى.$(br)يمكنك الاطلاع على عروضه في JEI."
+        }
+    ]
+}

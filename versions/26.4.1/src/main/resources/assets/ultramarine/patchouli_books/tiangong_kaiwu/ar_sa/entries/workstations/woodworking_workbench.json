@@ -1,0 +1,16 @@
+{
+    "name": "منضدة نجارة",
+    "icon": "ultramarine:woodworking_workbench",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "تتيح $(item)منضدة النجارة$() معالجة الخشب، وتعمل مثل $(item)قاطع الحجارة$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:woodworking_workbench",
+            "text": "يمكنك الاطلاع على الوصفات التي تستخدم $(item)منضدة النجارة$() في REI."
+        }
+    ]
+}

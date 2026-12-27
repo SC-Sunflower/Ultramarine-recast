@@ -1,0 +1,22 @@
+{
+    "name": "Teehausflagge",
+    "icon": "ultramarine:teahouse_flag",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Der $(thing)Wanderhändler$() kann in der Nähe einer $(item)Teehausflagge$() erscheinen. Derzeit ist dies die einzige Möglichkeit, mit ihm zu $(thing)handeln$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:teahouse_flag"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:sources/travelling_merchant"
+            ],
+            "text": "Platziere die Flagge und warte, bis ein $(thing)Wanderhändler$() erscheint. Zeitpunkt und Wahrscheinlichkeit hängen mit dem Erscheinen des $(thing)Fahrenden Händlers$() zusammen."
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "요리사 주민 직업",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)요리사$() 주민은 음식과 관련된 블록과 아이템을 사고팝니다."
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "요리사 주민",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "$(thing)요리사$() 주민의 작업 블록은 $(item)찬합$()입니다."
+        }
+    ]
+}

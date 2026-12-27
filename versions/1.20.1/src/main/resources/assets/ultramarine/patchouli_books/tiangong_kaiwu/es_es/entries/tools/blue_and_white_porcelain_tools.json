@@ -1,0 +1,25 @@
+{
+  "name": "Porcelana azul y blanca",
+  "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+  "category": "ultramarine:tools",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Combina $(bold)objetos de oro$() con $(item)piezas de porcelana azul y blanca$() para fabricar herramientas y armas de $(thing)porcelana azul y blanca$(). Recolectan más rápido e infligen más daño, pero son muy frágiles."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Herramientas y armas",
+      "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+      "text": "Puedes fabricar $(thing)espadas$(), $(thing)palas$(), $(thing)picos$() y $(thing)hachas$().",
+      "link_recipe": true
+    },
+    {
+      "type": "patchouli:relations",
+      "entries": [
+        "ultramarine:blocks/porcelain"
+      ],
+      "text": "Sin $(thing)Toque de seda$(), al romper un bloque de $(bold)porcelana azul y blanca$() hay una pequeña probabilidad de obtener una $(item)pieza de porcelana azul y blanca$(). El encantamiento $(thing)Fortuna$() afecta esta probabilidad."
+    }
+  ]
+}

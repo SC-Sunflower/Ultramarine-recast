@@ -1,0 +1,22 @@
+{
+    "name": "مبخرة",
+    "icon": "ultramarine:bronze_censer",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "استخدم $(item)المبخرة$() لحرق البخور والحصول على تأثير $(thing)التجدد$() في المنطقة المحيطة."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:bronze_censer",
+            "text": "يوجد حاليًا نوعان من المباخر."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:incense",
+            "text": "يمكنك شراء $(item)البخور$() من $(thing)التاجر المتجول$().",
+            "link_recipe": true
+        }
+    ]
+}

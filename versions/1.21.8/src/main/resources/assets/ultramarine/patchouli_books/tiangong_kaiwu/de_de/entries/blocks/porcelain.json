@@ -1,0 +1,32 @@
+{
+    "name": "Porzellanblöcke",
+    "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Zerstörst du einen $(thing)Porzellan$()-Block mit einem Werkzeug ohne $(thing)Behutsamkeit$(), erhältst du nur Porzellanscherben. $(thing)Porzellanscherben$() können als Herstellungsmaterial verwendet werden."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Porzellanscherbe",
+            "item": "ultramarine:porcelain_piece",
+            "text": "$(item)Porzellanscherben$() fallen aus den meisten weißen und farbigen Porzellanblöcken.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Blau-Weiß-Porzellan",
+            "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+            "text": "Bei $(thing)Blau-Weiß-Porzellan$() ist die Beute besonders: Diese Blöcke lassen $(item)Blau-Weiß-Porzellanscherben$() und $(item)Blau-Weiß-Porzellanstücke$() fallen. Die Stücke sind seltener. Die Verzauberung $(thing)Glück$() beeinflusst die Dropchance beider Gegenstände.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:tools/blue_and_white_porcelain_tools"
+            ],
+            "text": "Aus $(item)Blau-Weiß-Porzellanstücken$() kannst du einzigartige Waffen und Werkzeuge herstellen."
+        }
+    ]
+}

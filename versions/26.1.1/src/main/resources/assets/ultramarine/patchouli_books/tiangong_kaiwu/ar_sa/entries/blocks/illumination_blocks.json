@@ -1,0 +1,29 @@
+{
+    "name": "كتل الإضاءة",
+    "icon": "ultramarine:red_candle",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "تبعث بعض كتل الإضاءة الضوء، بينما يحتاج بعضها إلى الإشعال باستخدام $(item)قداحة$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "الفوانيس والمصابيح",
+            "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
+            "text": "تبعث كتل $(thing)الفوانيس والمصابيح$() الضوء عند وضعها."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "الشموع",
+            "item": "ultramarine:red_candle,ultramarine:tricolor_candlestick,ultramarine:jade_candlestick",
+            "text": "يمكن إشعال $(thing)الشموع$() باستخدام $(item)قداحة$() لتبعث الضوء."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "مصابيح الشوارع",
+            "item": "ultramarine:red_lantern_streetlight,ultramarine:hanging_red_lantern_streetlight",
+            "text": "بعد وضع $(thing)مصباح الشارع$()، يمكنك تعليق المزيد من $(item)الفوانيس الحمراء الصغيرة$()."
+        }
+    ]
+}

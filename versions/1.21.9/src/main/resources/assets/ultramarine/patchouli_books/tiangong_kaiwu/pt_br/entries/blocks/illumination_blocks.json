@@ -1,0 +1,29 @@
+{
+    "name": "Blocos de iluminação",
+    "icon": "ultramarine:red_candle",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Alguns blocos emitem luz quando colocados, e outros podem ser acesos com $(item)Pederneira e Aço$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Lanternas e luminárias",
+            "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
+            "text": "$(thing)Lanternas$() e $(thing)Luminárias$() emitem luz quando colocadas."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Velas",
+            "item": "ultramarine:red_candle,ultramarine:tricolor_candlestick,ultramarine:jade_candlestick",
+            "text": "É possível acender $(thing)Velas$() com $(item)Pederneira e Aço$(), e elas emitem luz."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Poste de iluminação",
+            "item": "ultramarine:red_lantern_streetlight,ultramarine:hanging_red_lantern_streetlight",
+            "text": "É possível pendurar mais $(item)Lanternas Vermelhas Pequenas$() nos $(thing)Postes de Iluminação$()."
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "Materiais de animais",
+    "icon": "ultramarine:fur",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "É possível obter certos materiais de alguns animais e criaturas."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Pelo",
+            "item": "ultramarine:fur",
+            "text": "$(item)Pelo$() pode cair ao derrotar uma $(thing)Raposa$(), um $(thing)Coelho$() ou uma $(thing)Cabra$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Carne crua",
+            "item": "ultramarine:raw_meat",
+            "text": "$(item)Carne Crua$() pode cair ao derrotar um $(thing)Hoglin$() ou um $(thing)Devastador$()."
+        }
+    ]
+}

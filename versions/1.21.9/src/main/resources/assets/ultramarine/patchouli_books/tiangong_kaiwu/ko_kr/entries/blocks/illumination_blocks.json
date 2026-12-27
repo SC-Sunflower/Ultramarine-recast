@@ -1,0 +1,29 @@
+{
+    "name": "광원 블록",
+    "icon": "ultramarine:red_candle",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "일부 블록은 설치하면 빛을 내며, 일부는 $(item)부싯돌과 부시$()로 불을 붙일 수 있습니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "등불과 조명",
+            "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
+            "text": "$(thing)등불과 조명$() 블록은 설치하면 빛을 냅니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "양초",
+            "item": "ultramarine:red_candle,ultramarine:tricolor_candlestick,ultramarine:jade_candlestick",
+            "text": "$(thing)양초$()에는 $(item)부싯돌과 부시$()로 불을 붙여 빛을 낼 수 있습니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "가로등",
+            "item": "ultramarine:red_lantern_streetlight,ultramarine:hanging_red_lantern_streetlight",
+            "text": "$(thing)가로등$()에는 $(item)작은 붉은 등불$()을 추가로 달 수 있습니다."
+        }
+    ]
+}

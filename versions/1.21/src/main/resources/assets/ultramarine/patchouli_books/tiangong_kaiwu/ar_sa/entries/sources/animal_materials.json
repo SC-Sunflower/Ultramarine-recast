@@ -1,0 +1,23 @@
+{
+    "name": "مواد تسقطها الكائنات",
+    "icon": "ultramarine:fur",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "يمكن الحصول على بعض المواد من حيوانات وكائنات معينة."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "فراء",
+            "item": "ultramarine:fur",
+            "text": "عند هزيمة $(thing)الثعالب$() أو $(thing)الأرانب$() أو $(thing)الماعز$()، قد تسقط $(item)فراء$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "لحم نيء",
+            "item": "ultramarine:raw_meat",
+            "text": "عند هزيمة $(thing)الهوجلِن$() أو $(thing)المخرّب$()، قد يسقط $(item)لحم نيء$()."
+        }
+    ]
+}

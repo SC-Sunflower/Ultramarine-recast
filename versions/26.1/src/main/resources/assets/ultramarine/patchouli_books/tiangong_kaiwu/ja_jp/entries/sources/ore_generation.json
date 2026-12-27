@@ -1,0 +1,39 @@
+{
+    "name": "鉱石の自然生成",
+    "icon": "ultramarine:jade_ore",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "現在、4種類の新しい鉱石が追加されています。それぞれクラフトで異なる用途があります。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "翡翠",
+            "item": "ultramarine:jade_ore,ultramarine:deepslate_jade_ore,ultramarine:jade",
+            "text": "$(item)翡翠鉱石$()は地下深くに少量ずつ生成されます。$(item)ダイヤモンド鉱石$()に似た生成方法です。$(br)採掘には$(thing)鉄$()以上の道具が必要です。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "菱苦土鉱",
+            "item": "ultramarine:magnesite_ore,ultramarine:deepslate_magnesite_ore,ultramarine:magnesite",
+            "text": "$(item)菱苦土鉱石$()は$(item)ラピスラズリ鉱石$()と似た分布で生成されます。$(br)採掘には$(thing)石$()以上の道具が必要です。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "赤鉄鉱",
+            "item": "ultramarine:hematite_ore,ultramarine:deepslate_hematite_ore,ultramarine:raw_hematite",
+            "text": "$(item)赤鉄鉱石$()は$(item)鉄鉱石$()と同じ高さに生成されます。$(br)採掘には$(thing)石$()以上の道具が必要です。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "ネザーコバルト",
+            "item": "ultramarine:nether_cobalt_ore,ultramarine:raw_cobalt",
+            "text": "$(item)ネザーコバルト鉱石$()は$(thing)ネザー$()の低い場所に少量ずつ生成されます。$(br)採掘には$(thing)鉄$()以上の道具が必要です。",
+            "link_recipe": true
+        }
+    ]
+}

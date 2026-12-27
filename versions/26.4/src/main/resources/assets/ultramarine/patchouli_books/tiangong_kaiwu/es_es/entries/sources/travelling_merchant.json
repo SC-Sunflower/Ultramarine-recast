@@ -1,0 +1,33 @@
+{
+    "name": "Mercader ambulante",
+    "icon": "ultramarine:copper_cash_coin",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "El $(thing)mercader ambulante$() aparece de vez en cuando para comprar o vender objetos. Por ahora, es la única forma de conseguir ciertos bloques y objetos."
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "ultramarine:travelling_merchant",
+            "text": "Por ahora, el aspecto del mercader ambulante es igual al del $(thing)mercader errante$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:teahouse_flag",
+            "text": "Al amanecer, si hay un jugador cerca de la $(item)bandera de la casa de té$(), puede aparecer un $(thing)mercader ambulante$() por la zona. Su frecuencia y mecánica de aparición son parecidas a las del $(thing)mercader errante$()."
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/teahouse_flag"
+            ],
+            "text": "Fabrica y coloca una $(item)bandera de la casa de té$() para que aparezca un $(thing)mercader ambulante$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:copper_cash_coin",
+            "text": "La moneda del $(thing)mercader ambulante$() son las $(item)monedas de cobre$(). Véndele objetos para obtener monedas y luego úsalas para comprar otros objetos.$(br)Puedes consultar sus ofertas en REI."
+        }
+    ]
+}

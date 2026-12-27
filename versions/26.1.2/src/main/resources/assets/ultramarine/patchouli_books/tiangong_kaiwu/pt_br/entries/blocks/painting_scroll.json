@@ -1,0 +1,23 @@
+{
+    "name": "Pergaminho de pintura",
+    "icon": "ultramarine:painting_scroll",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "O $(item)Pergaminho de Pintura$() é a origem de vários blocos de $(thing)pintura$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:painting_scroll",
+            "text": "É possível comprar o $(item)Pergaminho de Pintura$() do $(thing)Mercador Viajante$(). Quebre o $(item)Pergaminho de Pintura$() com $(item)Tesoura$() para obter um bloco de pintura aleatório."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Pinturas",
+            "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+            "text": "Quase todas as pinturas são obtidas por meio do $(item)Pergaminho de Pintura$().",
+            "link_recipe": true
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "料理人",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)料理人$()の村人は、食べ物関連のブロックやアイテムを売買します。"
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "料理人の村人",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "$(thing)料理人$()の村人の作業台は$(item)食べ物のかご$()です。"
+        }
+    ]
+}

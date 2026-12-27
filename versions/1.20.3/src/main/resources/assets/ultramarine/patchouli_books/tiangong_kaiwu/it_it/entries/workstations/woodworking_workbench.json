@@ -1,0 +1,16 @@
+{
+    "name": "Banco da falegname",
+    "icon": "ultramarine:woodworking_workbench",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Il $(item)banco da falegname$() serve a lavorare il legno, in modo simile alla $(item)tagliapietre$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:woodworking_workbench",
+            "text": "Puoi cercare le ricette del $(item)banco da falegname$() in JEI."
+        }
+    ]
+}

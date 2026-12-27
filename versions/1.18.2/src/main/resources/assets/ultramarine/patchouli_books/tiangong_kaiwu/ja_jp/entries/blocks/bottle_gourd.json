@@ -1,0 +1,17 @@
+{
+    "name": "ひょうたん",
+    "icon": "ultramarine:bottle_gourd",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)ひょうたん$()には、同じ種類のポーションを最大6本分入れられます。ポーションをひょうたんに使うと蓄えられ、ひょうたんを使うと中のポーションを飲めます。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:bottle_gourd",
+            "text": "このブロックは、村人の$(thing)料理人$()との取引で入手できます。",
+            "link_recipe": true
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "Материалы от животных",
+    "icon": "ultramarine:fur",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Некоторые материалы можно получить от определённых животных и существ."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Мех",
+            "item": "ultramarine:fur",
+            "text": "$(item)Мех$() может выпасть при победе над $(thing)лисой$(), $(thing)кроликом$() или $(thing)козой$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Сырое мясо",
+            "item": "ultramarine:raw_meat",
+            "text": "$(item)Сырое мясо$() может выпасть при победе над $(thing)хоглином$() или $(thing)разорителем$()."
+        }
+    ]
+}

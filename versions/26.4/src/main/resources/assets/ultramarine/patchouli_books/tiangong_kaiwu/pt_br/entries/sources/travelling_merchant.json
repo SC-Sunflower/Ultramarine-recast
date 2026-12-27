@@ -1,0 +1,33 @@
+{
+    "name": "Mercador Viajante",
+    "icon": "ultramarine:copper_cash_coin",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "O $(thing)Mercador Viajante$() aparece de vez em quando para comprar e vender diversos itens. Atualmente, essa é a única forma de obter certos blocos e itens."
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "ultramarine:travelling_merchant",
+            "text": "Atualmente, sua aparência é igual à do $(thing)Mercador Ambulante$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:teahouse_flag",
+            "text": "Todos os dias ao nascer do sol, o $(thing)Mercador Viajante$() pode aparecer perto da $(item)Bandeira da Casa de Chá$() se houver jogadores nas proximidades. A chance e as condições de surgimento são semelhantes às do $(thing)Mercador Ambulante$()."
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/teahouse_flag"
+            ],
+            "text": "Fabrique e coloque a $(item)Bandeira da Casa de Chá$() para fazer surgir o $(thing)Mercador Viajante$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:copper_cash_coin",
+            "text": "A moeda usada pelo $(thing)Mercador Viajante$() é a $(item)Moeda de Cobre$(). Venda itens a ele para obter moedas e use-as para comprar outros itens. $(br)As trocas podem ser consultadas no REI."
+        }
+    ]
+}

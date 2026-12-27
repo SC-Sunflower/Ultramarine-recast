@@ -9,7 +9,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "title": "灯",
+      "title": "灯笼与灯",
       "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
       "text": "$(thing)灯$()类方块摆放后会发光。"
     },

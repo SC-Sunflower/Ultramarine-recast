@@ -1,0 +1,11 @@
+{
+    "name": "Zusätzliche Dorfbewohnerangebote",
+    "icon": "minecraft:emerald",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Dorfbewohner vieler $(thing)Berufe$() haben neue Handelsangebote erhalten. Sie sind eine zusätzliche Quelle für bestimmte Blöcke und Gegenstände.$(br)Mit JER kannst du die Handelsangebote der Dorfbewohner nachschlagen."
+        }
+    ]
+}

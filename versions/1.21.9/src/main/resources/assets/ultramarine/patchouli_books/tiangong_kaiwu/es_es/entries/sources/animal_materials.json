@@ -1,0 +1,23 @@
+{
+    "name": "Materiales que sueltan las criaturas",
+    "icon": "ultramarine:fur",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Algunas criaturas sueltan materiales adicionales al ser derrotadas."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Piel",
+            "item": "ultramarine:fur",
+            "text": "Al derrotar $(thing)zorros$(), $(thing)conejos$() o $(thing)cabras$(), pueden soltar $(item)piel$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Carne cruda",
+            "item": "ultramarine:raw_meat",
+            "text": "Al derrotar $(thing)hoglins$() o $(thing)devastadores$(), pueden soltar $(item)carne cruda$()."
+        }
+    ]
+}

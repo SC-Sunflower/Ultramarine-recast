@@ -1,0 +1,54 @@
+{
+    "name": "Bildhauertisch",
+    "icon": "ultramarine:chisel_table",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Mit dem $(item)Bildhauertisch$() kannst du viele dekorative Blöcke herstellen. Du brauchst dafür einen $(thing)Grundgegenstand$(), $(thing)Farbstoff$() und eine $(thing)Vorlage$(), die nicht verbraucht wird.$(br2)Der Bildhauertisch ist eine Mehrblockstruktur aus zwei Blöcken."
+        },
+        {
+            "type": "patchouli:multiblock",
+            "name": "Aufbau des Bildhauertischs",
+            "multiblock": {
+                "pattern": [
+                    [
+                        "B"
+                    ],
+                    [
+                        "0"
+                    ]
+                ],
+                "mapping": {
+                    "0": "ultramarine:porcelain_inlaid_table",
+                    "B": "ultramarine:brush_and_inkstone"
+                }
+            },
+            "text": "Benutze $(item)Pinsel und Tuschestein$(), um die Oberfläche zu öffnen."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brush_and_inkstone",
+            "recipe2": "ultramarine:porcelain_inlaid_table"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Vorlagen",
+            "item": "ultramarine:carved_wood_template,ultramarine:fangxin_template,ultramarine:fangxin_edge_template,ultramarine:zhaotou_template,ultramarine:gutou_template,ultramarine:rafter_template,ultramarine:rafter_end_template,ultramarine:architrave_template,ultramarine:caihua_template",
+            "text": "Mit dem Steinschneider kannst du $(item)polierten Schwarzstein$() zu $(thing)Vorlagen$() verarbeiten.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "Farbstoffe und Farbstoffpulver",
+            "recipe": "ultramarine:blue_dye_powder",
+            "text": "$(item)Farbstoffpulver$() sind kleinere Farbstoffportionen für Rezepte."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Beispiele",
+            "item": "ultramarine:red_carved_wood,ultramarine:yellow_and_green_carved_wood,ultramarine:white_blue_green_zhaotou,ultramarine:green_carved_wanzi_rafter_end,ultramarine:red_and_cyan_tuanhua_slab,ultramarine:light_blue_su_style_caihua",
+            "text": "Hier siehst du einige Blöcke, die du am $(item)Bildhauertisch$() herstellen kannst. Die Rezepte findest du in JEI."
+        }
+    ]
+}

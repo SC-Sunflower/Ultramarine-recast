@@ -1,0 +1,32 @@
+{
+    "name": "磁器ブロック",
+    "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)磁器$()ブロックは、$(thing)シルクタッチ$()の付いていない道具で壊した場合にのみ磁器片をドロップします。$(thing)磁器片$()はクラフト素材として使えます。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "磁器片",
+            "item": "ultramarine:porcelain_piece",
+            "text": "ほとんどの白や色付きの磁器関連ブロックから磁器片がドロップします。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "青花磁器",
+            "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+            "text": "$(thing)青花磁器$()ブロックからは専用の破片や磁器片がドロップします。一般的なドロップは$(item)青花磁器の破片$()で、$(item)青花磁器片$()はまれにドロップします。ドロップ率は$(thing)幸運$()のエンチャントで上がります。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:tools/blue_and_white_porcelain_tools"
+            ],
+            "text": "$(item)青花磁器片$()から、専用の道具や武器を作れます。"
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "name": "Blocos de porcelana",
+    "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Blocos de $(thing)Porcelana$() só deixam cair fragmentos de porcelana quando quebrados com uma ferramenta sem o encantamento $(thing)Toque Suave$(). Os $(thing)Fragmentos de Porcelana$() podem ser usados em receitas."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Fragmento de porcelana",
+            "item": "ultramarine:porcelain_piece",
+            "text": "A maioria dos blocos de porcelana branca ou colorida deixa cair $(item)Fragmentos de Porcelana$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Porcelana azul e branca",
+            "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+            "text": "Os blocos de $(thing)Porcelana Azul e Branca$() deixam cair fragmentos e estilhaços especiais. $(item)Estilhaços de Porcelana Azul e Branca$() são a queda comum, enquanto o $(item)Fragmento de Porcelana Azul e Branca$() é raro. O encantamento $(thing)Fortuna$() afeta as chances de obtenção.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:tools/blue_and_white_porcelain_tools"
+            ],
+            "text": "O $(item)Fragmento de Porcelana Azul e Branca$() pode ser usado para fabricar ferramentas e armas especiais."
+        }
+    ]
+}

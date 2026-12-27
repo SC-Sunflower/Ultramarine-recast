@@ -1,0 +1,16 @@
+{
+    "name": "Snickarbänk",
+    "icon": "ultramarine:woodworking_workbench",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Snickarbänken$() används för att bearbeta trä, ungefär som $(item)stenskäraren$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:woodworking_workbench",
+            "text": "Recept för $(item)snickarbänken$() finns i REI."
+        }
+    ]
+}

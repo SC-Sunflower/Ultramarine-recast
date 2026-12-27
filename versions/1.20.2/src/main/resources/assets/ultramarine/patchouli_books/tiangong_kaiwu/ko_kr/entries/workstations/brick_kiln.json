@@ -1,0 +1,34 @@
+{
+    "name": "벽돌 가마",
+    "icon": "ultramarine:brick_kiln",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)벽돌 가마$()에서는 두 가지 재료를 사용해 아이템을 만드는 $(thing)복합 제련$()을 할 수 있습니다."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brick_kiln",
+            "text": "첫 $(item)벽돌 가마$()를 만드는 데 필요한 $(item)청록색 벽돌$()은 전통 방식으로 얻어야 합니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "청록색 벽돌 만들기",
+            "item": "ultramarine:unfired_clay_brick,ultramarine:fired_brick,ultramarine:cyan_brick",
+            "text": "$(item)굽지 않은 점토 벽돌$()을 구워 $(item)구운 벽돌$()로 만든 뒤 물에 5분 동안 담가두면 $(item)청록색 벽돌$()을 얻습니다.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:text",
+            "title": "벽돌 가마 사용",
+            "text": "$(item)벽돌 가마$()는 화로와 비슷하지만 재료 두 가지를 사용합니다. JEI에서 조합법을 확인할 수 있습니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "벽돌 가마 자동화",
+            "item": "minecraft:hopper",
+            "text": "$(item)벽돌 가마$()는 일부 아이템 운송 장치와 호환됩니다. $(item)깔때기$() 등을 사용해 가마의 아이템과 상호작용할 수 있습니다. 위쪽은 연료 투입, 옆면은 재료 투입, 아래쪽은 완성품 배출에 사용합니다."
+        }
+    ]
+}

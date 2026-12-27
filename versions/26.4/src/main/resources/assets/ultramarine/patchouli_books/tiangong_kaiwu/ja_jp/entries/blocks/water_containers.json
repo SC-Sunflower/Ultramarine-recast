@@ -1,0 +1,17 @@
+{
+    "name": "水を入れられるブロック",
+    "icon": "ultramarine:lotus_leaves_bowl",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "一部のブロックには水を入れられ、水の有無によって見た目が変わります。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "水を入れられるブロック",
+            "item": "ultramarine:lotus_leaves_bowl",
+            "text": "$(item)水入りバケツ$()や空の$(item)バケツ$()を使って、水を入れたり取り出したりできます。"
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "name": "찻집 깃발",
+    "icon": "ultramarine:teahouse_flag",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)행상인$()은 $(item)찻집 깃발$() 근처에 나타납니다. 현재는 이 방법으로만 행상인과 $(thing)거래$()할 수 있습니다."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:teahouse_flag"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:sources/travelling_merchant"
+            ],
+            "text": "깃발을 설치하기만 하면 $(thing)행상인$()이 나타납니다. 출현 시점은 $(thing)떠돌이 상인$()의 출현과 연동됩니다."
+        }
+    ]
+}

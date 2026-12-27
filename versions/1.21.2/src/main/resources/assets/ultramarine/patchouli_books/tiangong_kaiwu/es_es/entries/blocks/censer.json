@@ -1,0 +1,22 @@
+{
+  "name": "Incensario",
+  "icon": "ultramarine:bronze_censer",
+  "category": "ultramarine:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Con un $(item)incensario$() puedes quemar incienso para obtener $(thing)regeneración$() en la zona cercana."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ultramarine:bronze_censer",
+      "text": "También hay otro tipo de incensario disponible."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "ultramarine:incense",
+      "text": "En el $(thing)mercader ambulante$() puedes comprar $(item)incienso$().",
+      "link_recipe": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+    "name": "나무 망치",
+    "icon": "ultramarine:wooden_mallet",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)나무 망치$()는 군청 모드의 주요 도구입니다. 여러 블록의 상태를 전환할 수 있습니다.$(br2)Jade 모드와 호환됩니다. Jade를 사용하는 경우 상태를 조절할 수 있는 블록을 바라보면 안내가 표시됩니다."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:wooden_mallet"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "기와",
+            "item": "ultramarine:blue_roof_tiles,ultramarine:yellow_roof_tile_edge,ultramarine:green_roof_tile_stairs",
+            "text": "$(item)기와$() 블록은 상태를 바꾸면 반 블록 아래로 이동합니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "서까래",
+            "item": "ultramarine:gilded_dark_oak_rafter,ultramarine:blue_carved_tiger_eye_rafter_end",
+            "text": "$(item)서까래$() 블록의 상태를 바꾸면 반 블록 위로 이동합니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "흰 대리석 난간",
+            "item": "ultramarine:white_marble_railing",
+            "text": "$(item)흰 대리석 난간$()은 상태를 바꾸면 반 블록 아래로 이동합니다. 웅크린 상태에서 이 블록에 나무 망치를 사용하면 $(thing)“잠금”$() 상태를 전환해 중앙 기둥을 고정하거나 풀 수 있습니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "방향 회전 블록",
+            "item": "ultramarine:carved_dark_oak_beam_edge,ultramarine:red_cyan_blue_fangxin,ultramarine:blue_fangxin_edge",
+            "text": "일부 블록은 회전 방식이 복잡합니다. 나무 망치로 추가 회전 상태를 조절할 수 있습니다."
+        }
+    ]
+}

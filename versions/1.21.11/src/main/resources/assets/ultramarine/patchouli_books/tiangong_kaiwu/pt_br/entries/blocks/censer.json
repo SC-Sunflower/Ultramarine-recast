@@ -1,0 +1,22 @@
+{
+    "name": "Incensário",
+    "icon": "ultramarine:bronze_censer",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "O $(item)Incensário$() queima incenso e concede o efeito de $(thing)regeneração$() em área."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:bronze_censer",
+            "text": "Há também outro tipo de incensário."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:incense",
+            "text": "É possível comprar $(item)Incenso$() do $(thing)Mercador Viajante$().",
+            "link_recipe": true
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "生物材料掉落",
+    "icon": "ultramarine:fur",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "擊敗某些生物時，牠們可能會額外掉落材料。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "毛皮",
+            "item": "ultramarine:fur",
+            "text": "擊敗$(thing)狐狸$()、$(thing)兔子$()或$(thing)山羊$()時，可能會掉落$(item)毛皮$()。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "生肉",
+            "item": "ultramarine:raw_meat",
+            "text": "擊敗$(thing)豬布獸$()或$(thing)劫毀獸$()時，可能會掉落$(item)生肉$()。"
+        }
+    ]
+}

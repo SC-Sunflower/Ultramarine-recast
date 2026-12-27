@@ -1,0 +1,11 @@
+{
+    "name": "村人の追加取引",
+    "icon": "minecraft:emerald",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "さまざまな$(thing)職業$()の村人に新しい取引が追加され、一部のアイテムやブロックを入手できます。$(br)村人の取引内容はJERで確認できます。"
+        }
+    ]
+}

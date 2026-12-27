@@ -1,0 +1,22 @@
+{
+    "name": "Курильница",
+    "icon": "ultramarine:bronze_censer",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Курильница$() используется для сжигания благовоний и накладывает эффект $(thing)регенерации$() по области."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:bronze_censer",
+            "text": "Также доступен другой тип курильницы."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:incense",
+            "text": "$(item)Благовония$() можно купить у $(thing)путешествующего торговца$().",
+            "link_recipe": true
+        }
+    ]
+}

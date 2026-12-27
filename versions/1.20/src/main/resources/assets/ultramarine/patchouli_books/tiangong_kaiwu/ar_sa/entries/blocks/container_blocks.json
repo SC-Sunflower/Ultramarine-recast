@@ -1,0 +1,17 @@
+{
+    "name": "كتل التخزين",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "تُستخدم بعض الكتل لتخزين العناصر، وتختلف سعتها من كتلة إلى أخرى."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "تخزين الطعام أو العناصر",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "لا يمكن تخزين سوى الطعام في بعض كتل التخزين، بينما تقبل كتل أخرى جميع العناصر."
+        }
+    ]
+}

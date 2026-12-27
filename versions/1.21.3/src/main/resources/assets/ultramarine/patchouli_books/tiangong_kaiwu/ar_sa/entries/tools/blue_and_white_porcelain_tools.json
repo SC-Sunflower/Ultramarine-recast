@@ -1,0 +1,25 @@
+{
+    "name": "الخزف الأزرق والأبيض",
+    "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "اجمع بين $(bold)العناصر الذهبية$() و$(item)قطعة الخزف الأزرق والأبيض$() لصنع أدوات وأسلحة من $(thing)الخزف الأزرق والأبيض$(). تتميز بسرعة تعدين وإلحاق ضرر أكبر، لكنها شديدة الهشاشة."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "الأدوات والأسلحة",
+            "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+            "text": "يمكنك صنع $(thing)سيوف$() و$(thing)مجارف$() و$(thing)معاول$() و$(thing)فؤوس$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/porcelain"
+            ],
+            "text": "من دون $(thing)لمسة الحرير$()، قد يؤدي كسر كتلة من $(bold)الخزف الأزرق والأبيض$() إلى الحصول على $(item)قطعة الخزف الأزرق والأبيض$() باحتمال ضئيل. يؤثر تأثير $(thing)الثروة$() في هذا الاحتمال."
+        }
+    ]
+}

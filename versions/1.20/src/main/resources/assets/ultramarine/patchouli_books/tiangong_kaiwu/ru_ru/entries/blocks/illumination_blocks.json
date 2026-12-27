@@ -1,0 +1,29 @@
+{
+    "name": "Осветительные блоки",
+    "icon": "ultramarine:red_candle",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Некоторые блоки излучают свет после установки, а некоторые можно зажечь с помощью $(item)Огнива$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Фонари и лампы",
+            "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
+            "text": "$(thing)Фонари$() и $(thing)лампы$() светятся после установки."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Свечи",
+            "item": "ultramarine:red_candle,ultramarine:tricolor_candlestick,ultramarine:jade_candlestick",
+            "text": "$(thing)Свечи$() можно зажечь $(item)Огнивом$(), после чего они будут светиться."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Уличный фонарь",
+            "item": "ultramarine:red_lantern_streetlight,ultramarine:hanging_red_lantern_streetlight",
+            "text": "На $(thing)уличные фонари$() можно повесить дополнительные $(item)маленькие красные фонари$()."
+        }
+    ]
+}

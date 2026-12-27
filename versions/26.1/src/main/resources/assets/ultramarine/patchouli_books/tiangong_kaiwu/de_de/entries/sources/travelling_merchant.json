@@ -1,0 +1,33 @@
+{
+    "name": "Wanderhändler",
+    "icon": "ultramarine:copper_cash_coin",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Der $(thing)Wanderhändler$() erscheint von Zeit zu Zeit und kauft oder verkauft Gegenstände. Derzeit ist er die einzige Quelle für bestimmte Blöcke und Gegenstände."
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "ultramarine:travelling_merchant",
+            "text": "Der Wanderhändler sieht derzeit genauso aus wie der $(thing)Fahrende Händler$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:teahouse_flag",
+            "text": "Bei Sonnenaufgang kann in der Nähe einer $(item)Teehausflagge$() ein $(thing)Wanderhändler$() erscheinen, wenn sich ein Spieler in der Nähe befindet. Häufigkeit und Mechanik ähneln dem $(thing)Fahrenden Händler$()."
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/teahouse_flag"
+            ],
+            "text": "Stelle eine $(item)Teehausflagge$() her und platziere sie, damit ein $(thing)Wanderhändler$() erscheint."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:copper_cash_coin",
+            "text": "Die Währung des $(thing)Wanderhändlers$() sind $(item)Kupfermünzen$(). Verkaufe ihm Gegenstände, um Münzen zu erhalten und damit andere Gegenstände zu kaufen.$(br)Die Handelsangebote des Wanderhändlers findest du in REI."
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "Rouleau de peinture",
+    "icon": "ultramarine:painting_scroll",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Les $(item)rouleaux de peinture$() permettent d'obtenir les différents blocs de $(thing)peintures murales$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:painting_scroll",
+            "text": "Auprès du $(thing)marchand ambulant$(), tu peux acheter des $(item)rouleaux de peinture$(). Ouvre un $(item)rouleau$() avec des $(item)cisailles$() pour obtenir un bloc de peinture murale aléatoire."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Peintures murales",
+            "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+            "text": "La plupart des blocs de peinture murale s'obtiennent avec des $(item)rouleaux de peinture$().",
+            "link_recipe": true
+        }
+    ]
+}

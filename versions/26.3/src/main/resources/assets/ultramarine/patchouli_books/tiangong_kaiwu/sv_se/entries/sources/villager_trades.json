@@ -1,0 +1,11 @@
+{
+    "name": "Fler byboaffärer",
+    "icon": "minecraft:emerald",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Nya affärer har lagts till för flera $(thing)byboryrken$(). De ger tillgång till vissa föremål och block.$(br)JER kan användas för att granska byboaffärer."
+        }
+    ]
+}

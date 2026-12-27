@@ -1,0 +1,17 @@
+{
+    "name": "Blocs réservoirs",
+    "icon": "ultramarine:lotus_leaves_bowl",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Certains blocs peuvent stocker de l'eau et changent d'état selon qu'ils en contiennent ou non."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Récipients d'eau",
+            "item": "ultramarine:lotus_leaves_bowl",
+            "text": "Tu peux remplir le récipient ou en retirer de l'eau à l'aide d'un $(item)seau d'eau$() ou d'un $(item)seau$()."
+        }
+    ]
+}

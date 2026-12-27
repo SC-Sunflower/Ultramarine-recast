@@ -10,7 +10,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "minecraft:suspicious_gravel",
-      "text": "与原版一样，被替换的$(thing)可疑的沙砾$()有两种, 带有普通物品的与带有稀有物品的。"
+      "text": "与原版一样，被替换的$(thing)可疑的沙砾$()有两种：带有普通物品的与带有稀有物品的。"
     }
   ]
 }

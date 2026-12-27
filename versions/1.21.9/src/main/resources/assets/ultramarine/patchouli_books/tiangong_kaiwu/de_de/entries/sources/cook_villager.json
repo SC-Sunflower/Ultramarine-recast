@@ -1,0 +1,21 @@
+{
+    "name": "Koch-Dorfbewohner",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)Koch$()-Dorfbewohner kaufen und verkaufen Blöcke und Gegenstände rund ums Essen."
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "Koch-Dorfbewohner",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "Der Arbeitsplatz eines $(thing)Koch$()-Dorfbewohners ist der $(item)Essenskorb$()."
+        }
+    ]
+}

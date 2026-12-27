@@ -1,0 +1,23 @@
+{
+    "name": "Materiali dagli animali",
+    "icon": "ultramarine:fur",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Alcuni materiali si possono ottenere da determinati animali e creature."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Pelliccia",
+            "item": "ultramarine:fur",
+            "text": "Sconfiggendo una $(thing)volpe$(), un $(thing)coniglio$() o una $(thing)capra$() potrebbe cadere della $(item)pelliccia$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Carne cruda",
+            "item": "ultramarine:raw_meat",
+            "text": "Sconfiggendo un $(thing)hoglin$() o un $(thing)devastatore$() potrebbe cadere della $(item)carne cruda$()."
+        }
+    ]
+}

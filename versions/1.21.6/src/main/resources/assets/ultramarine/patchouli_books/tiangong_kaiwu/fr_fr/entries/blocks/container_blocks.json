@@ -1,0 +1,17 @@
+{
+    "name": "Blocs de rangement",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Certains blocs permettent de ranger des objets, et leur capacité varie d'un bloc à l'autre."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Stockage de nourriture ou d'objets",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "Certains blocs de rangement ne peuvent contenir que de la nourriture, tandis que d'autres acceptent tous les objets."
+        }
+    ]
+}

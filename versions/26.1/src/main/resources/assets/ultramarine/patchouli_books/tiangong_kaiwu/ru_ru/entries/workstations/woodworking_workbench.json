@@ -1,0 +1,16 @@
+{
+    "name": "Столярный верстак",
+    "icon": "ultramarine:woodworking_workbench",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Столярный верстак$() используется для обработки древесины и работает подобно $(item)камнерезу$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:woodworking_workbench",
+            "text": "Рецепты для $(item)столярного верстака$() можно посмотреть в REI."
+        }
+    ]
+}

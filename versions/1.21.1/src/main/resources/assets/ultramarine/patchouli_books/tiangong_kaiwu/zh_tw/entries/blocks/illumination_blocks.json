@@ -1,0 +1,29 @@
+{
+    "name": "照明方塊",
+    "icon": "ultramarine:red_candle",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "部分方塊放置後會發光；另有一些方塊需要用$(item)打火石$()點燃。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "燈籠與燈具",
+            "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
+            "text": "$(thing)燈籠與燈具$()放置後會發光。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "蠟燭",
+            "item": "ultramarine:red_candle,ultramarine:tricolor_candlestick,ultramarine:jade_candlestick",
+            "text": "使用$(item)打火石$()點燃$(thing)蠟燭$()後，蠟燭便會發光。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "路燈",
+            "item": "ultramarine:red_lantern_streetlight,ultramarine:hanging_red_lantern_streetlight",
+            "text": "在$(thing)路燈$()上可以加掛更多$(item)小紅燈籠$()。"
+        }
+    ]
+}

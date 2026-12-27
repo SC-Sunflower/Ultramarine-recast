@@ -1,0 +1,21 @@
+{
+    "name": "Villageois cuisinier",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Les villageois $(thing)cuisiniers$() achètent et vendent des blocs et des objets liés à la nourriture."
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "Villageois cuisinier",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "Le bloc de travail d'un villageois $(thing)cuisinier$() est le $(item)panier-repas$()."
+        }
+    ]
+}

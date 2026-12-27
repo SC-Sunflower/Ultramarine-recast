@@ -1,0 +1,16 @@
+{
+    "name": "古蹟廢墟",
+    "icon": "minecraft:brush",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)古蹟廢墟$()中的$(thing)可疑的沙礫$()有機會生成模組物品。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:suspicious_gravel",
+            "text": "和原版一樣，被取代的$(thing)可疑的沙礫$()分為兩種：含一般物品的沙礫，以及含稀有物品的沙礫。"
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Bloques para sentarse",
+    "icon": "ultramarine:ebony_chair",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Puedes sentarte en algunos bloques, como las sillas. Apunta al bloque y pulsa la tecla de uso."
+        }
+    ]
+}

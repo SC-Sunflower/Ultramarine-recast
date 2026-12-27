@@ -1,0 +1,25 @@
+{
+    "name": "Blau-Weiß-Porzellan",
+    "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Mit $(bold)Goldgegenständen$() und $(item)Blau-Weiß-Porzellanstücken$() kannst du $(thing)Blau-Weiß-Porzellan$()-Werkzeuge und -Waffen herstellen. Sie bauen schneller ab und verursachen mehr Schaden, sind aber sehr zerbrechlich."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Werkzeuge und Waffen",
+            "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+            "text": "Du kannst $(thing)Schwerter$(), $(thing)Schaufeln$(), $(thing)Spitzhacken$() und $(thing)Äxte$() herstellen.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/porcelain"
+            ],
+            "text": "Mit einem Werkzeug ohne $(thing)Behutsamkeit$() erhältst du beim Abbau eines $(bold)Blau-Weiß-Porzellan$()-Blocks mit geringer Wahrscheinlichkeit ein $(item)Blau-Weiß-Porzellanstück$(). Die Verzauberung $(thing)Glück$() beeinflusst diesen Drop."
+        }
+    ]
+}

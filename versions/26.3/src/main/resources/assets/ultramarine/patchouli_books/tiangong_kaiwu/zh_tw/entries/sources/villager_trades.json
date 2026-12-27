@@ -1,0 +1,11 @@
+{
+    "name": "村民額外交易",
+    "icon": "minecraft:emerald",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "各種$(thing)職業$()的村民都新增了交易項目，可透過這些交易取得部分方塊和物品。$(br)可使用 JER 查看村民交易項目。"
+        }
+    ]
+}

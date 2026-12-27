@@ -1,0 +1,17 @@
+{
+    "name": "Blocos de comida",
+    "icon": "ultramarine:plated_mooncakes",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "É possível consumir $(thing)Blocos de Comida$() colocados no mundo. Quando todas as porções forem consumidas, o recipiente será devolvido, caso haja um. Comer a comida servida no prato tem o mesmo efeito que consumir o alimento diretamente."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Alimentos variados",
+            "item": "ultramarine:plated_mooncakes,ultramarine:plated_ham,ultramarine:xiaolongbao",
+            "text": "A quantidade de alimento e o recipiente devolvido ao consumir tudo variam conforme o bloco de comida."
+        }
+    ]
+}

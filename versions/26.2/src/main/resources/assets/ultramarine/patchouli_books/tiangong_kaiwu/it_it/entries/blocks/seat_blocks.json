@@ -1,0 +1,11 @@
+{
+    "name": "Blocchi su cui sedersi",
+    "icon": "ultramarine:ebony_chair",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Alcuni blocchi, come le sedie, permettono di sedersi. Usandoli, il giocatore si siede sopra."
+        }
+    ]
+}

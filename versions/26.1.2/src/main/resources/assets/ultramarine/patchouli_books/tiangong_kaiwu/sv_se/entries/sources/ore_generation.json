@@ -1,0 +1,39 @@
+{
+    "name": "Naturlig malmgenerering",
+    "icon": "ultramarine:jade_ore",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Fyra nya sorters malm har lagts till. Var och en fyller olika syften vid tillverkning."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Jade",
+            "item": "ultramarine:jade_ore,ultramarine:deepslate_jade_ore,ultramarine:jade",
+            "text": "$(item)Jademalm$() genereras djupt under marken i små kluster, ungefär som $(item)diamantmalm$().$(br)Du behöver ett verktyg av $(thing)järn$() eller bättre för att bryta den.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Magnesit",
+            "item": "ultramarine:magnesite_ore,ultramarine:deepslate_magnesite_ore,ultramarine:magnesite",
+            "text": "$(item)Magnesitmalm$() genereras ungefär som $(item)Lapis lazuli$().$(br)Du behöver ett verktyg av $(thing)sten$() eller bättre för att bryta den.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Hematit",
+            "item": "ultramarine:hematite_ore,ultramarine:deepslate_hematite_ore,ultramarine:raw_hematite",
+            "text": "$(item)Hematitmalm$() genereras på samma höjder som $(item)järnmalm$().$(br)Du behöver ett verktyg av $(thing)sten$() eller bättre för att bryta den.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Netherkobolt",
+            "item": "ultramarine:nether_cobalt_ore,ultramarine:raw_cobalt",
+            "text": "$(item)Netherkoboltmalm$() genereras djupt nere i $(thing)Nether$(), vanligtvis i små kluster.$(br)Du behöver ett verktyg av $(thing)järn$() eller bättre för att bryta den.",
+            "link_recipe": true
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "name": "Bandiera della casa da tè",
+    "icon": "ultramarine:teahouse_flag",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "La $(item)bandiera della casa da tè$() è il punto in cui compare il $(thing)mercante viaggiatore$(). Attualmente è l'unico modo per ottenere $(thing)scambi con il mercante viaggiatore$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:teahouse_flag"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:sources/travelling_merchant"
+            ],
+            "text": "Basta piazzare la bandiera perché compaia il $(thing)mercante viaggiatore$(); l'orario di comparsa è legato a quello del $(thing)mercante errante$()."
+        }
+    ]
+}

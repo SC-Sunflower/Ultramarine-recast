@@ -1,0 +1,11 @@
+{
+    "name": "앉을 수 있는 블록",
+    "icon": "ultramarine:ebony_chair",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "의자와 같은 일부 블록에는 앉을 수 있습니다. 블록을 바라보고 사용 키를 누르세요."
+        }
+    ]
+}

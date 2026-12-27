@@ -1,0 +1,11 @@
+{
+    "name": "Blocos para sentar",
+    "icon": "ultramarine:ebony_chair",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "É possível sentar em alguns blocos, como cadeiras, usando-os."
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "儲物方塊",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "某些方塊可用來存放物品，各方塊的儲存容量不盡相同。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "食物與物品儲存",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "有些儲物方塊只能存放食物，另一些則可存放各種物品。"
+        }
+    ]
+}

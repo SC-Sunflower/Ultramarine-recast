@@ -1,0 +1,29 @@
+{
+    "name": "Ljusblock",
+    "icon": "ultramarine:red_candle",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Vissa block lyser när de placeras ut, och vissa kan tändas med $(item)tändstål$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Lyktor och lampor",
+            "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
+            "text": "$(thing)Lyktor$() och $(thing)lampor$() lyser när de placeras ut."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Stearinljus",
+            "item": "ultramarine:red_candle,ultramarine:tricolor_candlestick,ultramarine:jade_candlestick",
+            "text": "$(thing)Stearinljus$() kan tändas med $(item)tändstål$() och ger ifrån sig ljus."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Gatlykta",
+            "item": "ultramarine:red_lantern_streetlight,ultramarine:hanging_red_lantern_streetlight",
+            "text": "Fler $(item)små röda lyktor$() kan sättas fast på $(thing)gatlyktor$()."
+        }
+    ]
+}

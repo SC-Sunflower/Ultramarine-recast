@@ -1,0 +1,16 @@
+{
+  "name": "Ruinas del sendero",
+  "icon": "minecraft:brush",
+  "category": "ultramarine:sources",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A veces, la $(thing)arena sospechosa$() generada en las $(thing)ruinas del sendero$() se transforma para contener objetos de este mod."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:suspicious_gravel",
+      "text": "Al igual que en el juego base, hay dos tipos de $(thing)arena sospechosa$() modificada: una contiene objetos comunes y la otra, objetos raros."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "動物から得られる素材",
+    "icon": "ultramarine:fur",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "特定の動物やモブから入手できる素材があります。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "毛皮",
+            "item": "ultramarine:fur",
+            "text": "$(thing)キツネ$()、$(thing)ウサギ$()、$(thing)ヤギ$()を倒すと$(item)毛皮$()を落とすことがあります。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "生肉",
+            "item": "ultramarine:raw_meat",
+            "text": "$(thing)ホグリン$()や$(thing)ラヴェジャー$()を倒すと$(item)生肉$()を落とすことがあります。"
+        }
+    ]
+}

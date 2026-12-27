@@ -1,0 +1,16 @@
+{
+    "name": "Ruines de sentier",
+    "icon": "minecraft:brush",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Le contenu du $(thing)gravier suspect$() trouvé dans les $(thing)ruines de sentier$() peut parfois être remplacé par des objets de ce mod."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:suspicious_gravel",
+            "text": "Comme dans le jeu de base, il existe deux types de $(thing)gravier suspect$() modifié : l'un contient des objets courants et l'autre des objets rares."
+        }
+    ]
+}

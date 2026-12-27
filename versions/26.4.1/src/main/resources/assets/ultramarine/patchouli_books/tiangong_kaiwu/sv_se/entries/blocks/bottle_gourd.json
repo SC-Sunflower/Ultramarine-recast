@@ -1,0 +1,17 @@
+{
+    "name": "Flaskkalebass",
+    "icon": "ultramarine:bottle_gourd",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Flaskkalebassen$() kan rymma upp till 6 flaskor med samma sorts dryck. Använd drycken på blocket för att förvara den och använd sedan flaskkalebassen för att dricka."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:bottle_gourd",
+            "text": "Blocket kan köpas av en $(thing)kockbybo$().",
+            "link_recipe": true
+        }
+    ]
+}

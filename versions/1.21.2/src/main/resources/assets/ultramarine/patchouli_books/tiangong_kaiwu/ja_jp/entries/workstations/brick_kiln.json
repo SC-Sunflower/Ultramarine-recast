@@ -1,0 +1,34 @@
+{
+    "name": "レンガ窯",
+    "icon": "ultramarine:brick_kiln",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)レンガ窯$()では$(thing)複合精錬$()を行い、2種類の素材からアイテムを作ります。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brick_kiln",
+            "text": "ただし、最初の$(item)青緑色のレンガ$()を入手して$(item)レンガ窯$()を作るには、従来の方法を使う必要があります。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "青緑色のレンガの作り方",
+            "item": "ultramarine:unfired_clay_brick,ultramarine:fired_brick,ultramarine:cyan_brick",
+            "text": "$(item)青緑色のレンガ$()を作るには、$(item)未焼成の粘土レンガ$()を精錬して$(item)焼成済みレンガ$()にし、水に入れて5分待ちます。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:text",
+            "title": "レンガ窯の使い方",
+            "text": "$(item)レンガ窯$()はかまどに似ていますが、素材を2種類投入します。レシピはJEIで確認できます。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "窯の自動化",
+            "item": "minecraft:hopper",
+            "text": "$(item)レンガ窯$()は一部のアイテム搬送に対応しています。$(item)ホッパー$()などを使ってアイテムを入れたり取り出したりできます。上面から燃料、側面から素材を投入し、下面から完成品を取り出します。"
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Rovine dei sentieri",
+    "icon": "minecraft:brush",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "A volte, la $(thing)sabbia sospetta$() generata nelle $(thing)rovine dei sentieri$() viene trasformata e contiene oggetti di questa mod."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:suspicious_gravel",
+            "text": "Come nella versione originale, esistono due tipi di $(thing)sabbia sospetta$(): una con oggetti comuni e una con oggetti rari."
+        }
+    ]
+}

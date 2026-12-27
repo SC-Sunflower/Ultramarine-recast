@@ -1,0 +1,32 @@
+{
+  "name": "Bloques de porcelana",
+  "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+  "category": "ultramarine:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Si rompes bloques de $(thing)porcelana$() con una herramienta sin $(thing)Toque de seda$(), solo obtendrás fragmentos de porcelana. Los $(thing)fragmentos$() sirven como material de fabricación."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Fragmento de porcelana",
+      "item": "ultramarine:porcelain_piece",
+      "text": "La mayoría de los bloques de porcelana, blancos y de colores, sueltan fragmentos de porcelana.",
+      "link_recipe": true
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Porcelana azul y blanca",
+      "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+      "text": "Los bloques de $(thing)porcelana azul y blanca$() sueltan botines especiales: los $(item)fragmentos de porcelana azul y blanca$() son el botín común, mientras que la $(item)pieza de porcelana azul y blanca$() es un botín raro. El encantamiento $(thing)Fortuna$() afecta la probabilidad de obtener ambos objetos.",
+      "link_recipe": true
+    },
+    {
+      "type": "patchouli:relations",
+      "entries": [
+        "ultramarine:tools/blue_and_white_porcelain_tools"
+      ],
+      "text": "Con las $(item)piezas de porcelana azul y blanca$() puedes fabricar armas y herramientas únicas."
+    }
+  ]
+}

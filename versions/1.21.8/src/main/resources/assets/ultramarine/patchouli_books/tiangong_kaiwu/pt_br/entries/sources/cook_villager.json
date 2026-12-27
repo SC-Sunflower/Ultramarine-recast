@@ -1,0 +1,21 @@
+{
+    "name": "Profissão de cozinheiro",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Aldeões $(thing)Cozinheiros$() vendem e compram itens e blocos relacionados a alimentos."
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "Aldeão cozinheiro",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "O $(item)Cesto de Comida$() é o bloco de trabalho dos aldeões $(thing)Cozinheiros$()."
+        }
+    ]
+}

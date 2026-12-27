@@ -1,0 +1,16 @@
+{
+    "name": "木工台",
+    "icon": "ultramarine:woodworking_workbench",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)木工台$()では、$(item)石切台$()と同じように木材を加工できます。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:woodworking_workbench",
+            "text": "$(item)木工台$()で使えるレシピはREIで確認できます。"
+        }
+    ]
+}

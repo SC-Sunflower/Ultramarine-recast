@@ -1,0 +1,17 @@
+{
+    "name": "Gourde-calebasse",
+    "icon": "ultramarine:bottle_gourd",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "La $(item)gourde-calebasse$() peut contenir jusqu'à six potions du même type. Utilise une potion sur la gourde pour la stocker, puis utilise directement la gourde pour boire une potion conservée."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:bottle_gourd",
+            "text": "Ce bloc peut être obtenu en faisant du commerce avec un villageois $(thing)cuisinier$().",
+            "link_recipe": true
+        }
+    ]
+}

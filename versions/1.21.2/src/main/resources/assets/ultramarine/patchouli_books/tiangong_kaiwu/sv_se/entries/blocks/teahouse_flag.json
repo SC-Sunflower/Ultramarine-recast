@@ -1,0 +1,22 @@
+{
+    "name": "Tehusflagga",
+    "icon": "ultramarine:teahouse_flag",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Tehusflaggan$() är platsen där den $(thing)resande köpmannen$() dyker upp. Just nu är det det enda sättet att få $(thing)handel med den resande köpmannen$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:teahouse_flag"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:sources/travelling_merchant"
+            ],
+            "text": "Det räcker att placera ut flaggan för att den $(thing)resande köpmannen$() ska dyka upp. Tidpunkten är kopplad till när den $(thing)vandrande byteshandlaren$() dyker upp."
+        }
+    ]
+}

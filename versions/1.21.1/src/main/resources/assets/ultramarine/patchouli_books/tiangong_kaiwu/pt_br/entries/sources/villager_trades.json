@@ -1,0 +1,11 @@
+{
+    "name": "Trocas adicionais de aldeões",
+    "icon": "minecraft:emerald",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Novas opções de troca são adicionadas a várias $(thing)profissões de aldeão$(), oferecendo uma forma de obter alguns itens e blocos.$(br)Use o JER para consultar as opções de troca dos aldeões."
+        }
+    ]
+}

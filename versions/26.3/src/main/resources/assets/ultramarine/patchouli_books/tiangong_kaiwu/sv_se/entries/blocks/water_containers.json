@@ -1,0 +1,17 @@
+{
+    "name": "Vattenbehållarblock",
+    "icon": "ultramarine:lotus_leaves_bowl",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Vissa block kan fyllas med vatten och har olika utseende beroende på om de är fyllda eller inte."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Vattenbehållare",
+            "item": "ultramarine:lotus_leaves_bowl",
+            "text": "$(item)Vattenhinkar$() och tomma $(item)hinkar$() kan användas för att fylla och tömma vattenbehållarblock."
+        }
+    ]
+}

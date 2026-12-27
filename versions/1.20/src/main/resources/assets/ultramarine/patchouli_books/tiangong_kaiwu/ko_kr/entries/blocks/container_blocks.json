@@ -1,0 +1,17 @@
+{
+    "name": "저장 블록",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "일부 블록에는 아이템을 보관할 수 있습니다. 블록마다 보관할 수 있는 공간이 다릅니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "음식 또는 아이템 보관",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "저장 블록 중에는 음식만 보관할 수 있는 블록도 있고, 모든 아이템을 보관할 수 있는 블록도 있습니다."
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "name": "행상인",
+    "icon": "ultramarine:copper_cash_coin",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)행상인$()은 때때로 나타나 아이템을 사고팝니다. 현재 일부 블록과 아이템을 얻을 수 있는 유일한 방법입니다."
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "ultramarine:travelling_merchant",
+            "text": "현재 행상인의 외형은 $(thing)떠돌이 상인$()과 같습니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:teahouse_flag",
+            "text": "매일 해가 뜰 때 $(item)찻집 깃발$() 근처에 플레이어가 있으면, $(thing)행상인$()이 깃발 근처에 나타날 수 있습니다. 출현 확률과 방식은 $(thing)떠돌이 상인$()과 비슷합니다."
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/teahouse_flag"
+            ],
+            "text": "$(item)찻집 깃발$()을 제작해 설치하면 $(thing)행상인$()을 불러올 수 있습니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:copper_cash_coin",
+            "text": "$(thing)행상인$()의 화폐는 $(item)구리 동전$()입니다. 행상인에게 아이템을 팔아 구리 동전을 얻고, 구리 동전으로 다른 아이템을 구매할 수 있습니다.$(br)거래 목록은 JEI에서 확인할 수 있습니다."
+        }
+    ]
+}

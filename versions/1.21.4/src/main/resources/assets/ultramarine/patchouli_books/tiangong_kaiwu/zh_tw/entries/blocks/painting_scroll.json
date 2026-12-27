@@ -1,0 +1,23 @@
+{
+    "name": "畫軸",
+    "icon": "ultramarine:painting_scroll",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)畫軸$()可以產生各種$(thing)掛畫$()方塊。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:painting_scroll",
+            "text": "可向$(thing)行商$()購買$(item)畫軸$()。用$(item)剪刀$()拆解$(item)畫軸$()可隨機取得一種掛畫方塊。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "掛畫",
+            "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+            "text": "大多數掛畫方塊都可從$(item)畫軸$()取得。",
+            "link_recipe": true
+        }
+    ]
+}

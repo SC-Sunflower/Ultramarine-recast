@@ -1,0 +1,34 @@
+{
+    "name": "Four à briques",
+    "icon": "ultramarine:brick_kiln",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Le $(item)four à briques$() permet d'utiliser les recettes de $(thing)fusion composite$(), qui produisent des objets à partir de deux ingrédients."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brick_kiln",
+            "text": "Pour obtenir les $(item)briques cyan$() nécessaires à la fabrication de ton premier $(item)four à briques$(), il faut toutefois procéder de façon traditionnelle."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Fabriquer des briques cyan",
+            "item": "ultramarine:unfired_clay_brick,ultramarine:fired_brick,ultramarine:cyan_brick",
+            "text": "Fais cuire une $(item)brique d'argile crue$() pour obtenir une $(item)brique cuite$(), puis laisse-la tremper dans l'eau pendant cinq minutes pour obtenir une $(item)brique cyan$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:text",
+            "title": "Utiliser le four à briques",
+            "text": "Le $(item)four à briques$() fonctionne comme un four, mais utilise deux ingrédients. Consulte JEI pour voir les recettes."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Transport d'objets dans le four",
+            "item": "minecraft:hopper",
+            "text": "Le $(item)four à briques$() prend partiellement en charge le transport d'objets. Tu peux interagir avec son contenu à l'aide de $(item)entonnoirs$() ou autrement. Le combustible entre par le haut, les ingrédients par les côtés et les produits sortent par le bas."
+        }
+    ]
+}

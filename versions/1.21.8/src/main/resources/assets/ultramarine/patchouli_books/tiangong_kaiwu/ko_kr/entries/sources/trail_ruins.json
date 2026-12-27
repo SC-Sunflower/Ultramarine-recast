@@ -1,0 +1,16 @@
+{
+    "name": "고대 유적",
+    "icon": "minecraft:brush",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "때때로 $(thing)고대 유적$()에서 생성되는 $(thing)수상한 모래$()가 이 모드의 아이템을 담은 상태로 바뀌기도 합니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:suspicious_gravel",
+            "text": "바닐라와 마찬가지로 $(thing)수상한 모래$()에는 일반 아이템이 든 종류와 희귀 아이템이 든 종류가 있습니다."
+        }
+    ]
+}

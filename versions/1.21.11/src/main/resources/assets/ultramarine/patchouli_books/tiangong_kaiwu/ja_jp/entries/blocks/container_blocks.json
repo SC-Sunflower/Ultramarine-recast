@@ -1,0 +1,17 @@
+{
+    "name": "収納ブロック",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "一部のブロックにはアイテムを収納できます。収納できる容量はブロックによって異なります。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "食べ物とアイテムの収納",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "食べ物だけを収納できるものと、あらゆるアイテムを収納できるものがあります。"
+        }
+    ]
+}

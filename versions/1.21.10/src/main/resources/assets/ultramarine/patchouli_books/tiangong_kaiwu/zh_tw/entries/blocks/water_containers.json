@@ -1,0 +1,17 @@
+{
+    "name": "盛水方塊",
+    "icon": "ultramarine:lotus_leaves_bowl",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "有些方塊可以裝水，裝滿與未裝滿時會呈現不同的方塊狀態。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "水容器",
+            "item": "ultramarine:lotus_leaves_bowl",
+            "text": "使用$(item)水桶$()和$(item)桶$()可將水裝入容器，或取出容器中的水。"
+        }
+    ]
+}

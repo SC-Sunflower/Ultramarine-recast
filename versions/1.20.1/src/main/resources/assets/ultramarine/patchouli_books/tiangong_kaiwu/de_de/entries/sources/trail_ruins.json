@@ -1,0 +1,16 @@
+{
+    "name": "Pfadruinen",
+    "icon": "minecraft:brush",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Manchmal wird $(thing)Verdächtiger Sand$(), der in $(thing)Pfadruinen$() vorkommt, so verändert, dass er Gegenstände aus dieser Mod enthält."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:suspicious_gravel",
+            "text": "Wie im Grundspiel gibt es zwei Arten von $(thing)Verdächtigem Sand$(): eine mit gewöhnlichen Gegenständen und eine mit seltenen."
+        }
+    ]
+}

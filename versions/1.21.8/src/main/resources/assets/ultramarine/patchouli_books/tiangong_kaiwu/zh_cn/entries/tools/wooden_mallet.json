@@ -27,7 +27,7 @@
             "type": "patchouli:spotlight",
             "title": "汉白玉栏杆",
             "item": "ultramarine:white_marble_railing",
-            "text": "$(item)汉白玉栏杆$()可以被调整到向下偏移半方块的位置。在潜行时对该方块使用木锤则可以调整$(thing)“锁定”$()状态，固定中心的立柱。"
+            "text": "$(item)汉白玉栏杆$()可以被调整到向下偏移半方块的位置。在潜行时对该方块使用木锤则可以调整$(thing)“锁定”$()状态，锁定或解锁中心立柱。"
         },
         {
             "type": "patchouli:spotlight",

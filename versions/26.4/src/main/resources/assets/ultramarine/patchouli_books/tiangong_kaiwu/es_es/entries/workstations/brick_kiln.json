@@ -1,0 +1,34 @@
+{
+  "name": "Horno de ladrillos",
+  "icon": "ultramarine:brick_kiln",
+  "category": "ultramarine:workstations",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "El $(item)horno de ladrillos$() permite la $(thing)fundición compuesta$(), que procesa objetos con dos ingredientes."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ultramarine:brick_kiln",
+      "text": "Sin embargo, para conseguir tus primeros $(item)ladrillos cian$() y fabricar el primer $(item)horno de ladrillos$(), tendrás que seguir el método tradicional."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Fabricar ladrillo cian",
+      "item": "ultramarine:unfired_clay_brick,ultramarine:fired_brick,ultramarine:cyan_brick",
+      "text": "Cuece un $(item)ladrillo de arcilla sin cocer$() para obtener un $(item)ladrillo cocido$(). Déjalo en agua cinco minutos para conseguir un $(item)ladrillo cian$().",
+      "link_recipe": true
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Usar el horno de ladrillos",
+      "text": "El $(item)horno de ladrillos$() funciona como un horno, pero utiliza dos ingredientes. Puedes consultar las recetas en REI."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Automatización del horno de ladrillos",
+      "item": "minecraft:hopper",
+      "text": "El $(item)horno de ladrillos$() admite parcialmente el transporte de objetos. Puedes interactuar con su inventario mediante $(item)tolvas$() u otros medios. El combustible entra por arriba, los ingredientes por los lados y los productos salen por abajo."
+    }
+  ]
+}

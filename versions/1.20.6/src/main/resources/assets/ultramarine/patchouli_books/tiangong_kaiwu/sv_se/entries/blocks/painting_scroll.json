@@ -1,0 +1,23 @@
+{
+    "name": "Målningsrulle",
+    "icon": "ultramarine:painting_scroll",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Målningsrullen$() är källan till olika $(thing)målningsblock$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:painting_scroll",
+            "text": "$(item)Målningsrullen$() kan köpas av den $(thing)resande köpmannen$(). Klipp sönder $(item)målningsrullen$() med $(item)sax$() för att få ett slumpmässigt målningsblock."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Målningar",
+            "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+            "text": "Nästan alla målningar fås från $(item)målningsrullen$().",
+            "link_recipe": true
+        }
+    ]
+}

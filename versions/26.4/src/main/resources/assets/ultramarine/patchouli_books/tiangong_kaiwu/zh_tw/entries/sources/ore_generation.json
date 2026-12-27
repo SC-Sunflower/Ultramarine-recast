@@ -1,0 +1,39 @@
+{
+    "name": "自然礦物生成",
+    "icon": "ultramarine:jade_ore",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "目前新增了四種礦石，分別用於不同的合成配方。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "玉",
+            "item": "ultramarine:jade_ore,ultramarine:deepslate_jade_ore,ultramarine:jade",
+            "text": "$(item)玉礦石$()會在深層地下少量生成，與$(item)鑽石礦石$()相似。$(br)需要$(thing)鐵製$()或更高級的工具才能挖掘。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "菱鎂礦",
+            "item": "ultramarine:magnesite_ore,ultramarine:deepslate_magnesite_ore,ultramarine:magnesite",
+            "text": "$(item)菱鎂礦石$()的生成方式與$(item)青金石礦石$()相似。$(br)需要$(thing)石製$()或更高級的工具才能挖掘。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "赤鐵",
+            "item": "ultramarine:hematite_ore,ultramarine:deepslate_hematite_ore,ultramarine:raw_hematite",
+            "text": "$(item)赤鐵礦石$()和$(item)鐵礦石$()會在相同高度生成。$(br)需要$(thing)石製$()或更高級的工具才能挖掘。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "地獄鈷",
+            "item": "ultramarine:nether_cobalt_ore,ultramarine:raw_cobalt",
+            "text": "$(item)地獄鈷礦石$()會在$(thing)地獄$()的深處少量生成。$(br)需要$(thing)鐵製$()或更高級的工具才能挖掘。",
+            "link_recipe": true
+        }
+    ]
+}

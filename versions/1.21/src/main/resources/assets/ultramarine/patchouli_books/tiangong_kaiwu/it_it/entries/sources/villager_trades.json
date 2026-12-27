@@ -1,0 +1,11 @@
+{
+    "name": "Scambi aggiuntivi con i villici",
+    "icon": "minecraft:emerald",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Sono state aggiunte nuove opzioni di scambio per varie $(thing)professioni dei villici$(). Servono come fonte per ottenere alcuni oggetti e blocchi.$(br)Usa JER per consultare gli scambi con i villici."
+        }
+    ]
+}

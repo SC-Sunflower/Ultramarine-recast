@@ -1,0 +1,17 @@
+{
+    "name": "Tegole innevate",
+    "icon": "ultramarine:yellow_roof_tile_edge",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Durante le $(thing)nevicate$(), la neve può accumularsi sui blocchi di $(thing)tegole$() esposti. L'aspetto dei blocchi cambia in base alla quantità di neve. Mentre la neve si accumula, tende a concentrarsi sulle parti più basse del tetto."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Gestire la neve",
+            "item": "minecraft:iron_shovel,minecraft:snowball",
+            "text": "Le $(item)pale$() si possono usare per rimuovere la neve dalle $(thing)tegole$(), mentre le $(item)palle di neve$() aggiungono neve."
+        }
+    ]
+}

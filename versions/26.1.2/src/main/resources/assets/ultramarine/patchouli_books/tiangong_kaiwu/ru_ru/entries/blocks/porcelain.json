@@ -1,0 +1,32 @@
+{
+    "name": "Фарфоровые блоки",
+    "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Если ломать блоки из $(thing)фарфора$() инструментом без зачарования $(thing)Шёлковое касание$(), из них выпадают только фарфоровые фрагменты. $(thing)Фарфоровые фрагменты$() можно использовать в рецептах."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Фарфоровый фрагмент",
+            "item": "ultramarine:porcelain_piece",
+            "text": "Из большинства блоков, связанных с белым и цветным фарфором, выпадают $(item)фарфоровые фрагменты$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Сине-белый фарфор",
+            "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+            "text": "Из блоков $(thing)сине-белого фарфора$() выпадают особые фрагменты и осколки. $(item)Осколки сине-белого фарфора$() выпадают чаще, а $(item)фрагмент сине-белого фарфора$() — редко. На шанс выпадения влияет зачарование $(thing)Удача$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:tools/blue_and_white_porcelain_tools"
+            ],
+            "text": "Из $(item)фрагмента сине-белого фарфора$() можно изготовить особые инструменты и оружие."
+        }
+    ]
+}

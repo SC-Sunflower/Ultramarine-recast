@@ -1,0 +1,17 @@
+{
+    "name": "Bloques de almacenamiento",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Algunos bloques sirven para guardar objetos. La capacidad de almacenamiento depende del bloque."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Almacenamiento de comida u objetos",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "Algunos bloques de almacenamiento solo sirven para comida; otros admiten cualquier objeto."
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "name": "Porslinsblock",
+    "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)Porslinsblock$() släpper bara porslinsbitar om de krossas med ett verktyg utan förtrollningen $(thing)Silkesvante$(). $(thing)Porslinsbitar$() kan användas som tillverkningsmaterial."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Porslinsbit",
+            "item": "ultramarine:porcelain_piece",
+            "text": "De flesta block av vitt och färgat porslin släpper $(item)porslinsbitar$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Blåvitt porslin",
+            "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+            "text": "Block av $(thing)blåvitt porslin$() släpper i stället särskilda porslinsbitar och skärvor. $(item)Blåvita porslinsskärvor$() är ett vanligt byte, medan $(item)en blåvit porslinsbit$() är ett sällsynt byte. Chansen att få dem påverkas av förtrollningen $(thing)Rikedom$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:tools/blue_and_white_porcelain_tools"
+            ],
+            "text": "$(item)En blåvit porslinsbit$() kan användas för att tillverka särskilda verktyg och vapen."
+        }
+    ]
+}

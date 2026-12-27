@@ -16,7 +16,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "title": "白松石",
+      "title": "菱镁矿",
       "item": "ultramarine:magnesite_ore,ultramarine:deepslate_magnesite_ore,ultramarine:magnesite",
       "text": "$(item)菱镁矿$()的生成方式和$(item)青金石矿$()相似。$(br)需要$(thing)石质$()或更好工具采集。",
       "link_recipe": true

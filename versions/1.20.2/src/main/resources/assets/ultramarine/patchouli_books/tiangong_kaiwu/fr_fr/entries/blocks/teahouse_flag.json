@@ -1,0 +1,22 @@
+{
+    "name": "Drapeau de maison de thé",
+    "icon": "ultramarine:teahouse_flag",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Le $(thing)marchand ambulant$() peut apparaître près d'un $(item)drapeau de maison de thé$(). Pour le moment, c'est le seul moyen de $(thing)commercer$() avec lui."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:teahouse_flag"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:sources/travelling_merchant"
+            ],
+            "text": "Il suffit de poser le drapeau et d'attendre l'apparition d'un $(thing)marchand ambulant$(). Le moment et la probabilité d'apparition dépendent de ceux du $(thing)marchand itinérant$()."
+        }
+    ]
+}

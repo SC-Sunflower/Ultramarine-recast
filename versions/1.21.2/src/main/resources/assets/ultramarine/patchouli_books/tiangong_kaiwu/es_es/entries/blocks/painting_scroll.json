@@ -1,0 +1,23 @@
+{
+  "name": "Pergamino de pintura",
+  "icon": "ultramarine:painting_scroll",
+  "category": "ultramarine:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Los $(item)pergaminos de pintura$() permiten obtener distintos bloques de $(thing)pinturas colgantes$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "ultramarine:painting_scroll",
+      "text": "En el $(thing)mercader ambulante$() puedes comprar $(item)pergaminos de pintura$(). Usa $(item)tijeras$() para abrir un $(item)pergamino$() y obtener un bloque aleatorio de pintura colgante."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Pinturas colgantes",
+      "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+      "text": "La mayoría de los bloques de pintura colgante se obtienen de $(item)pergaminos de pintura$().",
+      "link_recipe": true
+    }
+  ]
+}

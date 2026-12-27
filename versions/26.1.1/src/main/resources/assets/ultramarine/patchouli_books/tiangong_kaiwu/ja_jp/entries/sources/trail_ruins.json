@@ -1,0 +1,16 @@
+{
+    "name": "トレイル遺跡",
+    "icon": "minecraft:brush",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)トレイル遺跡$()に生成される$(thing)怪しげな砂利$()は、このModのアイテムが入るように変化することがあります。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:suspicious_gravel",
+            "text": "バニラと同じく、$(thing)怪しげな砂利$()には一般的なアイテムが入ったものと、珍しいアイテムが入ったものがあります。"
+        }
+    ]
+}

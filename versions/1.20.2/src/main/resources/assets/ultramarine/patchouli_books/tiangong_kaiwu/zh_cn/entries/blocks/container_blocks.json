@@ -9,7 +9,7 @@
     },
     {
       "type": "patchouli:spotlight",
-      "title": "食物或物品储存",
+      "title": "食物与物品容器",
       "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
       "text": "某些储物方块只能存放食物，其他储物方块则可以存放所有物品。"
     }

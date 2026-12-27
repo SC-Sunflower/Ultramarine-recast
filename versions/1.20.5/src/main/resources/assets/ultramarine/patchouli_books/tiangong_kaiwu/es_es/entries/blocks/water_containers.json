@@ -1,0 +1,17 @@
+{
+    "name": "Bloques contenedores de agua",
+    "icon": "ultramarine:lotus_leaves_bowl",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Algunos bloques pueden almacenar agua. Su estado cambia según estén llenos o vacíos."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Recipientes de agua",
+            "item": "ultramarine:lotus_leaves_bowl",
+            "text": "Puedes llenar el recipiente o sacar agua con un $(item)cubo de agua$() o un $(item)cubo$()."
+        }
+    ]
+}

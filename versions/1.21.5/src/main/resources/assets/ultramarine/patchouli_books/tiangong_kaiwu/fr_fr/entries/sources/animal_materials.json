@@ -1,0 +1,23 @@
+{
+    "name": "Matériaux lâchés par les créatures",
+    "icon": "ultramarine:fur",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Certaines créatures lâchent des matériaux supplémentaires lorsqu'elles sont vaincues."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Fourrure",
+            "item": "ultramarine:fur",
+            "text": "Les $(thing)renards$(), les $(thing)lapins$() et les $(thing)chèvres$() peuvent lâcher de la $(item)fourrure$() lorsqu'ils sont vaincus."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Viande crue",
+            "item": "ultramarine:raw_meat",
+            "text": "Les $(thing)hoglins$() et les $(thing)ravageurs$() peuvent lâcher de la $(item)viande crue$() lorsqu'ils sont vaincus."
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Блоки-сиденья",
+    "icon": "ultramarine:ebony_chair",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "На некоторых блоках, например стульях, можно сидеть. Для этого используйте блок."
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Holzwerkbank",
+    "icon": "ultramarine:woodworking_workbench",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Mit der $(item)Holzwerkbank$() kannst du Holz bearbeiten. Sie funktioniert wie ein $(item)Steinschneider$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:woodworking_workbench",
+            "text": "Die Rezepte für die $(item)Holzwerkbank$() findest du in REI."
+        }
+    ]
+}

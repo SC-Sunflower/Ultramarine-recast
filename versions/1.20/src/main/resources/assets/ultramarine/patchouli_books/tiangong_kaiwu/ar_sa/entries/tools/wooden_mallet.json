@@ -1,0 +1,39 @@
+{
+    "name": "مطرقة خشبية",
+    "icon": "ultramarine:wooden_mallet",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "تُعد $(item)المطرقة الخشبية$() من الأدوات المهمة في أولترامارين. ويمكن استخدامها لتبديل الحالات المختلفة لعدد من الكتل.$(br2)إذا كنت تستخدم تعديل Jade، فستظهر تلميحة للكتل القابلة للتعديل بالمطرقة."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:wooden_mallet"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "قرميد السقف",
+            "item": "ultramarine:blue_roof_tiles,ultramarine:yellow_roof_tile_edge,ultramarine:green_roof_tile_stairs",
+            "text": "يمكن تعديل كتل $(item)قرميد السقف$() لتصبح منخفضة بمقدار نصف كتلة."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "العوارض",
+            "item": "ultramarine:gilded_dark_oak_rafter,ultramarine:blue_carved_tiger_eye_rafter_end",
+            "text": "يمكن تعديل كتل $(item)العوارض$() لتصبح مرتفعة بمقدار نصف كتلة."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "درابزين من الرخام الأبيض",
+            "item": "ultramarine:white_marble_railing",
+            "text": "يمكن تعديل $(item)درابزين الرخام الأبيض$() ليصبح منخفضًا بمقدار نصف كتلة. استخدم المطرقة على الكتلة أثناء التسلل لتبديل حالة $(thing)«القفل»$() بدلاً من ذلك، لقفل العمود الأوسط أو فتحه."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "كتل كيرالية",
+            "item": "ultramarine:carved_dark_oak_beam_edge,ultramarine:red_cyan_blue_fangxin,ultramarine:blue_fangxin_edge",
+            "text": "لدى بعض الكتل طرق دوران أكثر تعقيدًا، ويمكن للمطرقة الخشبية تعديل اتجاهات الدوران الإضافية."
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Ruínas da Trilha",
+    "icon": "minecraft:brush",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Às vezes, a $(thing)Areia Suspeita$() gerada nas $(thing)Ruínas da Trilha$() é transformada para conter itens deste mod."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:suspicious_gravel",
+            "text": "Assim como no jogo original, há dois tipos de $(thing)Areia Suspeita$(): um contém itens comuns e o outro, itens raros."
+        }
+    ]
+}

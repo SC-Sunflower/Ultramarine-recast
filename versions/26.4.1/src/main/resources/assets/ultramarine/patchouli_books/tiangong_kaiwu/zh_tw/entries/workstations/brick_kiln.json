@@ -1,0 +1,34 @@
+{
+    "name": "磚窯",
+    "icon": "ultramarine:brick_kiln",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)磚窯$()可用於$(thing)複合熔煉$()配方，使用兩種原料製作物品。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brick_kiln",
+            "text": "不過，若要製作第一座$(item)磚窯$()，還是得用傳統方法取得$(item)青磚$()。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "製作青磚",
+            "item": "ultramarine:unfired_clay_brick,ultramarine:fired_brick,ultramarine:cyan_brick",
+            "text": "將$(item)磚坯$()燒製成$(item)新磚$()後，放入水中浸泡五分鐘，即可製成$(item)青磚$()。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:text",
+            "title": "使用磚窯",
+            "text": "$(item)磚窯$()的用法與熔爐相似，但需要兩種輸入物品。可在 REI 中查詢配方。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "磚窯自動化",
+            "item": "minecraft:hopper",
+            "text": "$(item)磚窯$()支援部分物品自動化。可使用$(item)漏斗$()或其他物品管理方塊與磚窯互動。燃料從上方輸入，原料從側面輸入，成品從下方輸出。"
+        }
+    ]
+}

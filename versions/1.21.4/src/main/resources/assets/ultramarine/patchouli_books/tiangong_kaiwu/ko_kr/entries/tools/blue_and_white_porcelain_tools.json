@@ -1,0 +1,25 @@
+{
+    "name": "청화백자",
+    "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(bold)금제 아이템$()과 $(item)청화백자 조각$()을 조합해 $(thing)청화백자$() 도구와 무기를 만들 수 있습니다. 채굴 속도와 공격력이 높지만 매우 취약합니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "도구와 무기",
+            "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+            "text": "$(thing)검$(), $(thing)삽$(), $(thing)곡괭이$(), $(thing)도끼$()를 만들 수 있습니다.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/porcelain"
+            ],
+            "text": "$(thing)섬세한 손길$() 마법이 없는 도구로 $(bold)청화백자$() 블록을 부수면 낮은 확률로 $(item)청화백자 조각$()을 얻습니다. 획득 확률은 $(thing)행운$() 효과의 영향을 받습니다."
+        }
+    ]
+}

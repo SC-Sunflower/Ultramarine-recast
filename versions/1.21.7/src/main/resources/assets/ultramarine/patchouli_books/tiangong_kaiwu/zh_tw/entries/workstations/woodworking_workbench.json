@@ -1,0 +1,16 @@
+{
+    "name": "木工桌",
+    "icon": "ultramarine:woodworking_workbench",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)木工桌$()用於加工木材，操作方式與$(item)切石機$()相似。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:woodworking_workbench",
+            "text": "可在 JEI 中查詢$(item)木工桌$()的配方。"
+        }
+    ]
+}

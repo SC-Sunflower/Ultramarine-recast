@@ -1,0 +1,39 @@
+{
+    "name": "Geração natural de minérios",
+    "icon": "ultramarine:jade_ore",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Atualmente, foram adicionados quatro novos tipos de minério, cada um com uma função diferente nas receitas."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Jade",
+            "item": "ultramarine:jade_ore,ultramarine:deepslate_jade_ore,ultramarine:jade",
+            "text": "O $(item)Minério de Jade$() é gerado em pequenos grupos nas profundezas, de forma semelhante ao $(item)Minério de Diamante$(). $(br)É necessária uma ferramenta de $(thing)ferro$() ou superior para minerá-lo.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Magnesita",
+            "item": "ultramarine:magnesite_ore,ultramarine:deepslate_magnesite_ore,ultramarine:magnesite",
+            "text": "O $(item)Minério de Magnesita$() é gerado de forma semelhante ao $(item)Lápis-lazúli$(). $(br)É necessária uma ferramenta de $(thing)pedra$() ou superior para minerá-lo.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Hematita",
+            "item": "ultramarine:hematite_ore,ultramarine:deepslate_hematite_ore,ultramarine:raw_hematite",
+            "text": "O $(item)Minério de Hematita$() é gerado nas mesmas alturas que o $(item)Minério de Ferro$(). $(br)É necessária uma ferramenta de $(thing)pedra$() ou superior para minerá-lo.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Cobalto do Nether",
+            "item": "ultramarine:nether_cobalt_ore,ultramarine:raw_cobalt",
+            "text": "O $(item)Minério de Cobalto do Nether$() é gerado nas camadas mais baixas do $(thing)Nether$(), geralmente em pequenos grupos. $(br)É necessária uma ferramenta de $(thing)ferro$() ou superior para minerá-lo.",
+            "link_recipe": true
+        }
+    ]
+}

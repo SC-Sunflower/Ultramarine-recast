@@ -1,0 +1,33 @@
+{
+    "name": "Marchand ambulant",
+    "icon": "ultramarine:copper_cash_coin",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Le $(thing)marchand ambulant$() apparaît de temps en temps pour acheter ou vendre des objets. C'est actuellement le seul moyen d'obtenir certains blocs et objets."
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "ultramarine:travelling_merchant",
+            "text": "Pour le moment, le marchand ambulant a la même apparence que le $(thing)marchand itinérant$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:teahouse_flag",
+            "text": "Au lever du soleil, si un joueur se trouve près d'un $(item)drapeau de maison de thé$(), un $(thing)marchand ambulant$() peut apparaître. Sa fréquence et ses règles d'apparition sont semblables à celles du $(thing)marchand itinérant$()."
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/teahouse_flag"
+            ],
+            "text": "Fabrique et pose un $(item)drapeau de maison de thé$() pour faire apparaître un $(thing)marchand ambulant$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:copper_cash_coin",
+            "text": "La monnaie du $(thing)marchand ambulant$() est la $(item)pièce de cuivre$(). Vends-lui des objets pour obtenir des pièces, puis utilise-les pour en acheter d'autres.$(br)Tu peux consulter ses offres dans JEI."
+        }
+    ]
+}

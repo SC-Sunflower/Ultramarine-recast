@@ -1,0 +1,23 @@
+{
+    "name": "画巻",
+    "icon": "ultramarine:painting_scroll",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)画巻$()から、さまざまな$(thing)絵画$()ブロックを入手できます。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:painting_scroll",
+            "text": "$(thing)行商人$()から$(item)画巻$()を購入できます。$(item)画巻$()を$(item)ハサミ$()で壊すと、ランダムな絵画ブロックが1つ手に入ります。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "絵画",
+            "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+            "text": "ほとんどの絵画は$(item)画巻$()から入手できます。",
+            "link_recipe": true
+        }
+    ]
+}

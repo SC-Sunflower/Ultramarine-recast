@@ -1,0 +1,17 @@
+{
+    "name": "Flaschenkürbis",
+    "icon": "ultramarine:bottle_gourd",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Im $(item)Flaschenkürbis$() lassen sich bis zu sechs Tränke derselben Art aufbewahren. Benutze einen Trank am Flaschenkürbis, um ihn darin zu lagern. Benutze anschließend den Flaschenkürbis, um einen gespeicherten Trank zu trinken."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:bottle_gourd",
+            "text": "Diesen Block erhältst du im Handel mit einem $(thing)Koch$()-Dorfbewohner.",
+            "link_recipe": true
+        }
+    ]
+}

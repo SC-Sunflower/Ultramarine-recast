@@ -1,0 +1,17 @@
+{
+    "name": "Блоки-контейнеры для воды",
+    "icon": "ultramarine:lotus_leaves_bowl",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Некоторые блоки можно наполнить водой. Их модель меняется в зависимости от заполненности."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Контейнеры для воды",
+            "item": "ultramarine:lotus_leaves_bowl",
+            "text": "Чтобы наполнить или опустошить блоки-контейнеры для воды, используйте $(item)вёдра с водой$() или пустые $(item)вёдра$()."
+        }
+    ]
+}

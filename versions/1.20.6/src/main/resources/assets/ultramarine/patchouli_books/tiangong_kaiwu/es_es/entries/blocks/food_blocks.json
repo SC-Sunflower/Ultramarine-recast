@@ -1,0 +1,17 @@
+{
+  "name": "Bloques de comida",
+  "icon": "ultramarine:plated_mooncakes",
+  "category": "ultramarine:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Los $(thing)bloques de comida$() colocados se pueden consumir y devuelven el recipiente (si lo tienen) cuando se termina toda la comida. Comer de un plato colocado tiene el mismo efecto que comer la comida directamente."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Comidas variadas",
+      "item": "ultramarine:plated_mooncakes,ultramarine:plated_ham,ultramarine:xiaolongbao",
+      "text": "Cada bloque de comida contiene una cantidad distinta y devuelve un recipiente diferente."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Tejas nevadas",
+  "icon": "ultramarine:yellow_roof_tile_edge",
+  "category": "ultramarine:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cuando $(thing)nieva$(), se acumulan capas de nieve sobre las $(thing)tejas$() descubiertas. Su aspecto cambia según el número de capas. La nieve se acumula primero en las tejas situadas más abajo."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Ajustar las capas de nieve",
+      "item": "minecraft:iron_shovel,minecraft:snowball",
+      "text": "Usa una $(item)pala$() para quitar nieve de las $(thing)tejas$(), o una $(item)bola de nieve$() para añadir más capas."
+    }
+  ]
+}

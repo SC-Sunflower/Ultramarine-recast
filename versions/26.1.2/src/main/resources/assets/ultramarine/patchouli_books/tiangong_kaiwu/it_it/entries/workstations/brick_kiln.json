@@ -1,0 +1,34 @@
+{
+    "name": "Fornace per mattoni",
+    "icon": "ultramarine:brick_kiln",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "La $(item)fornace per mattoni$() serve per le ricette di $(thing)fusione composita$(), che producono oggetti a partire da due ingredienti."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brick_kiln",
+            "text": "Per fabbricare la prima fornace, però, i primi $(thing)mattoni ciano$() devono essere ottenuti con il metodo tradizionale."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Preparare mattoni ciano",
+            "item": "ultramarine:unfired_clay_brick,ultramarine:fired_brick,ultramarine:cyan_brick",
+            "text": "Per preparare un $(item)mattone ciano$(), cuoci un $(item)mattone d'argilla crudo$() fino a ottenere un $(item)mattone cotto$(), poi gettalo in acqua e attendi 5 minuti.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:text",
+            "title": "Usare la fornace per mattoni",
+            "text": "La $(item)fornace per mattoni$() funziona come una fornace, ma richiede 2 ingredienti invece di uno. Puoi cercare le ricette in REI."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Automazione della fornace",
+            "item": "minecraft:hopper",
+            "text": "La $(item)fornace per mattoni$() supporta in parte la movimentazione degli oggetti: puoi interagirvi con $(item)tramogge$() o altri dispositivi d'inventario. La parte superiore serve per il combustibile, i lati per gli ingredienti e il fondo per l'uscita."
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "name": "Resande köpman",
+    "icon": "ultramarine:copper_cash_coin",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Den $(thing)resande köpmannen$() dyker upp då och då för att sälja och köpa olika föremål. Just nu är det det enda sättet att få vissa block och föremål."
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "ultramarine:travelling_merchant",
+            "text": "För närvarande ser han ut som den $(thing)vandrande byteshandlaren$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:teahouse_flag",
+            "text": "Varje morgon vid soluppgången kan en $(thing)resande köpman$() dyka upp nära $(item)tehusflaggan$() om det finns spelare i närheten. Chansen och mekaniken liknar den för $(thing)vandrande byteshandlare$()."
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/teahouse_flag"
+            ],
+            "text": "$(item)Tehusflaggan$() kan tillverkas och placeras ut för att få den $(thing)resande köpmannen$() att dyka upp."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:copper_cash_coin",
+            "text": "Den $(thing)resande köpmannen$() använder $(item)kopparmynt$(). Sälj föremål till honom för att få mynt och använd dem för att köpa andra föremål.$(br)Affärerna kan granskas i JEI."
+        }
+    ]
+}

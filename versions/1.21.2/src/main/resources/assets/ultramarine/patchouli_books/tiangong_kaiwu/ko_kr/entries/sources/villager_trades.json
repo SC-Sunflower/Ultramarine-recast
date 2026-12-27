@@ -1,0 +1,11 @@
+{
+    "name": "추가 주민 거래",
+    "icon": "minecraft:emerald",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "여러 $(thing)직업$()의 주민에게 새로운 거래가 추가되어 일부 블록과 아이템을 얻을 수 있습니다.$(br)JER에서 주민 거래 목록을 확인할 수 있습니다."
+        }
+    ]
+}

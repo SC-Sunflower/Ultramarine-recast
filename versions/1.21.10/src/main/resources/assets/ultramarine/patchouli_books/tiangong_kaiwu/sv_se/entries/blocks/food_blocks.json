@@ -1,0 +1,17 @@
+{
+    "name": "Matblock",
+    "icon": "ultramarine:plated_mooncakes",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Placerade $(thing)matblock$() kan ätas. När alla bitar är uppätna lämnas behållaren tillbaka, om det finns någon. Att äta från mat på fat har samma effekt som att äta maten direkt."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Olika sorters mat",
+            "item": "ultramarine:plated_mooncakes,ultramarine:plated_ham,ultramarine:xiaolongbao",
+            "text": "Olika matblock kan innehålla olika mycket mat och lämna tillbaka olika behållare när de har ätits upp."
+        }
+    ]
+}

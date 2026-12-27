@@ -1,0 +1,33 @@
+{
+    "name": "Mercante viaggiatore",
+    "icon": "ultramarine:copper_cash_coin",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Il $(thing)mercante viaggiatore$() compare di tanto in tanto per vendere e acquistare vari oggetti. Attualmente è l'unico modo per ottenere alcuni blocchi e oggetti."
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "ultramarine:travelling_merchant",
+            "text": "Al momento ha lo stesso aspetto del $(thing)mercante errante$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:teahouse_flag",
+            "text": "Ogni giorno all'alba, il $(thing)mercante viaggiatore$() può comparire vicino alla $(item)bandiera della casa da tè$() se ci sono giocatori nelle vicinanze. Probabilità e meccaniche di generazione sono simili a quelle dei $(thing)mercanti erranti$()."
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/teahouse_flag"
+            ],
+            "text": "La $(item)bandiera della casa da tè$() si può fabbricare e piazzare per far comparire il $(thing)mercante viaggiatore$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:copper_cash_coin",
+            "text": "La valuta del $(thing)mercante viaggiatore$() è la $(item)moneta di rame$(). Puoi vendergli oggetti per ottenere monete e usarle per acquistare altri oggetti.$(br)Gli scambi sono consultabili in JEI."
+        }
+    ]
+}

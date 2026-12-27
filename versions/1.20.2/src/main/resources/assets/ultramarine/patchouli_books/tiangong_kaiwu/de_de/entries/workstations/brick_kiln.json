@@ -1,0 +1,34 @@
+{
+    "name": "Ziegelbrennofen",
+    "icon": "ultramarine:brick_kiln",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Im $(item)Ziegelbrennofen$() kannst du Gegenstände mit zwei Zutaten im Verfahren des $(thing)Verbundschmelzens$() brennen."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brick_kiln",
+            "text": "Um deine ersten $(thing)türkisfarbenen Ziegel$() herzustellen, mit denen du den Ofen baust, musst du jedoch die traditionelle Methode verwenden."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Türkisfarbene Ziegel herstellen",
+            "item": "ultramarine:unfired_clay_brick,ultramarine:fired_brick,ultramarine:cyan_brick",
+            "text": "Brenne einen $(item)ungebrannten Tonziegel$() zu einem $(item)gebrannten Ziegel$() und lege ihn fünf Minuten lang ins Wasser, um einen $(item)türkisfarbenen Ziegel$() zu erhalten.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:text",
+            "title": "Den Ziegelbrennofen verwenden",
+            "text": "Der $(item)Ziegelbrennofen$() funktioniert ähnlich wie ein Ofen, verwendet aber zwei Zutaten. Die Rezepte findest du in JEI."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Gegenstandsfluss im Ziegelbrennofen",
+            "item": "minecraft:hopper",
+            "text": "Der $(item)Ziegelbrennofen$() unterstützt teilweise den Gegenstandsfluss. Du kannst mit seinen Gegenständen über $(item)Trichter$() oder auf andere Weise interagieren. Oben wird Brennstoff zugeführt, an den Seiten kommen Zutaten hinein und unten werden die fertigen Produkte ausgegeben."
+        }
+    ]
+}

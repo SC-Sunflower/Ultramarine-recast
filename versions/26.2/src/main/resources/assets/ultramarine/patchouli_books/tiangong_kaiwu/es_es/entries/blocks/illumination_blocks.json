@@ -1,0 +1,29 @@
+{
+  "name": "Bloques de iluminación",
+  "icon": "ultramarine:red_candle",
+  "category": "ultramarine:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Algunos bloques de iluminación emiten luz por sí solos. Otros se encienden con un $(item)mechero$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Faroles y lámparas",
+      "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
+      "text": "Los $(thing)faroles$() y las $(thing)lámparas$() emiten luz al colocarlos."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Velas",
+      "item": "ultramarine:red_candle,ultramarine:tricolor_candlestick,ultramarine:jade_candlestick",
+      "text": "Puedes encender las $(thing)velas$() con un $(item)mechero$() para que emitan luz."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Farolas",
+      "item": "ultramarine:red_lantern_streetlight,ultramarine:hanging_red_lantern_streetlight",
+      "text": "Después de colocar una $(thing)farola$(), puedes colgar más $(item)farolillos rojos pequeños$()."
+    }
+  ]
+}

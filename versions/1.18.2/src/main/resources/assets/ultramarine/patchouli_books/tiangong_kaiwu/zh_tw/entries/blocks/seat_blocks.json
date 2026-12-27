@@ -1,0 +1,11 @@
+{
+    "name": "可坐方塊",
+    "icon": "ultramarine:ebony_chair",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "有些方塊（例如椅子）可供玩家乘坐。對著方塊按下使用鍵即可坐下。"
+        }
+    ]
+}

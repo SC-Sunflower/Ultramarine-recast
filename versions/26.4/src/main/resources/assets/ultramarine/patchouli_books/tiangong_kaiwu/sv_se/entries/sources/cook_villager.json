@@ -1,0 +1,21 @@
+{
+    "name": "Bybo med kockyrke",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)Kockar$() som är bybor säljer och köper matrelaterade föremål och block."
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "Kockbybo",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "$(item)Matkorgen$() är arbetsblocket för $(thing)kockbybor$()."
+        }
+    ]
+}

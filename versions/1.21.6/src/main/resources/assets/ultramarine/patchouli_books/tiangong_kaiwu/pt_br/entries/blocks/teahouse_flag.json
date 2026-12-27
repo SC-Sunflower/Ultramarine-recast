@@ -1,0 +1,22 @@
+{
+    "name": "Bandeira da casa de chá",
+    "icon": "ultramarine:teahouse_flag",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "A $(item)Bandeira da Casa de Chá$() é onde o $(thing)Mercador Viajante$() aparece. Atualmente, é a única forma de acessar as $(thing)Trocas do Mercador Viajante$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:teahouse_flag"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:sources/travelling_merchant"
+            ],
+            "text": "Basta colocar a bandeira para o $(thing)Mercador Viajante$() poder aparecer. O horário de surgimento dele está ligado ao do $(thing)Mercador Ambulante$()."
+        }
+    ]
+}

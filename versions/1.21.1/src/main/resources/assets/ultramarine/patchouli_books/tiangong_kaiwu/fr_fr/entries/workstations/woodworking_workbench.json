@@ -1,0 +1,16 @@
+{
+    "name": "Établi de menuiserie",
+    "icon": "ultramarine:woodworking_workbench",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "L'$(item)établi de menuiserie$() permet de travailler le bois comme un $(item)tailleur de pierre$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:woodworking_workbench",
+            "text": "Tu peux consulter les recettes de l'$(item)établi de menuiserie$() dans JEI."
+        }
+    ]
+}

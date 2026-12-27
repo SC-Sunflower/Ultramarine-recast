@@ -1,0 +1,32 @@
+{
+    "name": "도자기 블록",
+    "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)섬세한 손길$() 마법이 없는 도구로 $(thing)도자기$() 블록을 부수면 도자기 조각만 얻습니다. $(thing)도자기 조각$()은 제작 재료로 쓸 수 있습니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "도자기 조각",
+            "item": "ultramarine:porcelain_piece",
+            "text": "대부분의 흰색 및 유색 도자기 관련 블록은 도자기 조각을 떨어뜨립니다.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "청화백자",
+            "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+            "text": "$(thing)청화백자$() 블록은 대신 특별한 조각과 파편을 떨어뜨립니다. $(item)청화백자 파편$()이 일반적인 드롭이며, $(item)청화백자 조각$()은 희귀한 드롭입니다. 두 아이템의 드롭 확률은 모두 $(thing)행운$() 마법 부여의 영향을 받습니다.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:tools/blue_and_white_porcelain_tools"
+            ],
+            "text": "$(item)청화백자 조각$()으로 특별한 무기와 도구를 만들 수 있습니다."
+        }
+    ]
+}

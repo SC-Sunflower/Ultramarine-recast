@@ -1,0 +1,33 @@
+{
+    "name": "行商",
+    "icon": "ultramarine:copper_cash_coin",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)行商$()偶爾會出現並買賣各種物品。目前只能透過行商取得某些方塊和物品。"
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "ultramarine:travelling_merchant",
+            "text": "目前行商的外觀與$(thing)流浪商人$()相同。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:teahouse_flag",
+            "text": "每天日出時，若有玩家在$(item)茶館旗幟$()附近，$(thing)行商$()便有機會在旗幟周圍生成。他們的生成機率與機制和$(thing)流浪商人$()相似。"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/teahouse_flag"
+            ],
+            "text": "製作並放置$(item)茶館旗幟$()即可讓$(thing)行商$()出現。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:copper_cash_coin",
+            "text": "$(thing)行商$()使用$(item)銅錢$()交易。向行商出售物品可獲得銅錢，再用銅錢購買其他物品。$(br)可在 REI 中查看行商交易項目。"
+        }
+    ]
+}

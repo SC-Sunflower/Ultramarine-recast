@@ -1,0 +1,39 @@
+{
+    "name": "Malho de madeira",
+    "icon": "ultramarine:wooden_mallet",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "O $(item)Malho de Madeira$() é uma das ferramentas principais de Ultramarine. Ele alterna entre os estados de vários blocos.$(br2)Com o mod Jade instalado, blocos que podem ser alterados pelo malho exibem uma dica ao olhar para eles."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:wooden_mallet"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Telhas",
+            "item": "ultramarine:blue_roof_tiles,ultramarine:yellow_roof_tile_edge,ultramarine:green_roof_tile_stairs",
+            "text": "É possível alterar a posição das $(item)Telhas$() para deslocá-las meio bloco para baixo."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Caibros",
+            "item": "ultramarine:gilded_dark_oak_rafter,ultramarine:blue_carved_tiger_eye_rafter_end",
+            "text": "É possível alterar a posição dos $(item)Caibros$() para deslocá-los meio bloco para cima."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Parapeito de mármore",
+            "item": "ultramarine:white_marble_railing",
+            "text": "É possível alterar a posição do $(item)Parapeito de Mármore Branco$() para deslocá-lo meio bloco para baixo. Usar o malho no bloco enquanto estiver agachado alterna o estado de $(thing)\"travado\"$(), fixando ou liberando o pilar central."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Blocos quirais",
+            "item": "ultramarine:carved_dark_oak_beam_edge,ultramarine:red_cyan_blue_fangxin,ultramarine:blue_fangxin_edge",
+            "text": "Em alguns blocos com rotações complexas, o malho também pode alterar o estado de rotação adicional."
+        }
+    ]
+}

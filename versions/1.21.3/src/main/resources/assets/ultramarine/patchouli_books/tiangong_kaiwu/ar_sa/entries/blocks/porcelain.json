@@ -1,0 +1,32 @@
+{
+    "name": "كتل الخزف",
+    "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "إذا كسرت كتلة $(thing)الخزف$() بأداة لا تحمل $(thing)لمسة الحرير$()، فلن تحصل إلا على قطعة خزف. تُستخدم $(thing)قطع الخزف$() في التصنيع."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "قطعة خزف عادية",
+            "item": "ultramarine:porcelain_piece",
+            "text": "تُسقط معظم كتل الخزف البيضاء والملونة قطعًا عادية.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "الخزف الأزرق والأبيض",
+            "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+            "text": "لكتل $(thing)الخزف الأزرق والأبيض$() غنائم خاصة. تُعد $(item)شظايا الخزف الأزرق والأبيض$() هي الساقط الشائع، بينما $(item)قطعة الخزف الأزرق والأبيض$() ساقط نادر. يؤثر سحر $(thing)الثروة$() في فرصة الحصول على كلا العنصرين.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:tools/blue_and_white_porcelain_tools"
+            ],
+            "text": "يمكنك صنع أسلحة وأدوات فريدة باستخدام $(item)قطعة الخزف الأزرق والأبيض$()."
+        }
+    ]
+}

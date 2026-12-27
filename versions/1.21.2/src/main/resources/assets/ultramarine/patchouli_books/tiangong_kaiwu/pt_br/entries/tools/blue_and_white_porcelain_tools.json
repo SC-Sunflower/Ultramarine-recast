@@ -1,0 +1,25 @@
+{
+    "name": "Porcelana azul e branca",
+    "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "As ferramentas e armas de $(thing)Porcelana Azul e Branca$() são feitas com $(bold)itens de ouro$() e um $(item)Fragmento de Porcelana Azul e Branca$().$(br)Os itens de $(thing)Porcelana Azul e Branca$() têm maior velocidade de mineração e causam mais dano, mas são extremamente frágeis."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Ferramentas e armas",
+            "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+            "text": "É possível fabricar uma $(thing)Espada$(), uma $(thing)Pá$(), uma $(thing)Picareta$() e um $(thing)Machado$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/porcelain"
+            ],
+            "text": "É possível obter um $(item)Fragmento de Porcelana Azul e Branca$() como item raro ao quebrar blocos de $(bold)Porcelana Azul e Branca$() com uma ferramenta sem $(thing)Toque Suave$()."
+        }
+    ]
+}

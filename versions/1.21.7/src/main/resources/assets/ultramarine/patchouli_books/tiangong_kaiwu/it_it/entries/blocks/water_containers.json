@@ -1,0 +1,17 @@
+{
+    "name": "Blocchi contenitore d'acqua",
+    "icon": "ultramarine:lotus_leaves_bowl",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Alcuni blocchi si possono riempire d'acqua e hanno un modello diverso a seconda che siano pieni o vuoti."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Contenitori d'acqua",
+            "item": "ultramarine:lotus_leaves_bowl",
+            "text": "I $(item)secchi d'acqua$() e i $(item)secchi$() vuoti si possono usare per riempire e svuotare i blocchi contenitore d'acqua."
+        }
+    ]
+}

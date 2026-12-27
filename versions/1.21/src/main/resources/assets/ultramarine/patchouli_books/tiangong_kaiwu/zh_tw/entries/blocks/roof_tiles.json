@@ -1,0 +1,17 @@
+{
+    "name": "積雪瓦片",
+    "icon": "ultramarine:yellow_roof_tile_edge",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)降雪$()時，露天放置的$(thing)瓦片$()方塊上可能會積起雪層。積雪層數不同，瓦片的外觀也不同；積雪時較低的位置會堆積更多雪。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "調整積雪",
+            "item": "minecraft:iron_shovel,minecraft:snowball",
+            "text": "用$(item)鏟子$()可移除$(thing)瓦片$()上的雪層；用$(item)雪球$()則可增加雪量。"
+        }
+    ]
+}

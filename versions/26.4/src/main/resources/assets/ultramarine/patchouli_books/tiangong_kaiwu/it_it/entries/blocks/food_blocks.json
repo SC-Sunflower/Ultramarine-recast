@@ -1,0 +1,17 @@
+{
+    "name": "Blocchi di cibo",
+    "icon": "ultramarine:plated_mooncakes",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "I $(thing)blocchi di cibo$() piazzati si possono mangiare. Quando tutte le porzioni sono finite, restituiscono il contenitore (se presente). Mangiare da un piatto ha lo stesso effetto che mangiare direttamente il cibo."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Cibi vari",
+            "item": "ultramarine:plated_mooncakes,ultramarine:plated_ham,ultramarine:xiaolongbao",
+            "text": "Blocchi di cibo diversi possono contenere quantità diverse di cibo e restituire contenitori diversi una volta svuotati."
+        }
+    ]
+}

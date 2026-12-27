@@ -1,0 +1,34 @@
+{
+    "name": "Forno de tijolos",
+    "icon": "ultramarine:brick_kiln",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "O $(item)Forno de Tijolos$() é usado em receitas de $(thing)Fundição Composta$(), que produzem itens a partir de dois ingredientes."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brick_kiln",
+            "text": "Para obter os primeiros $(thing)Tijolos Ciano$() para fabricar o forno, é preciso usar o método tradicional."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Fazendo tijolos ciano",
+            "item": "ultramarine:unfired_clay_brick,ultramarine:fired_brick,ultramarine:cyan_brick",
+            "text": "Para fazer um $(item)Tijolo Ciano$(), queime um $(item)Tijolo de Argila Cru$() até virar um $(item)Tijolo Queimado$(). Depois, jogue-o na água e aguarde 5 minutos.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:text",
+            "title": "Usando o forno de tijolos",
+            "text": "O $(item)Forno de Tijolos$() funciona como uma fornalha, mas exige 2 itens de entrada em vez de um. Consulte as receitas no JEI."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Automação do forno",
+            "item": "minecraft:hopper",
+            "text": "O $(item)Forno de Tijolos$() oferece suporte parcial ao transporte de itens. Use $(item)Funis$() ou outros mecanismos de inventário para interagir com ele. Insira combustível por cima, ingredientes pelas laterais e retire o resultado por baixo."
+        }
+    ]
+}

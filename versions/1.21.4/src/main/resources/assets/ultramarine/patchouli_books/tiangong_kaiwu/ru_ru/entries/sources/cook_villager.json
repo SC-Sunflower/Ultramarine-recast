@@ -1,0 +1,21 @@
+{
+    "name": "Профессия жителя-повара",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Жители $(thing)повара$() продают и покупают связанные с едой блоки и предметы."
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "Житель-повар",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "$(item)Корзина с едой$() — рабочий блок для жителей $(thing)поваров$()."
+        }
+    ]
+}

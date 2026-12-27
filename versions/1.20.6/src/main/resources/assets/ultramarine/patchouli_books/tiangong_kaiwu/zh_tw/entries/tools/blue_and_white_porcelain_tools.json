@@ -1,0 +1,25 @@
+{
+    "name": "青花瓷",
+    "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "將$(bold)金質物品$()和$(item)青花瓷片$()結合，可製作$(thing)青花瓷$()工具與武器。$(br)$(thing)青花瓷$()物品的挖掘速度和傷害較高，但非常脆弱。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "工具與武器",
+            "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+            "text": "可製作$(thing)劍$()、$(thing)鏟子$()、$(thing)鎬$()和$(thing)斧頭$()。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/porcelain"
+            ],
+            "text": "用沒有$(thing)絲綢之觸$()附魔的工具破壞$(bold)青花瓷$()方塊時，有機會稀有掉落$(item)青花瓷片$()。此掉落也會受到$(thing)幸運$()附魔影響。"
+        }
+    ]
+}

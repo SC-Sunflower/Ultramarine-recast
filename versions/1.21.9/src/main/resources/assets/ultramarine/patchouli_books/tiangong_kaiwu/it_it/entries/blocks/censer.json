@@ -1,0 +1,22 @@
+{
+    "name": "Bruciaincenso",
+    "icon": "ultramarine:bronze_censer",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Il $(item)bruciaincenso$() serve a bruciare incenso e a fornire un effetto di $(thing)rigenerazione$() ad area."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:bronze_censer",
+            "text": "È disponibile anche un altro tipo di bruciaincenso."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:incense",
+            "text": "L'$(item)incenso$() si può acquistare dal $(thing)mercante viaggiatore$().",
+            "link_recipe": true
+        }
+    ]
+}

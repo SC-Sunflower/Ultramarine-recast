@@ -1,0 +1,17 @@
+{
+    "name": "Förvaringsblock",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Vissa block kan användas för att förvara vissa sorters föremål och har olika stor förvaringskapacitet."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Behållare för mat och föremål",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "Vissa behållare kan bara innehålla mat, medan andra kan innehålla alla sorters föremål."
+        }
+    ]
+}

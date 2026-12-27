@@ -1,0 +1,16 @@
+{
+    "name": "Banco de carpintería",
+    "icon": "ultramarine:woodworking_workbench",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Con el $(item)banco de carpintería$() puedes trabajar madera. Funciona igual que el $(item)cortapiedras$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:woodworking_workbench",
+            "text": "Puedes consultar las recetas del $(item)banco de carpintería$() en REI."
+        }
+    ]
+}

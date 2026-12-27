@@ -1,0 +1,29 @@
+{
+    "name": "Blocchi luminosi",
+    "icon": "ultramarine:red_candle",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Alcuni blocchi emettono luce una volta piazzati; altri si possono accendere con l'$(item)acciarino$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Lanterne e lampade",
+            "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
+            "text": "Le $(thing)lanterne$() e le $(thing)lampade$() emettono luce quando vengono piazzate."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Candele",
+            "item": "ultramarine:red_candle,ultramarine:tricolor_candlestick,ultramarine:jade_candlestick",
+            "text": "Le $(thing)candele$() si possono accendere con l'$(item)acciarino$() ed emanano luce."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Lampione",
+            "item": "ultramarine:red_lantern_streetlight,ultramarine:hanging_red_lantern_streetlight",
+            "text": "Ai $(thing)lampioni$() si possono aggiungere altre $(item)piccole lanterne rosse$()."
+        }
+    ]
+}

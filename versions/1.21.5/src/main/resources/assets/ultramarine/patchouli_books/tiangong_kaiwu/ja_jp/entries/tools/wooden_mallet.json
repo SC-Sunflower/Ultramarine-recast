@@ -1,0 +1,39 @@
+{
+    "name": "木槌",
+    "icon": "ultramarine:wooden_mallet",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)木槌$()は群青の重要な道具のひとつです。さまざまなブロックの状態を切り替えられます。$(br2)Jade Modを導入すると、木槌で状態を切り替えられるブロックにツールチップが表示されます。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:wooden_mallet"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "瓦",
+            "item": "ultramarine:blue_roof_tiles,ultramarine:yellow_roof_tile_edge,ultramarine:green_roof_tile_stairs",
+            "text": "$(item)瓦$()は状態を切り替えると、半ブロック分下にずれます。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "垂木",
+            "item": "ultramarine:gilded_dark_oak_rafter,ultramarine:blue_carved_tiger_eye_rafter_end",
+            "text": "$(item)垂木$()は状態を切り替えると、半ブロック分上にずれます。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "大理石の欄干",
+            "item": "ultramarine:white_marble_railing",
+            "text": "$(item)白色の大理石の欄干$()は状態を切り替えると、半ブロック分下にずれます。スニークしながら木槌を使うと$(thing)「固定」$()状態が切り替わり、中央の柱を固定または解除できます。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "キラルブロック",
+            "item": "ultramarine:carved_dark_oak_beam_edge,ultramarine:red_cyan_blue_fangxin,ultramarine:blue_fangxin_edge",
+            "text": "回転が複雑な一部のブロックでは、木槌を使って追加の回転状態を切り替えられます。"
+        }
+    ]
+}

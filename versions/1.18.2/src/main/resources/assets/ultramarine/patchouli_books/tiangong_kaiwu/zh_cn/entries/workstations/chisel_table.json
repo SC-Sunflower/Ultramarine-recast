@@ -5,14 +5,19 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "用$(item)雕刻桌$()可制作诸多装饰方块，制作需要使用一个$(thing)基础材料$()物品, $(thing)染料$()以及$(thing)模板$()物品（不消耗）。$(br2)雕刻桌是一种多方块结构，由两个方块组成。"
+      "text": "用$(item)雕刻桌$()可制作诸多装饰方块，制作需要使用一个$(thing)基础材料$()物品、$(thing)染料$()以及$(thing)模板$()物品（不消耗）。$(br2)雕刻桌是一种多方块结构，由两个方块组成。"
     },
     {
       "type": "patchouli:multiblock",
       "name": "雕刻桌结构",
       "multiblock": {
         "pattern": [
-          ["B"],["0"]
+          [
+            "B"
+          ],
+          [
+            "0"
+          ]
         ],
         "mapping": {
           "0": "ultramarine:porcelain_inlaid_table",

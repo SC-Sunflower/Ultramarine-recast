@@ -1,0 +1,39 @@
+{
+    "name": "Holzhammer",
+    "icon": "ultramarine:wooden_mallet",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Der $(item)Holzhammer$() ist eines der wichtigsten Werkzeuge der Ultramarine-Mod. Mit ihm kannst du den Zustand vieler Blöcke ändern.$(br2)Die Mod ist mit Jade kompatibel. Wenn du mit Jade einen verstellbaren Block ansiehst, erscheint ein Hinweis."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:wooden_mallet"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Dachziegel",
+            "item": "ultramarine:blue_roof_tiles,ultramarine:yellow_roof_tile_edge,ultramarine:green_roof_tile_stairs",
+            "text": "$(item)Dachziegel$() kannst du um einen halben Block nach unten versetzen."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Sparren",
+            "item": "ultramarine:gilded_dark_oak_rafter,ultramarine:blue_carved_tiger_eye_rafter_end",
+            "text": "$(item)Sparren$() kannst du um einen halben Block nach oben versetzen."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Marmorgeländer",
+            "item": "ultramarine:white_marble_railing",
+            "text": "Ein $(item)Weißes Marmorgeländer$() lässt sich um einen halben Block nach unten versetzen. Benutze den Holzhammer im Schleichen-Modus am Geländer, um stattdessen den $(thing)„Fixiert“$()-Zustand umzuschalten; dadurch wird der mittlere Pfosten gesperrt bzw. entsperrt."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Chirale Blöcke",
+            "item": "ultramarine:carved_dark_oak_beam_edge,ultramarine:red_cyan_blue_fangxin,ultramarine:blue_fangxin_edge",
+            "text": "Einige Blöcke lassen sich auf komplexere Weise drehen. Mit dem Holzhammer kannst du zusätzliche Drehrichtungen einstellen."
+        }
+    ]
+}

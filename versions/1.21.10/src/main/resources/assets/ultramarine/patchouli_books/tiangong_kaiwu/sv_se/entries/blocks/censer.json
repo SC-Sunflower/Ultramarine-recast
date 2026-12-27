@@ -1,0 +1,22 @@
+{
+    "name": "Rökelsekar",
+    "icon": "ultramarine:bronze_censer",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Rökelsekaret$() används för att bränna rökelse som ger en områdeseffekt av $(thing)återhämtning$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:bronze_censer",
+            "text": "Det finns även en annan sorts rökelsekar."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:incense",
+            "text": "$(item)Rökelse$() kan köpas av den $(thing)resande köpmannen$().",
+            "link_recipe": true
+        }
+    ]
+}

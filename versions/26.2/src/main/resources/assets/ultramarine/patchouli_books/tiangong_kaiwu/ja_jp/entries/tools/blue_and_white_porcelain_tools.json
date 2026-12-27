@@ -1,0 +1,25 @@
+{
+    "name": "青花磁器",
+    "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(bold)金製のアイテム$()と$(item)青花磁器片$()を組み合わせると、$(thing)青花磁器$()の道具や武器を作れます。青花磁器の道具は採掘速度と攻撃力に優れていますが、非常にもろいです。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "道具と武器",
+            "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+            "text": "$(thing)剣$()、$(thing)シャベル$()、$(thing)ツルハシ$()、$(thing)斧$()を作れます。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/porcelain"
+            ],
+            "text": "$(thing)シルクタッチ$()の付いていない道具で$(bold)青花磁器$()ブロックを壊すと、$(item)青花磁器片$()をまれに入手できます。ドロップ率は$(thing)幸運$()の効果を受けます。"
+        }
+    ]
+}

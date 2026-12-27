@@ -192,7 +192,7 @@ jobs:
 
       - name: Validate release JAR
         working-directory: versions/${{ matrix.minecraft-version }}
-        run: python scripts/validate-jar.py ${{ matrix.jar-validator-flag }} build/libs/ultramarine-recast-fabric-${{ matrix.minecraft-version }}-0.7.0.3.jar
+        run: python scripts/validate-jar.py ${{ matrix.jar-validator-flag }} build/libs/ultramarine-recast-fabric-${{ matrix.minecraft-version }}-0.7.0.4.jar
 
       - name: Run project tooling tests
         working-directory: versions/${{ matrix.minecraft-version }}

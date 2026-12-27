@@ -1,0 +1,23 @@
+{
+    "name": "Свиток с картиной",
+    "icon": "ultramarine:painting_scroll",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Свиток с картиной$() служит источником различных блоков с $(thing)картинами$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:painting_scroll",
+            "text": "$(item)Свиток с картиной$() можно купить у $(thing)путешествующего торговца$(). Разрежьте $(item)свиток с картиной$() $(item)ножницами$(), чтобы получить случайный блок с картиной."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Картины",
+            "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+            "text": "Почти все картины можно получить из $(item)свитков с картинами$().",
+            "link_recipe": true
+        }
+    ]
+}

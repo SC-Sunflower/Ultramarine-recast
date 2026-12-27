@@ -1,0 +1,17 @@
+{
+    "name": "Блоки-контейнеры",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Некоторые блоки можно использовать для хранения определённых видов предметов. Их вместимость различается."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Контейнеры для еды и предметов",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "Некоторые контейнеры предназначены только для еды, а другие подходят для предметов любых типов."
+        }
+    ]
+}

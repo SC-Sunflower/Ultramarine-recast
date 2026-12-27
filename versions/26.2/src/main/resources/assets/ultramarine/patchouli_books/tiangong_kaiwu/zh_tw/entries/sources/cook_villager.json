@@ -1,0 +1,21 @@
+{
+    "name": "廚師村民職業",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)廚師$()村民會買賣與食物相關的方塊和物品。"
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "廚師村民",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "$(item)食盒$()是$(thing)廚師$()村民的工作方塊。"
+        }
+    ]
+}

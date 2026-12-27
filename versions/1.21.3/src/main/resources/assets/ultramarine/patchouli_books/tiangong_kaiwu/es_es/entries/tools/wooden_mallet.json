@@ -1,0 +1,39 @@
+{
+  "name": "Mazo de madera",
+  "icon": "ultramarine:wooden_mallet",
+  "category": "ultramarine:tools",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "El $(item)mazo de madera$() es una herramienta importante del mod Ultramarine. Sirve para cambiar el estado de muchos bloques.$(br2)El mod es compatible con Jade. Al mirar un bloque ajustable con Jade, aparecerá una indicación."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "ultramarine:wooden_mallet"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Tejas",
+      "item": "ultramarine:blue_roof_tiles,ultramarine:yellow_roof_tile_edge,ultramarine:green_roof_tile_stairs",
+      "text": "Puedes ajustar los bloques de $(item)tejas$() para que queden medio bloque más abajo."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Vigas",
+      "item": "ultramarine:gilded_dark_oak_rafter,ultramarine:blue_carved_tiger_eye_rafter_end",
+      "text": "Puedes ajustar los bloques de $(item)viga$() para que queden medio bloque más arriba."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Barandilla de mármol blanco",
+      "item": "ultramarine:white_marble_railing",
+      "text": "Puedes ajustar la $(item)barandilla de mármol blanco$() para que quede medio bloque más abajo. Usa el mazo en el bloque mientras te agachas para alternar el estado $(thing)«fijado»$() y mantener inmóvil el poste central."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Bloques quirales",
+      "item": "ultramarine:carved_dark_oak_beam_edge,ultramarine:red_cyan_blue_fangxin,ultramarine:blue_fangxin_edge",
+      "text": "Algunos bloques tienen rotaciones más complejas. Puedes ajustar esas direcciones adicionales con el mazo."
+    }
+  ]
+}

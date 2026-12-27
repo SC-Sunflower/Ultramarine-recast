@@ -1,0 +1,17 @@
+{
+    "name": "Тыква-горлянка",
+    "icon": "ultramarine:bottle_gourd",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Тыква-горлянка$() может хранить до 6 бутылочек с зельем одного типа. Используйте зелье на блоке, чтобы сохранить его, а затем используйте бутылочку, чтобы выпить хранящееся зелье."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:bottle_gourd",
+            "text": "Этот блок можно получить в обмен у жителя $(thing)повара$().",
+            "link_recipe": true
+        }
+    ]
+}

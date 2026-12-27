@@ -1,0 +1,39 @@
+{
+    "name": "Träklubba",
+    "icon": "ultramarine:wooden_mallet",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Träklubban$() är ett av Ultramarines viktigaste verktyg. Den kan växla mellan olika tillstånd hos flera block.$(br2)Med modden Jade visas ett verktygstips för block som kan ändras med klubban."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:wooden_mallet"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Takpannor",
+            "item": "ultramarine:blue_roof_tiles,ultramarine:yellow_roof_tile_edge,ultramarine:green_roof_tile_stairs",
+            "text": "$(item)Takpannor$() kan flyttas ned ett halvt block."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Takbjälkar",
+            "item": "ultramarine:gilded_dark_oak_rafter,ultramarine:blue_carved_tiger_eye_rafter_end",
+            "text": "$(item)Takbjälkar$() kan flyttas upp ett halvt block."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Marmorräcke",
+            "item": "ultramarine:white_marble_railing",
+            "text": "$(item)Vita marmorräcket$() kan flyttas ned ett halvt block. Om du använder träklubban medan du smyger växlar du i stället tillståndet $(thing)\"låst\"$() och låser eller låser upp mittpelaren."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Kirala block",
+            "item": "ultramarine:carved_dark_oak_beam_edge,ultramarine:red_cyan_blue_fangxin,ultramarine:blue_fangxin_edge",
+            "text": "För vissa block med komplicerade rotationer kan klubban ändra det extra rotationstillståndet."
+        }
+    ]
+}

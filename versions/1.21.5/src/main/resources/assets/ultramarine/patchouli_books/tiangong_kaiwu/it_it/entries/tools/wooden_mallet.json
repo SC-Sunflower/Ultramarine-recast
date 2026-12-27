@@ -1,0 +1,39 @@
+{
+    "name": "Maglio di legno",
+    "icon": "ultramarine:wooden_mallet",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Il $(item)maglio di legno$() è uno degli strumenti fondamentali di Ultramarine. Si può usare per cambiare i diversi stati di vari blocchi.$(br2)Con la mod Jade, quando guardi un blocco che il maglio può modificare, viene mostrato un suggerimento."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:wooden_mallet"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Tegole",
+            "item": "ultramarine:blue_roof_tiles,ultramarine:yellow_roof_tile_edge,ultramarine:green_roof_tile_stairs",
+            "text": "Le $(item)tegole$() si possono spostare verso il basso di mezzo blocco."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Travetti",
+            "item": "ultramarine:gilded_dark_oak_rafter,ultramarine:blue_carved_tiger_eye_rafter_end",
+            "text": "I $(item)travetti$() si possono spostare verso l'alto di mezzo blocco."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Ringhiera di marmo",
+            "item": "ultramarine:white_marble_railing",
+            "text": "La $(item)ringhiera in marmo bianco$() si può spostare verso il basso di mezzo blocco. Usando il maglio di legno sul blocco mentre sei accovacciato, cambierai invece lo stato $(thing)«bloccato»$(), bloccando o sbloccando il pilastro centrale."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Blocchi chirali",
+            "item": "ultramarine:carved_dark_oak_beam_edge,ultramarine:red_cyan_blue_fangxin,ultramarine:blue_fangxin_edge",
+            "text": "Per alcuni blocchi con rotazioni complesse, il maglio può cambiare lo stato di rotazione aggiuntivo."
+        }
+    ]
+}

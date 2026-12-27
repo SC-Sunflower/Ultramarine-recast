@@ -1,0 +1,17 @@
+{
+    "name": "조롱박",
+    "icon": "ultramarine:bottle_gourd",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)조롱박$()에는 같은 종류의 물약을 최대 여섯 병 보관할 수 있습니다. 물약을 조롱박에 사용하면 보관되며, 조롱박을 사용하면 안에 든 물약을 마십니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:bottle_gourd",
+            "text": "이 블록은 $(thing)요리사$() 주민과 거래해 얻을 수 있습니다.",
+            "link_recipe": true
+        }
+    ]
+}

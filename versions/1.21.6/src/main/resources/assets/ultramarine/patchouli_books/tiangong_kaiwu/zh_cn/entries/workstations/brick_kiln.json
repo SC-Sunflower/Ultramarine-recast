@@ -10,7 +10,7 @@
     {
       "type": "patchouli:crafting",
       "recipe": "ultramarine:brick_kiln",
-      "text": "不过，要获得用于制作第一个$(item)砖窑$()的$(item)青砖$(), 要使用传统的方式。"
+      "text": "不过，要获得制作第一个$(item)砖窑$()所需的$(item)青砖$()，必须采用传统方法。"
     },
     {
       "type": "patchouli:spotlight",

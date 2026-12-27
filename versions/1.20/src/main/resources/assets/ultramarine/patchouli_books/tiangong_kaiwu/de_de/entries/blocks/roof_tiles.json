@@ -1,0 +1,17 @@
+{
+    "name": "Verschneite Dachziegel",
+    "icon": "ultramarine:yellow_roof_tile_edge",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Bei $(thing)Schneefall$() sammeln sich auf ungeschützten $(thing)Dachziegeln$() Schneeschichten an. Je nach Anzahl der Schichten sehen die Ziegel anders aus. Schnee sammelt sich bevorzugt auf tiefer gelegenen Ziegeln."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Schnee verwalten",
+            "item": "minecraft:iron_shovel,minecraft:snowball",
+            "text": "Mit einer $(item)Schaufel$() kannst du Schneeschichten von $(thing)Dachziegeln$() entfernen. Mit einem $(item)Schneeball$() kannst du weitere Schichten hinzufügen."
+        }
+    ]
+}

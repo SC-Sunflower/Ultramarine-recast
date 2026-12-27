@@ -1,0 +1,17 @@
+{
+    "name": "Lebensmittelblöcke",
+    "icon": "ultramarine:plated_mooncakes",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Platzierte $(thing)Lebensmittelblöcke$() kannst du verzehren. Sind alle Portionen gegessen, erhältst du den Behälter zurück, sofern es einen gibt. Der Verzehr von angerichtetem Essen wirkt genauso wie der Verzehr des Lebensmittels als Gegenstand."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Verschiedene Speisen",
+            "item": "ultramarine:plated_mooncakes,ultramarine:plated_ham,ultramarine:xiaolongbao",
+            "text": "Die verschiedenen Lebensmittelblöcke enthalten unterschiedlich viel Essen und geben unterschiedliche Behälter zurück."
+        }
+    ]
+}

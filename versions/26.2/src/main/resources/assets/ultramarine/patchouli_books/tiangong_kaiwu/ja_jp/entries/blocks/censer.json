@@ -1,0 +1,22 @@
+{
+    "name": "香炉",
+    "icon": "ultramarine:bronze_censer",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)香炉$()でお香を焚くと、周囲に$(thing)再生$()効果を与えます。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:bronze_censer",
+            "text": "別の種類の香炉もあります。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:incense",
+            "text": "$(thing)行商人$()から$(item)お香$()を購入できます。",
+            "link_recipe": true
+        }
+    ]
+}

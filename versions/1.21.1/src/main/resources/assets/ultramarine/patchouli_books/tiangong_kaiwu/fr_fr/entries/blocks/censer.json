@@ -1,0 +1,22 @@
+{
+    "name": "Encensoir",
+    "icon": "ultramarine:bronze_censer",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Utilise un $(item)encensoir$() pour brûler de l'encens et obtenir l'effet $(thing)Régénération$() dans les environs."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:bronze_censer",
+            "text": "Il existe actuellement deux types d'encensoirs."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:incense",
+            "text": "Auprès du $(thing)marchand ambulant$(), tu peux acheter de l'$(item)encens$().",
+            "link_recipe": true
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "قروي طاهٍ",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "يبيع $(thing)القرويون الطهاة$() ويشترون الكتل والعناصر المتعلقة بالطعام."
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "قروي طاهٍ",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "كتلة العمل الخاصة بالقروي $(thing)الطاهي$() هي $(item)سلة الطعام$()."
+        }
+    ]
+}

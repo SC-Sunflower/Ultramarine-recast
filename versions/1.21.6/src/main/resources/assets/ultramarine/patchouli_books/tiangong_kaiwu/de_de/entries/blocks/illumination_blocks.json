@@ -1,0 +1,29 @@
+{
+    "name": "Lichtblöcke",
+    "icon": "ultramarine:red_candle",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Einige Lichtblöcke leuchten von selbst, andere musst du mit einem $(item)Feuerzeug$() anzünden."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Laternen und Lampen",
+            "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
+            "text": "$(thing)Laternen$() und $(thing)Lampen$() leuchten, wenn du sie platzierst."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Kerzen",
+            "item": "ultramarine:red_candle,ultramarine:tricolor_candlestick,ultramarine:jade_candlestick",
+            "text": "$(thing)Kerzen$() lassen sich mit einem $(item)Feuerzeug$() anzünden und leuchten dann."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Straßenlaterne",
+            "item": "ultramarine:red_lantern_streetlight,ultramarine:hanging_red_lantern_streetlight",
+            "text": "Nach dem Aufstellen einer $(thing)Straßenlaterne$() kannst du weitere $(item)kleine rote Laternen$() daran aufhängen."
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "食物方塊",
+    "icon": "ultramarine:plated_mooncakes",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "擺放出來的$(thing)裝盤食物$()可以直接食用。食物吃完後會退還容器（若有容器）。食用裝盤食物的效果與直接食用食物物品相同。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "各種食物",
+            "item": "ultramarine:plated_mooncakes,ultramarine:plated_ham,ultramarine:xiaolongbao",
+            "text": "各種食物方塊盛放的食物份量不同，吃完後退還的容器也不同。"
+        }
+    ]
+}

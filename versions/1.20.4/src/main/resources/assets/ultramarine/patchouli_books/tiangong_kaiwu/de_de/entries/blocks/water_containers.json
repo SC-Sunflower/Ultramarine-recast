@@ -1,0 +1,17 @@
+{
+    "name": "Wasserbehälterblöcke",
+    "icon": "ultramarine:lotus_leaves_bowl",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Einige Blöcke können Wasser speichern. Ihr Zustand ändert sich je nachdem, ob Wasser darin ist."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Wasserbehälter",
+            "item": "ultramarine:lotus_leaves_bowl",
+            "text": "Mit einem $(item)Wassereimer$() oder $(item)Eimer$() kannst du Wasser in den Behälter füllen oder daraus entnehmen."
+        }
+    ]
+}

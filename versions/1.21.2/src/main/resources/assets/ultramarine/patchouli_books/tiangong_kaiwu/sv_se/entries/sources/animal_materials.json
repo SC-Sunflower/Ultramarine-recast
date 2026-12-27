@@ -1,0 +1,23 @@
+{
+    "name": "Material från djur",
+    "icon": "ultramarine:fur",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Vissa material kan fås från särskilda djur och varelser."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Päls",
+            "item": "ultramarine:fur",
+            "text": "$(item)Päls$() kan falla när du besegrar en $(thing)räv$(), $(thing)kanin$() eller $(thing)get$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Rått kött",
+            "item": "ultramarine:raw_meat",
+            "text": "$(item)Rått kött$() kan falla när du besegrar en $(thing)hoglin$() eller en $(thing)ödeläggare$()."
+        }
+    ]
+}

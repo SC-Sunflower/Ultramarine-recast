@@ -1,5 +1,5 @@
 {
 	"name": "工作方块",
-	"description": "带有自定义合成机制的方块与它们的用法。",
+	"description": "具有自定义配方类型的方块及其用法。",
 	"icon": "ultramarine:chisel_table"
 }

@@ -1,0 +1,11 @@
+{
+    "name": "كتل للجلوس",
+    "icon": "ultramarine:ebony_chair",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "تتيح بعض الكتل، مثل الكراسي، للاعب الجلوس. وجّه نظرك إلى الكتلة واضغط زر الاستخدام."
+        }
+    ]
+}

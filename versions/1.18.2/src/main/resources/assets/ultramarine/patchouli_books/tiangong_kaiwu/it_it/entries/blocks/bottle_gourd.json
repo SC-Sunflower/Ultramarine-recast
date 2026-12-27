@@ -1,0 +1,17 @@
+{
+    "name": "Zucca da bottiglia",
+    "icon": "ultramarine:bottle_gourd",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "La $(item)zucca da bottiglia$() può contenere fino a 6 bottiglie di pozione dello stesso tipo. Usa la pozione sul blocco per riporle, poi usa la bottiglia per consumare la pozione."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:bottle_gourd",
+            "text": "Questo blocco è ottenibile tramite scambio con un villico $(thing)cuoco$().",
+            "link_recipe": true
+        }
+    ]
+}

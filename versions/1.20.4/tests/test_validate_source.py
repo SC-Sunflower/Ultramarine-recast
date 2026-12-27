@@ -24,7 +24,7 @@ class ValidateSourceTests(unittest.TestCase):
                 {
                     "schemaVersion": 1,
                     "id": "ultramarine",
-                    "version": "0.7.0.3",
+                    "version": "0.7.0.4",
                     "depends": {"minecraft": "1.20.4", "java": ">=17"},
                 }
             ),

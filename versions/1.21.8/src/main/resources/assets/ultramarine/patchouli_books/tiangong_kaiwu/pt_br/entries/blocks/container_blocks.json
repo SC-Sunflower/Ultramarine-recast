@@ -1,0 +1,17 @@
+{
+    "name": "Blocos de armazenamento",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Alguns blocos podem armazenar certos tipos de itens e têm capacidades diferentes."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Recipientes para comida e itens",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "Alguns recipientes armazenam apenas alimentos, enquanto outros aceitam todos os tipos de itens."
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "Rotolo dipinto",
+    "icon": "ultramarine:painting_scroll",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Il $(item)rotolo dipinto$() è la fonte di vari blocchi $(thing)con dipinti$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:painting_scroll",
+            "text": "Il $(item)rotolo dipinto$() si può acquistare dal $(thing)mercante viaggiatore$(). Distruggendo il $(item)rotolo dipinto$() con le $(item)cesoie$() si ottiene un blocco dipinto casuale."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Dipinti",
+            "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+            "text": "Quasi tutti i dipinti si ottengono dal $(item)rotolo dipinto$().",
+            "link_recipe": true
+        }
+    ]
+}

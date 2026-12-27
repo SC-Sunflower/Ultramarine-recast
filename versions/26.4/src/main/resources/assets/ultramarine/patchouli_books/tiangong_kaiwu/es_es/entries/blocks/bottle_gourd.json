@@ -1,0 +1,17 @@
+{
+  "name": "Calabaza de botella",
+  "icon": "ultramarine:bottle_gourd",
+  "category": "ultramarine:blocks",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "En la $(item)calabaza de botella$() puedes guardar hasta seis pociones del mismo tipo. Usa una poción en la calabaza para guardarla. Después, usa una botella para beber una de las pociones almacenadas."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "ultramarine:bottle_gourd",
+      "text": "Puedes conseguir este bloque comerciando con un aldeano $(thing)cocinero$().",
+      "link_recipe": true
+    }
+  ]
+}

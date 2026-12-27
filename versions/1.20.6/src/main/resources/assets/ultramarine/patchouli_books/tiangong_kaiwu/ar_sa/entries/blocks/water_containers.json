@@ -1,0 +1,17 @@
+{
+    "name": "كتل حاويات الماء",
+    "icon": "ultramarine:lotus_leaves_bowl",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "يمكن لبعض الكتل تخزين الماء، وتتغير حالتها بحسب وجود الماء فيها."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "حاويات الماء",
+            "item": "ultramarine:lotus_leaves_bowl",
+            "text": "يمكنك استخدام $(item)دلاء الماء$() لملء حاويات الماء، و$(item)الدلاء الفارغة$() لتفريغها."
+        }
+    ]
+}

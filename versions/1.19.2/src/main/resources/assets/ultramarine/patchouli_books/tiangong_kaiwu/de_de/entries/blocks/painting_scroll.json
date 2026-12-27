@@ -1,0 +1,23 @@
+{
+    "name": "Bildrolle",
+    "icon": "ultramarine:painting_scroll",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Die $(item)Bildrolle$() ist die Quelle verschiedener $(thing)Wandbild$()-Blöcke."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:painting_scroll",
+            "text": "Beim $(thing)Wanderhändler$() kannst du $(item)Bildrollen$() kaufen. Zerstöre eine $(item)Bildrolle$() mit einer $(item)Schere$(), um einen zufälligen Wandbildblock zu erhalten."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Wandbilder",
+            "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+            "text": "Fast alle Wandbilder erhältst du aus $(item)Bildrollen$().",
+            "link_recipe": true
+        }
+    ]
+}

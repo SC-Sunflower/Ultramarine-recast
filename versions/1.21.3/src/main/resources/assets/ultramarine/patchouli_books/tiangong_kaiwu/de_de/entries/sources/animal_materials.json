@@ -1,0 +1,23 @@
+{
+    "name": "Materialien von Kreaturen",
+    "icon": "ultramarine:fur",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Manche Kreaturen lassen nach ihrer Niederlage zusätzliche Materialien fallen."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Fell",
+            "item": "ultramarine:fur",
+            "text": "Beim Besiegen von $(thing)Füchsen$(), $(thing)Kaninchen$() oder $(thing)Ziegen$() kann $(item)Fell$() fallen gelassen werden."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Rohes Fleisch",
+            "item": "ultramarine:raw_meat",
+            "text": "Beim Besiegen eines $(thing)Hoglins$() oder $(thing)Ravagers$() kann $(item)rohes Fleisch$() fallen gelassen werden."
+        }
+    ]
+}

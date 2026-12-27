@@ -1,0 +1,22 @@
+{
+    "name": "Флаг чайного домика",
+    "icon": "ultramarine:teahouse_flag",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Флаг чайного домика$() служит местом появления $(thing)путешествующего торговца$(). Сейчас это единственный способ получить доступ к $(thing)торговле с путешествующим торговцем$()."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:teahouse_flag"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:sources/travelling_merchant"
+            ],
+            "text": "Достаточно установить флаг, чтобы появился $(thing)путешествующий торговец$(). Время его появления связано с появлением $(thing)странствующего торговца$()."
+        }
+    ]
+}

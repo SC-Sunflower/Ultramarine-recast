@@ -1,0 +1,22 @@
+{
+    "name": "향로",
+    "icon": "ultramarine:bronze_censer",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)향로$()에 향을 피우면 주변에 $(thing)재생$() 효과를 부여합니다."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:bronze_censer",
+            "text": "향로는 현재 두 종류가 있습니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:incense",
+            "text": "$(item)향$()은 $(thing)행상인$()에게서 구매할 수 있습니다.",
+            "link_recipe": true
+        }
+    ]
+}

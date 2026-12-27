@@ -1,0 +1,11 @@
+{
+    "name": "Sittblock",
+    "icon": "ultramarine:ebony_chair",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Vissa block, som stolar, går att sitta på. Använd blocket för att sätta dig."
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Neige sur les tuiles",
+    "icon": "ultramarine:yellow_roof_tile_edge",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Lorsqu'il $(thing)neige$(), des couches de neige s'accumulent sur les blocs de $(thing)tuiles$() exposés. Leur apparence dépend du nombre de couches, qui s'accumulent d'abord sur les parties plus basses."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Ajuster les couches de neige",
+            "item": "minecraft:iron_shovel,minecraft:snowball",
+            "text": "Utilise une $(item)pelle$() pour retirer les couches de neige des $(thing)tuiles$(), ou une $(item)boule de neige$() pour en ajouter."
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "Professione del villico cuoco",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "I villici $(thing)cuochi$() vendono e acquistano oggetti e blocchi legati al cibo."
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "Villico cuoco",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "La $(item)cesta per viveri$() è il blocco di lavoro dei villici $(thing)cuochi$()."
+        }
+    ]
+}

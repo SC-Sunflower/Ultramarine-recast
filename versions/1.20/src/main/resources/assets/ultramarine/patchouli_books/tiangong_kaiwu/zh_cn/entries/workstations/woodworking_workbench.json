@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "用$(item)木工桌$()可以加工木材, 用法与$(item)切石机$()相同。"
+      "text": "用$(item)木工桌$()可以加工木材，用法与$(item)切石机$()相似。"
     },
     {
       "type": "patchouli:crafting",

@@ -1,0 +1,39 @@
+{
+    "name": "木槌",
+    "icon": "ultramarine:wooden_mallet",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)木槌$()是群青模組的重要工具之一。使用木槌可切換多種方塊的狀態。$(br2)本模組支援 Jade 整合；看向可用木槌調整的方塊時，畫面上會顯示提示。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:wooden_mallet"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "瓦當",
+            "item": "ultramarine:blue_roof_tiles,ultramarine:yellow_roof_tile_edge,ultramarine:green_roof_tile_stairs",
+            "text": "$(item)瓦當$()方塊可切換到向下移半個方塊的位置。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "椽子",
+            "item": "ultramarine:gilded_dark_oak_rafter,ultramarine:blue_carved_tiger_eye_rafter_end",
+            "text": "$(item)椽子$()方塊可切換到向上移半個方塊的位置。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "漢白玉欄杆",
+            "item": "ultramarine:white_marble_railing",
+            "text": "$(item)漢白玉欄杆$()可切換到向下移半個方塊的位置。潛行時用木槌操作該方塊，可切換$(thing)「鎖定」$()狀態來鎖住中央柱子。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "手性方塊",
+            "item": "ultramarine:carved_dark_oak_beam_edge,ultramarine:red_cyan_blue_fangxin,ultramarine:blue_fangxin_edge",
+            "text": "部分方塊的旋轉方式較複雜，可用木槌調整額外的旋轉方向。"
+        }
+    ]
+}

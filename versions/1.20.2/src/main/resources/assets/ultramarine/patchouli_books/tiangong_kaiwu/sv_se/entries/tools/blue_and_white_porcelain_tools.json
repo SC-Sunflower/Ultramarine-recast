@@ -1,0 +1,25 @@
+{
+    "name": "Blåvitt porslin",
+    "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Verktyg och vapen av $(thing)blåvitt porslin$() tillverkas genom att kombinera $(bold)föremål av guld$() med en $(item)blåvit porslinsbit$().$(br)Föremål av $(thing)blåvitt porslin$() har högre brythastighet och skada, men är mycket sköra."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Verktyg och vapen",
+            "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+            "text": "Du kan tillverka $(thing)svärd$(), $(thing)spadar$(), $(thing)hackor$() och $(thing)yxor$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/porcelain"
+            ],
+            "text": "$(item)En blåvit porslinsbit$() kan fås som ett sällsynt byte när du krossar block av $(bold)blåvitt porslin$() med ett verktyg utan $(thing)Silkesvante$()."
+        }
+    ]
+}

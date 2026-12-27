@@ -1,0 +1,17 @@
+{
+    "name": "葫蘆",
+    "icon": "ultramarine:bottle_gourd",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)葫蘆$()最多可存放六瓶相同種類的藥水。將藥水用在葫蘆上即可存入藥水，直接使用葫蘆則可飲用其中的藥水。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:bottle_gourd",
+            "text": "可透過與$(thing)廚師$()村民交易取得。",
+            "link_recipe": true
+        }
+    ]
+}

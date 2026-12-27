@@ -1,0 +1,32 @@
+{
+    "name": "Blocs de porcelaine",
+    "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Si tu casses un bloc de $(thing)porcelaine$() avec un outil sans $(thing)Toucher de soie$(), tu n'obtiendras qu'un fragment. Les $(thing)fragments de porcelaine$() servent de matériaux de fabrication."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Fragments ordinaires",
+            "item": "ultramarine:porcelain_piece",
+            "text": "La plupart des blocs de porcelaine laissent tomber des fragments ordinaires.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Porcelaine bleue et blanche",
+            "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+            "text": "Les blocs de $(thing)porcelaine bleue et blanche$() ont un butin particulier. Ils peuvent laisser tomber des $(item)fragments de porcelaine bleue et blanche$() et des $(item)pièces de porcelaine bleue et blanche$(), ces dernières étant rares. L'enchantement $(thing)Fortune$() influence les chances d'obtenir les deux objets.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:tools/blue_and_white_porcelain_tools"
+            ],
+            "text": "Tu peux fabriquer des armes et des outils uniques avec des $(item)pièces de porcelaine bleue et blanche$()."
+        }
+    ]
+}

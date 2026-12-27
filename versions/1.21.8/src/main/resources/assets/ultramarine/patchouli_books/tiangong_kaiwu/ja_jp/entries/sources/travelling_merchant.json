@@ -1,0 +1,33 @@
+{
+    "name": "行商人",
+    "icon": "ultramarine:copper_cash_coin",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)行商人$()は時折現れ、さまざまなアイテムを売買します。現在、一部のブロックやアイテムを入手する唯一の方法です。"
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "ultramarine:travelling_merchant",
+            "text": "現在、見た目は$(thing)流浪商人$()と同じです。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:teahouse_flag",
+            "text": "毎日の日の出に、$(item)茶屋の旗$()の近くにプレイヤーがいると、そのそばに$(thing)行商人$()が現れることがあります。出現確率や仕組みは$(thing)流浪商人$()と同じです。"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/teahouse_flag"
+            ],
+            "text": "$(item)茶屋の旗$()を作って設置すると$(thing)行商人$()が現れます。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:copper_cash_coin",
+            "text": "$(thing)行商人$()との取引には$(item)銅銭$()を使います。アイテムを売って銅銭を手に入れ、別のアイテムを購入できます。$(br)取引内容はJEIで確認できます。"
+        }
+    ]
+}

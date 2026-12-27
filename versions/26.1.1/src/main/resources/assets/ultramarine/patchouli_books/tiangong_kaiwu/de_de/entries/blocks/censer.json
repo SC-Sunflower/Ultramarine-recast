@@ -1,0 +1,22 @@
+{
+    "name": "Räuchergefäß",
+    "icon": "ultramarine:bronze_censer",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Mit einem $(item)Räuchergefäß$() kannst du Räucherwerk verbrennen, das in der Umgebung $(thing)Regeneration$() verleiht."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:bronze_censer",
+            "text": "Eine weitere Art von Räuchergefäß ist ebenfalls erhältlich."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:incense",
+            "text": "Beim $(thing)Wanderhändler$() kannst du $(item)Räucherwerk$() kaufen.",
+            "link_recipe": true
+        }
+    ]
+}

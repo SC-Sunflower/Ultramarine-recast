@@ -1,0 +1,34 @@
+{
+    "name": "Tegelugn",
+    "icon": "ultramarine:brick_kiln",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Tegelugnen$() används för recept med $(thing)kombinationssmältning$(), där föremål tillverkas av två ingredienser."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brick_kiln",
+            "text": "Men för att kunna tillverka den första ugnen måste du få tag på dina första $(thing)turkosa tegelstenar$() på traditionellt sätt."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Tillverka turkos tegelsten",
+            "item": "ultramarine:unfired_clay_brick,ultramarine:fired_brick,ultramarine:cyan_brick",
+            "text": "För att få en $(item)turkos tegelsten$(), smält en $(item)obränd lertegelsten$() till en $(item)bränd tegelsten$(), släpp den i vatten och vänta i 5 minuter.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:text",
+            "title": "Använda tegelugnen",
+            "text": "$(item)Tegelugnen$() fungerar ungefär som en vanlig ugn, men behöver två ingredienser i stället för en. Recepten finns i JEI."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Automatisera ugnen",
+            "item": "minecraft:hopper",
+            "text": "$(item)Tegelugnen$() har visst stöd för föremålslogistik. Du kan använda $(item)trattar$() eller andra förrådshanterare. Ovansidan är för bränsle, sidorna för ingredienser och undersidan för utmatning."
+        }
+    ]
+}

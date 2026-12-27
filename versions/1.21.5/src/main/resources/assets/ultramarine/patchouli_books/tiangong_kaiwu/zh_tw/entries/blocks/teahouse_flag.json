@@ -1,0 +1,22 @@
+{
+    "name": "茶館旗幟",
+    "icon": "ultramarine:teahouse_flag",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)行商$()會在$(item)茶館旗幟$()附近生成。目前只能透過這種方式進行行商$(thing)交易$()。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:teahouse_flag"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:sources/travelling_merchant"
+            ],
+            "text": "放置旗幟並稍候，$(thing)行商$()便有機會生成；他們的生成時間與$(thing)流浪商人$()的生成時間連動。"
+        }
+    ]
+}

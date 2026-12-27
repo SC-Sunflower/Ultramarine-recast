@@ -1,0 +1,54 @@
+{
+    "name": "Стол резчика",
+    "icon": "ultramarine:chisel_table",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)Стол резчика$() используется для изготовления множества декоративных блоков. Для этого нужны предметы из $(thing)основного материала$(), $(thing)красители$() и $(thing)шаблон$(), который не расходуется при создании.$(br2)Сам стол представляет собой конструкцию из двух блоков."
+        },
+        {
+            "type": "patchouli:multiblock",
+            "name": "Многоблочная конструкция стола резчика",
+            "multiblock": {
+                "pattern": [
+                    [
+                        "B"
+                    ],
+                    [
+                        "0"
+                    ]
+                ],
+                "mapping": {
+                    "0": "ultramarine:porcelain_inlaid_table",
+                    "B": "ultramarine:brush_and_inkstone"
+                }
+            },
+            "text": "Используйте $(item)кисть и тушечницу$(), чтобы открыть интерфейс создания."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brush_and_inkstone",
+            "recipe2": "ultramarine:porcelain_inlaid_table"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Шаблоны",
+            "item": "ultramarine:carved_wood_template,ultramarine:fangxin_template,ultramarine:fangxin_edge_template,ultramarine:zhaotou_template,ultramarine:gutou_template,ultramarine:rafter_template,ultramarine:rafter_end_template,ultramarine:architrave_template,ultramarine:caihua_template",
+            "text": "Обработайте $(item)полированный чернит$() на камнерезе, чтобы получить $(thing)шаблоны$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "Красители и порошок красителя",
+            "recipe": "ultramarine:blue_dye_powder",
+            "text": "$(item)Порошок красителя$() — это небольшая порция красителя, используемая в рецептах."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Примеры",
+            "item": "ultramarine:red_carved_wood,ultramarine:yellow_and_green_carved_wood,ultramarine:white_blue_green_zhaotou,ultramarine:green_carved_wanzi_rafter_end,ultramarine:red_and_cyan_tuanhua_slab,ultramarine:light_blue_su_style_caihua",
+            "text": "Вот несколько блоков, которые можно изготовить с помощью $(item)стола резчика$(). Рецепты можно посмотреть в JEI."
+        }
+    ]
+}

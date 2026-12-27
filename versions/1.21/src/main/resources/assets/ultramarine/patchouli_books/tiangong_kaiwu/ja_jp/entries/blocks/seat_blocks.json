@@ -1,0 +1,11 @@
+{
+    "name": "座れるブロック",
+    "icon": "ultramarine:ebony_chair",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "椅子など、一部のブロックには座れます。ブロックに向かって使用すると座ります。"
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+    "name": "فرن الطوب",
+    "icon": "ultramarine:brick_kiln",
+    "category": "ultramarine:workstations",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "يُستخدم $(item)فرن الطوب$() في $(thing)الصهر المركب$() لصهر عنصر باستخدام مادتين."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:brick_kiln",
+            "text": "لكن للحصول على $(item)الطوب السماوي$() اللازم لصنع أول $(item)فرن طوب$()، يجب اتباع الطريقة التقليدية."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "صنع الطوب السماوي",
+            "item": "ultramarine:unfired_clay_brick,ultramarine:fired_brick,ultramarine:cyan_brick",
+            "text": "اصهر $(item)طوبة طينية غير محروقة$() للحصول على $(item)طوبة محروقة$()، ثم ألقها في الماء وانتظر خمس دقائق لتحصل على $(item)طوبة سماوية$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:text",
+            "title": "استخدام فرن الطوب",
+            "text": "يعمل $(item)فرن الطوب$() مثل الفرن، لكنه يستخدم مادتين. راجع JEI للاطلاع على الوصفات."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "أتمتة فرن الطوب",
+            "item": "minecraft:hopper",
+            "text": "يدعم $(item)فرن الطوب$() نقل العناصر جزئيًا. يمكنك التفاعل مع محتوياته باستخدام $(item)القمع$() أو بوسائل أخرى. يدخل الوقود من الأعلى، والمواد من الجوانب، وتخرج المنتجات من الأسفل."
+        }
+    ]
+}

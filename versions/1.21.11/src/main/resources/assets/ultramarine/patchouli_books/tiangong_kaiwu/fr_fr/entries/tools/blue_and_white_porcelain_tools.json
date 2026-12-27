@@ -1,0 +1,25 @@
+{
+    "name": "Porcelaine bleue et blanche",
+    "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Combine des $(bold)objets en or$() et des $(item)pièces de porcelaine bleue et blanche$() pour fabriquer des outils et des armes en $(thing)porcelaine bleue et blanche$(). Ils récoltent plus vite et infligent plus de dégâts, mais sont très fragiles."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Outils et armes",
+            "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+            "text": "Tu peux fabriquer des $(thing)épées$(), des $(thing)pelles$(), des $(thing)pioches$() et des $(thing)haches$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/porcelain"
+            ],
+            "text": "Sans $(thing)Toucher de soie$(), casser un bloc de $(bold)porcelaine bleue et blanche$() peut faire tomber une $(item)pièce de porcelaine bleue et blanche$() avec une faible probabilité. L'effet de $(thing)Fortune$() influence cette probabilité."
+        }
+    ]
+}

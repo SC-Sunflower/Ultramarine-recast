@@ -1,0 +1,17 @@
+{
+    "name": "كتل الطعام",
+    "icon": "ultramarine:plated_mooncakes",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "يمكن تناول $(thing)كتل الطعام$() الموضوعة مباشرةً. وعند نفاد الطعام، يُعاد الوعاء إن وُجد. ولتناول الطعام من الطبق الأثر نفسه الذي ينتج عن استهلاك عنصر الطعام مباشرةً."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "أطعمة متنوعة",
+            "item": "ultramarine:plated_mooncakes,ultramarine:plated_ham,ultramarine:xiaolongbao",
+            "text": "تحتوي كتل الطعام المختلفة على كميات متفاوتة، كما تختلف الأوعية التي تعيدها."
+        }
+    ]
+}

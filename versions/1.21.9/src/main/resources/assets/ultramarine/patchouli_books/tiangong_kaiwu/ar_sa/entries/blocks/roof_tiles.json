@@ -1,0 +1,17 @@
+{
+    "name": "قرميد السقف المثلج",
+    "icon": "ultramarine:yellow_roof_tile_edge",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "عندما $(thing)يتساقط الثلج$()، تتراكم طبقاته على كتل $(thing)القرميد$() المكشوفة. ويتغير مظهر القرميد حسب عدد الطبقات، التي تتراكم أولًا في المواضع المنخفضة."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "تعديل طبقات الثلج",
+            "item": "minecraft:iron_shovel,minecraft:snowball",
+            "text": "تُستخدم $(item)المجارف$() لإزالة طبقات الثلج من $(thing)القرميد$()، بينما تضيف $(item)كرات الثلج$() المزيد."
+        }
+    ]
+}

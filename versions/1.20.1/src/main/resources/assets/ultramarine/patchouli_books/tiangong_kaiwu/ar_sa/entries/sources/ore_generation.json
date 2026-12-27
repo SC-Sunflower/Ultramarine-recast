@@ -1,0 +1,39 @@
+{
+    "name": "توليد الخامات الطبيعي",
+    "icon": "ultramarine:jade_ore",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "يوجد حاليًا أربعة أنواع من الخامات الجديدة، لكل منها دور مختلف في التصنيع."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "يشم",
+            "item": "ultramarine:jade_ore,ultramarine:deepslate_jade_ore,ultramarine:jade",
+            "text": "يظهر $(item)خام اليشم$() بكميات قليلة في أعماق الأرض، مثل $(item)خام الألماس$().$(br)يلزم استخدام أدوات من $(thing)الحديد$() أو أفضل لاستخراجه.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "مغنسيت",
+            "item": "ultramarine:magnesite_ore,ultramarine:deepslate_magnesite_ore,ultramarine:magnesite",
+            "text": "يتولد $(item)خام المغنسيت$() بطريقة مشابهة لـ$(item)خام اللازورد$().$(br)يلزم استخدام أدوات من $(thing)الحجر$() أو أفضل لاستخراجه.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "هيماتيت",
+            "item": "ultramarine:hematite_ore,ultramarine:deepslate_hematite_ore,ultramarine:raw_hematite",
+            "text": "يظهر $(item)خام الهيماتيت$() على الارتفاع نفسه الذي يظهر فيه $(item)خام الحديد$().$(br)يلزم استخدام أدوات من $(thing)الحجر$() أو أفضل لاستخراجه.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "كوبالت العالم السفلي",
+            "item": "ultramarine:nether_cobalt_ore,ultramarine:raw_cobalt",
+            "text": "يظهر $(item)خام كوبالت العالم السفلي$() بكميات قليلة في أعماق $(thing)العالم السفلي$().$(br)يلزم استخدام أدوات من $(thing)الحديد$() أو أفضل لاستخراجه.",
+            "link_recipe": true
+        }
+    ]
+}

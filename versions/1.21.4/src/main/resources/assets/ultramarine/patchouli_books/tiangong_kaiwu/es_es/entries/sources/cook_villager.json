@@ -1,0 +1,21 @@
+{
+    "name": "Aldeano cocinero",
+    "icon": "ultramarine:food_hamper",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Los aldeanos $(thing)cocineros$() compran y venden bloques y objetos relacionados con la comida."
+        },
+        {
+            "type": "patchouli:entity",
+            "title": "Aldeano cocinero",
+            "entity": "minecraft:villager{VillagerData:{level:5,profession:\"ultramarine:cook\"}}"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:food_hamper",
+            "text": "El bloque de trabajo de un aldeano $(thing)cocinero$() es la $(item)cesta de comida$()."
+        }
+    ]
+}

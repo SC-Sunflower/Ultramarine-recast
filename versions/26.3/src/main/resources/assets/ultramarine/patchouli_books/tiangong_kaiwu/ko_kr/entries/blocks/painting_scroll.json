@@ -1,0 +1,23 @@
+{
+    "name": "족자",
+    "icon": "ultramarine:painting_scroll",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(item)족자$()는 여러 종류의 $(thing)걸개 그림$() 블록을 얻는 데 사용됩니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:painting_scroll",
+            "text": "$(item)족자$()는 $(thing)행상인$()에게서 구매할 수 있습니다. $(item)가위$()로 $(item)족자$()를 자르면 무작위 걸개 그림 블록 하나를 얻습니다."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "걸개 그림",
+            "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
+            "text": "대부분의 걸개 그림 블록은 $(item)족자$()에서 얻을 수 있습니다.",
+            "link_recipe": true
+        }
+    ]
+}

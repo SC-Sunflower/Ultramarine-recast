@@ -1,0 +1,17 @@
+{
+    "name": "قرع القنينة",
+    "icon": "ultramarine:bottle_gourd",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "يمكن لـ$(item)قرع القنينة$() تخزين ما يصل إلى ست زجاجات من الجرعات من النوع نفسه. استخدم الجرعة على القرع لتخزينها، ثم استخدم القرع مباشرةً لاستهلاك الجرعات المخزنة."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:bottle_gourd",
+            "text": "يمكن الحصول على هذه الكتلة بالتجارة مع قروي $(thing)طاهٍ$().",
+            "link_recipe": true
+        }
+    ]
+}

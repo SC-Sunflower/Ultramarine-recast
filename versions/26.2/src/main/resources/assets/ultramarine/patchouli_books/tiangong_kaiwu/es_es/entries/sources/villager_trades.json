@@ -1,0 +1,11 @@
+{
+    "name": "Ofertas adicionales de aldeanos",
+    "icon": "minecraft:emerald",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Los aldeanos de muchas $(thing)profesiones$() tienen nuevas ofertas, que sirven como fuente de algunos bloques y objetos.$(br)Puedes consultar sus ofertas con JER."
+        }
+    ]
+}

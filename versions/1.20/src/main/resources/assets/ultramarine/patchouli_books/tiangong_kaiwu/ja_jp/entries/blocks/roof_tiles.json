@@ -1,0 +1,17 @@
+{
+    "name": "雪の積もる瓦",
+    "icon": "ultramarine:yellow_roof_tile_edge",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "$(thing)降雪$()中、露出している$(thing)瓦$()ブロックには雪が積もります。雪の積もり具合に応じて見た目が変わり、屋根の低い部分ほど雪が多くなる傾向があります。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "積雪の調整",
+            "item": "minecraft:iron_shovel,minecraft:snowball",
+            "text": "$(item)シャベル$()で$(thing)瓦$()の雪を取り除けます。$(item)雪玉$()を使うと雪を増やせます。"
+        }
+    ]
+}

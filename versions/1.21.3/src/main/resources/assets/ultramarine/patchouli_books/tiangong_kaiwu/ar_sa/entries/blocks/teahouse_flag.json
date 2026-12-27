@@ -1,0 +1,22 @@
+{
+    "name": "راية بيت الشاي",
+    "icon": "ultramarine:teahouse_flag",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "يمكن أن يظهر $(thing)التاجر المتجول$() بالقرب من $(item)راية بيت الشاي$(). وهذه هي الطريقة الوحيدة حاليًا لـ$(thing)التجارة$() معه."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:teahouse_flag"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:sources/travelling_merchant"
+            ],
+            "text": "ضع الراية وانتظر، وسيظهر $(thing)التاجر المتجول$(). يرتبط توقيت ظهوره واحتماله بظهور $(thing)التاجر الجوال$() في اللعبة."
+        }
+    ]
+}

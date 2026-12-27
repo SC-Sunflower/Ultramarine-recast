@@ -1,0 +1,16 @@
+{
+    "name": "أطلال الدرب",
+    "icon": "minecraft:brush",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "قد تُستبدل محتويات $(thing)الحصى المشبوه$() الذي يظهر في $(thing)أطلال الدرب$() بعناصر من هذا التعديل."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:suspicious_gravel",
+            "text": "كما في اللعبة الأصلية، يوجد نوعان من $(thing)الحصى المشبوه$() المستبدل: نوع يحتوي عناصر عادية وآخر يحتوي عناصر نادرة."
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Stigruiner",
+    "icon": "minecraft:brush",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Ibland omvandlas $(thing)misstänksam sand$() som genereras i $(thing)stigruiner$() så att den innehåller föremål från modden."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:suspicious_gravel",
+            "text": "Precis som i vaniljspelet finns det två sorters $(thing)misstänksam sand$(): en med vanliga föremål och en med sällsynta."
+        }
+    ]
+}

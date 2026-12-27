@@ -1,0 +1,17 @@
+{
+    "name": "Blocchi contenitori",
+    "icon": "ultramarine:oak_cabinet",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Alcuni blocchi possono contenere determinati tipi di oggetti e hanno capienze diverse."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Contenitori per cibo e oggetti",
+            "item": "ultramarine:fruit_box,ultramarine:oak_cabinet",
+            "text": "Alcuni contenitori possono contenere solo cibo, mentre altri possono contenere ogni tipo di oggetto."
+        }
+    ]
+}

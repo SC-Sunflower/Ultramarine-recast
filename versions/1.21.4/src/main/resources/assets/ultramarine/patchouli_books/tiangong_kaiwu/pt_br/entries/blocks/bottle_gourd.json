@@ -1,0 +1,17 @@
+{
+    "name": "Cabaça",
+    "icon": "ultramarine:bottle_gourd",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "A $(item)Cabaça$() pode armazenar até 6 poções do mesmo tipo. Use a poção no bloco para guardá-la e use o bloco para consumir a poção armazenada."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "ultramarine:bottle_gourd",
+            "text": "Este bloco pode ser obtido em uma troca com um aldeão $(thing)Cozinheiro$().",
+            "link_recipe": true
+        }
+    ]
+}

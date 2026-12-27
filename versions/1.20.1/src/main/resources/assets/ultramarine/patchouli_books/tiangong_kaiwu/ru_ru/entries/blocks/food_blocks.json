@@ -1,0 +1,17 @@
+{
+    "name": "Съедобные блоки",
+    "icon": "ultramarine:plated_mooncakes",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Поставленные $(thing)съедобные блоки$() можно есть. Когда все порции будут съедены, блок вернёт контейнер, если он предусмотрен. Употребление еды, поданной на таком блоке, даёт тот же эффект, что и обычная еда."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Разнообразная еда",
+            "item": "ultramarine:plated_mooncakes,ultramarine:plated_ham,ultramarine:xiaolongbao",
+            "text": "В блоках с едой может быть разное количество порций. После полного употребления возвращаются разные контейнеры."
+        }
+    ]
+}

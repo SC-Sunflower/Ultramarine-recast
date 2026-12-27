@@ -1,0 +1,39 @@
+{
+    "name": "Generazione naturale dei minerali",
+    "icon": "ultramarine:jade_ore",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Attualmente sono stati aggiunti quattro nuovi tipi di minerale. Ognuno svolge una funzione diversa nelle ricette."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Giada",
+            "item": "ultramarine:jade_ore,ultramarine:deepslate_jade_ore,ultramarine:jade",
+            "text": "Il $(item)minerale di giada$() si genera in piccoli ammassi nelle profondità sotterranee, come il $(item)minerale di diamante$().$(br)Per estrarlo servono strumenti di $(thing)ferro$() o superiori.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Magnesite",
+            "item": "ultramarine:magnesite_ore,ultramarine:deepslate_magnesite_ore,ultramarine:magnesite",
+            "text": "Il $(item)minerale di magnesite$() si genera in modo simile al $(item)lapislazzuli$().$(br)Per estrarlo servono strumenti di $(thing)pietra$() o superiori.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Ematite",
+            "item": "ultramarine:hematite_ore,ultramarine:deepslate_hematite_ore,ultramarine:raw_hematite",
+            "text": "Il $(item)minerale di ematite$() si genera agli stessi livelli del $(item)minerale di ferro$().$(br)Per estrarlo servono strumenti di $(thing)pietra$() o superiori.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Cobalto del Nether",
+            "item": "ultramarine:nether_cobalt_ore,ultramarine:raw_cobalt",
+            "text": "Il $(item)minerale di cobalto del Nether$() si genera nelle profondità del $(thing)Nether$(), di solito in piccoli ammassi.$(br)Per estrarlo servono strumenti di $(thing)ferro$() o superiori.",
+            "link_recipe": true
+        }
+    ]
+}

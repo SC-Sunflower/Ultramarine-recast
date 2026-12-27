@@ -16,7 +16,7 @@
       "type": "patchouli:spotlight",
       "title": "挂画",
       "item": "ultramarine:long_hanging_painting,ultramarine:white_landscape_painting,ultramarine:horizontal_old_landscape_painting,ultramarine:horizontal_calligraphy,ultramarine:horizontal_landscape_painting,ultramarine:long_yellow_hanging_painting,ultramarine:portrait,ultramarine:hanging_painting_fan,ultramarine:sincere_calligraphy",
-      "text": "大部分挂画方块都来自$(item)画轴$()。",
+      "text": "几乎所有挂画方块都来自$(item)画轴$()。",
       "link_recipe": true
     }
   ]

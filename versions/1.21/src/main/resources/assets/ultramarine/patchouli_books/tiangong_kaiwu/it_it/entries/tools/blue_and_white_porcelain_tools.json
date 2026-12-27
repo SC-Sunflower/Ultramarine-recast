@@ -1,0 +1,25 @@
+{
+    "name": "Porcellana blu e bianca",
+    "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Gli strumenti e le armi di $(thing)porcellana blu e bianca$() si fabbricano combinando $(bold)oggetti d'oro$() con un $(item)pezzo di porcellana blu e bianca$().$(br)Gli oggetti di $(thing)porcellana blu e bianca$() hanno velocità di estrazione e danni superiori, ma sono estremamente fragili."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Strumenti e armi",
+            "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+            "text": "Si possono fabbricare $(thing)spade$(), $(thing)pale$(), $(thing)picconi$() e $(thing)asce$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/porcelain"
+            ],
+            "text": "Un $(item)pezzo di porcellana blu e bianca$() può cadere raramente rompendo blocchi di $(bold)porcellana blu e bianca$() con uno strumento senza $(thing)Tocco di seta$()."
+        }
+    ]
+}

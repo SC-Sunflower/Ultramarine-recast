@@ -1,0 +1,17 @@
+{
+    "name": "Telhas cobertas de neve",
+    "icon": "ultramarine:yellow_roof_tile_edge",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Durante a $(thing)queda de neve$(), a neve pode se acumular sobre blocos de $(thing)Telha$() expostos. A aparência muda conforme a quantidade de neve. Enquanto ela se acumula, a parte mais baixa do telhado tende a receber mais neve."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Como controlar a neve",
+            "item": "minecraft:iron_shovel,minecraft:snowball",
+            "text": "Use $(item)Pás$() para remover neve das $(thing)Telhas$() e $(item)Bolas de Neve$() para acrescentar neve."
+        }
+    ]
+}

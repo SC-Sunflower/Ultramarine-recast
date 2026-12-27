@@ -1,0 +1,29 @@
+{
+    "name": "Blocs lumineux",
+    "icon": "ultramarine:red_candle",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Certains blocs lumineux émettent de la lumière, tandis que d'autres doivent être allumés avec un $(item)briquet$()."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Lanternes et lampes",
+            "item": "ultramarine:octagonal_palace_lantern,ultramarine:red_sky_lantern,ultramarine:standing_lamp",
+            "text": "Les $(thing)lanternes$() et les $(thing)lampes$() émettent de la lumière une fois posées."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Bougies",
+            "item": "ultramarine:red_candle,ultramarine:tricolor_candlestick,ultramarine:jade_candlestick",
+            "text": "Les $(thing)bougies$() peuvent être allumées avec un $(item)briquet$() pour émettre de la lumière."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Lampadaires",
+            "item": "ultramarine:red_lantern_streetlight,ultramarine:hanging_red_lantern_streetlight",
+            "text": "Après avoir posé un $(thing)lampadaire$(), tu peux y suspendre davantage de $(item)petites lanternes rouges$()."
+        }
+    ]
+}

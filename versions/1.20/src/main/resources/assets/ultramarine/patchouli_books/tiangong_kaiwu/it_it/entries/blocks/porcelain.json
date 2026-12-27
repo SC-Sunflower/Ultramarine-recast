@@ -1,0 +1,32 @@
+{
+    "name": "Blocchi di porcellana",
+    "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "I blocchi di $(thing)porcellana$() rilasciano pezzi di porcellana soltanto se vengono distrutti con uno strumento senza l'incantesimo $(thing)Tocco di seta$(). I $(thing)pezzi di porcellana$() si possono usare come materiali da fabbricazione."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Pezzo di porcellana",
+            "item": "ultramarine:porcelain_piece",
+            "text": "La maggior parte dei blocchi di porcellana bianca o colorata rilascia $(item)pezzi di porcellana$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Porcellana blu e bianca",
+            "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+            "text": "I blocchi di $(thing)porcellana blu e bianca$() rilasciano invece speciali pezzi e frammenti. I $(item)frammenti di porcellana blu e bianca$() sono il bottino comune, mentre il $(item)pezzo di porcellana blu e bianca$() è raro. La probabilità di rilascio è influenzata dall'incantesimo $(thing)Fortuna$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:tools/blue_and_white_porcelain_tools"
+            ],
+            "text": "Il $(item)pezzo di porcellana blu e bianca$() si può usare per fabbricare strumenti e armi speciali."
+        }
+    ]
+}

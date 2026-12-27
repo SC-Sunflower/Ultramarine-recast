@@ -1,0 +1,17 @@
+{
+    "name": "食べ物ブロック",
+    "icon": "ultramarine:plated_mooncakes",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "設置した$(thing)食べ物ブロック$()は食べられます。すべて食べ終えると、容器がある場合は容器が戻ってきます。皿に盛られた食べ物を食べたときの効果は、食べ物を直接食べた場合と同じです。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "さまざまな食べ物",
+            "item": "ultramarine:plated_mooncakes,ultramarine:plated_ham,ultramarine:xiaolongbao",
+            "text": "食べ物ブロックごとに食べられる量や、食べ終えたときに戻る容器が異なります。"
+        }
+    ]
+}

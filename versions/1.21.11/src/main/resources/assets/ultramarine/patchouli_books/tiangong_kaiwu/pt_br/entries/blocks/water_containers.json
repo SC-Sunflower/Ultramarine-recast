@@ -1,0 +1,17 @@
+{
+    "name": "Blocos de recipientes de água",
+    "icon": "ultramarine:lotus_leaves_bowl",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "É possível encher alguns blocos com água, e o modelo muda conforme o estado de preenchimento."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Recipientes de água",
+            "item": "ultramarine:lotus_leaves_bowl",
+            "text": "Use $(item)Baldes de Água$() e $(item)Baldes$() vazios para encher ou esvaziar os blocos que armazenam água."
+        }
+    ]
+}

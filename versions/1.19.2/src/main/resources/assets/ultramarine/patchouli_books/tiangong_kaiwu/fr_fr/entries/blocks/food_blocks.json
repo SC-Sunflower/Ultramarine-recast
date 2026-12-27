@@ -1,0 +1,17 @@
+{
+    "name": "Blocs de nourriture",
+    "icon": "ultramarine:plated_mooncakes",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "La $(thing)nourriture servie$() peut être mangée directement une fois posée. Quand elle est terminée, le récipient est rendu s'il y en a un. Manger un plat posé produit le même effet que consommer l'objet correspondant."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Plats variés",
+            "item": "ultramarine:plated_mooncakes,ultramarine:plated_ham,ultramarine:xiaolongbao",
+            "text": "Les blocs de nourriture contiennent des quantités différentes et ne rendent pas tous le même récipient."
+        }
+    ]
+}

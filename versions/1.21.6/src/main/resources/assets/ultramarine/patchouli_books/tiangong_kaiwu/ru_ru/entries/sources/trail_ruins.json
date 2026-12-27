@@ -1,0 +1,16 @@
+{
+    "name": "Руины тропы",
+    "icon": "minecraft:brush",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Иногда $(thing)подозрительный гравий$(), появляющийся в $(thing)руинах тропы$(), заменяется так, чтобы в нём могли оказаться предметы этого мода."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:suspicious_gravel",
+            "text": "Как и в обычной игре, есть два вида $(thing)подозрительного гравия$(): с обычными и редкими предметами."
+        }
+    ]
+}

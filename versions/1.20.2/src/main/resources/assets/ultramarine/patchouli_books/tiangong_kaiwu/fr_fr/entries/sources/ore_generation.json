@@ -1,0 +1,39 @@
+{
+    "name": "Génération naturelle des minerais",
+    "icon": "ultramarine:jade_ore",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Il existe actuellement quatre minerais, qui ont chacun un rôle différent dans le système de fabrication du mod."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Jade",
+            "item": "ultramarine:jade_ore,ultramarine:deepslate_jade_ore,ultramarine:jade",
+            "text": "Le $(item)minerai de jade$() apparaît en petite quantité profondément sous terre, comme le $(item)minerai de diamant$().$(br)Il faut des outils en $(thing)fer$() ou de meilleure qualité pour l'extraire.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Magnésite",
+            "item": "ultramarine:magnesite_ore,ultramarine:deepslate_magnesite_ore,ultramarine:magnesite",
+            "text": "Le $(item)minerai de magnésite$() se génère comme le $(item)minerai de lapis-lazuli$().$(br)Il faut des outils en $(thing)pierre$() ou de meilleure qualité pour l'extraire.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Hématite",
+            "item": "ultramarine:hematite_ore,ultramarine:deepslate_hematite_ore,ultramarine:raw_hematite",
+            "text": "Le $(item)minerai d'hématite$() apparaît à la même hauteur que le $(item)minerai de fer$().$(br)Il faut des outils en $(thing)pierre$() ou de meilleure qualité pour l'extraire.",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Cobalt du Nether",
+            "item": "ultramarine:nether_cobalt_ore,ultramarine:raw_cobalt",
+            "text": "Le $(item)minerai de cobalt du Nether$() apparaît en petite quantité dans les profondeurs du $(thing)Nether$().$(br)Il faut des outils en $(thing)fer$() ou de meilleure qualité pour l'extraire.",
+            "link_recipe": true
+        }
+    ]
+}

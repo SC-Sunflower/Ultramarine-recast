@@ -1,0 +1,25 @@
+{
+    "name": "Сине-белый фарфор",
+    "icon": "ultramarine:blue_and_white_porcelain_pickaxe",
+    "category": "ultramarine:tools",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Инструменты и оружие из $(thing)сине-белого фарфора$() изготавливаются из $(bold)золотых предметов$() и $(item)фрагмента сине-белого фарфора$().$(br)Предметы из $(thing)сине-белого фарфора$() быстрее добывают блоки и наносят больше урона, но при этом очень хрупкие."
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "Инструменты и оружие",
+            "item": "ultramarine:blue_and_white_porcelain_sword,ultramarine:blue_and_white_porcelain_shovel,ultramarine:blue_and_white_porcelain_pickaxe,ultramarine:blue_and_white_porcelain_axe",
+            "text": "Можно изготовить $(thing)меч$(), $(thing)лопату$(), $(thing)кирку$() и $(thing)топор$().",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:blocks/porcelain"
+            ],
+            "text": "$(item)Фрагмент сине-белого фарфора$() может редко выпасть из блока из $(bold)сине-белого фарфора$(), если разбить его инструментом без зачарования $(thing)Шёлковое касание$()."
+        }
+    ]
+}

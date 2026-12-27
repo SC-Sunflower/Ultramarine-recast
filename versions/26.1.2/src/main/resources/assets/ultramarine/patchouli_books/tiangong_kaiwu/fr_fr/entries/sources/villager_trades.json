@@ -1,0 +1,11 @@
+{
+    "name": "Offres commerciales supplémentaires des villageois",
+    "icon": "minecraft:emerald",
+    "category": "ultramarine:sources",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "Des villageois de nombreuses $(thing)professions$() proposent de nouveaux échanges, qui permettent d'obtenir certains blocs et objets.$(br)Utilise JER pour consulter leurs offres."
+        }
+    ]
+}

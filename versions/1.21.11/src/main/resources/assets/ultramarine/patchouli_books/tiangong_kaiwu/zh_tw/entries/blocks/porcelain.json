@@ -1,0 +1,32 @@
+{
+    "name": "陶瓷方塊",
+    "icon": "ultramarine:large_blue_and_white_porcelain_vase",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "用沒有$(thing)絲綢之觸$()附魔的工具破壞$(thing)陶瓷$()方塊時，只會掉落瓷片。$(thing)瓷片$()可作為合成材料。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "一般瓷片",
+            "item": "ultramarine:porcelain_piece",
+            "text": "大多數陶瓷方塊會掉落一般瓷片。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:spotlight",
+            "title": "青花瓷",
+            "item": "ultramarine:blue_and_white_porcelain_piece,ultramarine:blue_and_white_porcelain_shards",
+            "text": "$(thing)青花瓷$()方塊會掉落不同的物品。它們會掉落$(item)青花瓷碎片$()，也有較低機率掉落$(item)青花瓷片$()。這兩種掉落都會受到$(thing)幸運$()附魔影響。",
+            "link_recipe": true
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:tools/blue_and_white_porcelain_tools"
+            ],
+            "text": "$(item)青花瓷片$()可用來製作獨特的武器和工具。"
+        }
+    ]
+}

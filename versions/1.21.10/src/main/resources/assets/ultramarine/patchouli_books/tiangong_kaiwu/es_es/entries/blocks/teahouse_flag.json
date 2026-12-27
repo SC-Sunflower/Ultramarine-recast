@@ -1,0 +1,22 @@
+{
+    "name": "Bandera de la casa de té",
+    "icon": "ultramarine:teahouse_flag",
+    "category": "ultramarine:blocks",
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "El $(thing)mercader ambulante$() puede aparecer cerca de una $(item)bandera de la casa de té$(). Por ahora, esta es la única forma de $(thing)comerciar$() con él."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "ultramarine:teahouse_flag"
+        },
+        {
+            "type": "patchouli:relations",
+            "entries": [
+                "ultramarine:sources/travelling_merchant"
+            ],
+            "text": "Coloca la bandera y espera: aparecerá un $(thing)mercader ambulante$(). El momento y la probabilidad dependen de la aparición del $(thing)mercader errante$()."
+        }
+    ]
+}
